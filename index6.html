@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Việt Nam — Câu 6: Nguyễn Ái Quốc &amp; Sự Ra Đời ĐCSVN (1911 – 1930)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.74);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(99, 179, 255, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(14, 116, 144, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.34), transparent 75%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.12), transparent 55%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 34px 24px 26px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.82), rgba(30, 20, 62, 0.68));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.45rem, 3.1vw, 2.35rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      font-size: 0.83rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(7, 11, 28, 0.84);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font: 600 0.9rem inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.32));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-panel { display: none; animation: fadeUp 0.35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Toolbar */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+    .pill-gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .pill-rose { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.4); color: #fecdd3; }
+    .pill-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 52, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      font: 600 0.88rem inherit;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.2); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border-color: rgba(186, 230, 253, 0.45); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(253, 224, 71, 0.45); }
+    .btn.active-toggle { background: linear-gradient(135deg, #059669, #0d9488); border-color: #6ee7b7; }
+
+    /* Keyword Masking */
+    .kw {
+      color: #fde68a;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    body.mask-mode .kw:not(.revealed) {
+      color: transparent !important;
+      background: rgba(99, 102, 241, 0.34);
+      border: 1px dashed rgba(165, 180, 252, 0.68);
+      user-select: none;
+    }
+    body.mask-mode .kw:not(.revealed):hover { background: rgba(56, 189, 248, 0.38); }
+    body.mask-mode .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-bottom: 1px solid #34d399;
+    }
+
+    /* Sub-boxes, Quotes & Lists */
+    .sub-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+    }
+    .sub-title { font-weight: 700; color: var(--accent-cyan); margin-bottom: 10px; font-size: 1.03rem; }
+
+    .quote-strip {
+      margin: 10px 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid var(--accent-gold);
+      font-style: italic;
+      color: #fef3c7;
+      font-size: 0.94rem;
+    }
+
+    .study-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .study-list > li { position: relative; padding-left: 20px; }
+    .study-list > li::before { content: "✦"; position: absolute; left: 0; top: 1px; color: var(--accent-cyan); font-size: 0.85rem; }
+
+    .sub-list {
+      list-style: none;
+      margin-top: 8px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(167, 139, 250, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Visual Tab: Merger & Significance Grids */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pillar-card {
+      padding: 18px;
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgba(25, 36, 76, 0.8), rgba(40, 24, 74, 0.65));
+      border: 1px solid rgba(148, 163, 255, 0.28);
+    }
+
+    .merger-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .org-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .org-chip {
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+    }
+
+    .merge-arrow {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .party-result {
+      width: 100%;
+      max-width: 780px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(217, 119, 6, 0.22));
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.16);
+    }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 28px; margin-top: 12px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet), var(--accent-gold), var(--accent-rose));
+      border-radius: 4px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      padding: 14px 18px;
+      background: rgba(15, 22, 48, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .tl-item:hover { transform: translateX(4px); border-color: var(--accent-cyan); }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px; top: 19px; width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      border: 3px solid var(--bg-deep);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+    .tl-year {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .tl-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-left: 8px; text-transform: uppercase; }
+    .tl-badge.p1 { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+    .tl-badge.p2 { background: rgba(167, 139, 250, 0.22); color: #ddd6fe; }
+    .tl-badge.p3 { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .tl-badge.p4 { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+
+    /* Flashcards 3D */
+    .fc-container { max-width: 740px; margin: 0 auto; }
+    .fc-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.92rem; color: var(--text-muted); }
+    .fc-scene { perspective: 1200px; height: 345px; cursor: pointer; margin-bottom: 18px; }
+    .fc-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .fc-front { background: linear-gradient(145deg, rgba(20, 30, 70, 0.92), rgba(40, 22, 78, 0.88)); }
+    .fc-back { background: linear-gradient(145deg, rgba(12, 42, 62, 0.94), rgba(22, 32, 68, 0.92)); transform: rotateY(180deg); }
+    .fc-cat { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 12px; }
+    .fc-question { font-size: clamp(1.06rem, 2.4vw, 1.3rem); font-weight: 700; color: #fff; line-height: 1.45; }
+    .fc-answer { font-size: 0.96rem; color: #e2e8f0; line-height: 1.65; }
+    .fc-hint { position: absolute; bottom: 14px; font-size: 0.78rem; color: var(--text-muted); }
+    .fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Quiz */
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .score-pill { padding: 8px 16px; border-radius: 999px; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; font-weight: 700; }
+    .q-card { background: rgba(13, 19, 42, 0.78); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .q-text { font-weight: 700; font-size: 1.01rem; margin-bottom: 14px; color: #fff; }
+    .q-options { display: grid; gap: 9px; }
+    .q-opt {
+      text-align: left;
+      font: 400 0.94rem inherit;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--accent-emerald); color: #d1fae5; font-weight: 600; }
+    .q-opt.wrong { background: rgba(244, 63, 94, 0.24); border-color: var(--accent-rose); color: #ffe4e6; }
+    .q-explain { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-cyan); font-size: 0.9rem; color: #e0f2fe; display: none; }
+    .q-explain.show { display: block; }
+
+    /* Essay */
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+    .stage-btn {
+      font: 600 0.86rem inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .stage-btn.active, .stage-btn:hover { color: #fff; border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.18); }
+    .essay-box { background: rgba(10, 16, 38, 0.86); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 22px; }
+    .essay-step { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed rgba(148, 163, 255, 0.2); }
+    .essay-step:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .essay-step h4 { color: var(--accent-gold); margin-bottom: 6px; font-size: 0.98rem; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+    .check-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 255, 0.18); font-size: 0.88rem; cursor: pointer; }
+    .check-item input { accent-color: var(--accent-emerald); width: 16px; height: 16px; }
+
+    .footer-note { text-align: center; color: var(--text-muted); font-size: 0.84rem; margin-top: 32px; opacity: 0.85; }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 15px 20px; }
+      .card { padding: 18px 14px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+      .fc-scene { height: 395px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">✦ Ôn Thi Đại Học • Lịch Sử Việt Nam ✦</div>
+      <h1>CÂU 6. HOẠT ĐỘNG CỦA NGUYỄN ÁI QUỐC VÀ SỰ RA ĐỜI CỦA ĐẢNG CỘNG SẢN VIỆT NAM (1911 – 1930)</h1>
+      <p style="color: var(--text-muted); max-width: 820px; margin: 0 auto;">
+        Hành trình tìm đường cứu nước (<strong style="color:#bae6fd;">1911 – 1920</strong>), chuẩn bị tư tưởng – chính trị – tổ chức (<strong style="color:#fde68a;">1921 – 1924</strong>) và bước ngoặt lịch sử thành lập <strong style="color:#fda4af;">Đảng Cộng sản Việt Nam (đầu năm 1930)</strong>.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip">🚢 05/6/1911: Bến Nhà Rồng</span>
+        <span class="meta-chip">📖 7/1920: Luận cương Lênin</span>
+        <span class="meta-chip">⭐ 12/1920: Đại hội Tours</span>
+        <span class="meta-chip">🚩 06/1/1930: Hợp nhất lập Đảng</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Chế độ học">
+      <button class="tab-btn active" data-tab="study">📖 Học bài &amp; Che từ khóa</button>
+      <button class="tab-btn" data-tab="visual">🪐 Trục hành trình &amp; Sơ đồ 1930</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards 3D</button>
+      <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (15 câu)</button>
+      <button class="tab-btn" data-tab="essay">🎯 Dàn ý Tự luận</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HỌC BÀI ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="study-toolbar">
+        <div class="toolbar-group">
+          <button id="toggleMaskBtn" class="btn btn-primary">👁️ Bật chế độ Che từ khóa</button>
+          <button id="revealAllBtn" class="btn">✨ Hiện lại tất cả</button>
+          <button id="hideAllBtn" class="btn">🔒 Che lại tất cả</button>
+        </div>
+        <span style="font-size:0.84rem; color: var(--text-muted);">
+          Mẹo: Bật chế độ che để luyện thuộc từng mốc ngày tháng vàng (5/6/1911, 6/1919, 16–17/7/1920, 12/1920, 11/11/1924, 6/1/1930).
+        </span>
+      </div>
+
+      <!-- I. MỞ BÀI -->
+      <div class="card">
+        <h2 class="card-title">I. Mở Bài — Khủng hoảng đường lối &amp; Sứ mệnh lịch sử</h2>
+        <p>
+          Cuối thế kỷ XIX đầu thế kỷ XX, trước ách thống trị tàn bạo của thực dân Pháp, các phong trào yêu nước theo <span class="kw">khuynh hướng phong kiến</span> (<span class="kw">Cần Vương, khởi nghĩa nông dân Yên Thế</span>) và <span class="kw">khuynh hướng dân chủ tư sản</span> (tiêu biểu là <span class="kw">Đông Du của Phan Bội Châu, Duy Tân của Phan Châu Trinh</span>) đều lần lượt thất bại. Cách mạng Việt Nam lâm vào cuộc <span class="kw">khủng hoảng sâu sắc về đường lối cứu nước và giai cấp lãnh đạo</span>. Trong bối cảnh đó, người thanh niên yêu nước <span class="kw">Nguyễn Tất Thành (Nguyễn Ái Quốc)</span> quyết định ra đi tìm con đường cứu nước mới. Trải qua hành trình khảo sát thực tiễn thế giới, tiếp cận <span class="kw">chủ nghĩa Mác – Lênin (1911 – 1920)</span> và chuẩn bị về <span class="kw">tư tưởng, chính trị, tổ chức (1921 – 1924)</span>, Người đã đặt nền móng quyết định tiến tới thành lập <span class="kw">Đảng Cộng sản Việt Nam vào đầu năm 1930</span>, tạo bước ngoặt vĩ đại cho lịch sử dân tộc.
+        </p>
+      </div>
+
+      <!-- II. THÂN BÀI -->
+      <div class="card">
+        <h2 class="card-title">II. Thân Bài — 5 Chặng Đường Lịch Sử (1911 – 1930)</h2>
+
+        <!-- Mục 1 -->
+        <div class="sub-box">
+          <div class="sub-title">1. Bối cảnh, mục đích và sự khởi đầu của hành trình (1911)</div>
+          <ul class="study-list">
+            <li>
+              <strong>Động lực và mục đích ra đi:</strong> Sinh ra trong gia đình trí thức yêu nước ở <span class="kw">Nghệ An</span>, lớn lên khi đất nước chìm trong cảnh thuộc địa, Nguyễn Tất Thành sớm hun đúc ý chí giải phóng dân tộc. Người khâm phục lòng yêu nước của <span class="kw">Phan Bội Châu, Phan Châu Trinh</span> nhưng không tán thành con đường của họ vì thấy rõ sự bế tắc của các phương pháp cũ. Người chọn hướng đi hoàn toàn khác biệt: <span class="kw">đi sang phương Tây — vào chính sào huyệt của kẻ thù</span> để tìm hiểu bản chất và xem các nước tự do làm thế nào rồi sẽ trở về giúp đồng bào.
+            </li>
+            <li>
+              <strong>Mốc khởi hành:</strong> Ngày <span class="kw">5/6/1911</span>, từ <span class="kw">bến cảng Nhà Rồng</span>, với tên gọi <span class="kw">Văn Ba</span>, Người xin làm <span class="kw">phụ bếp</span> trên chiếc tàu buôn thuộc <span class="kw">hãng vận tải hợp nhất của Pháp</span> để bắt đầu hành trình bôn ba.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mục 2 -->
+        <div class="sub-box">
+          <div class="sub-title">2. Giai đoạn khảo sát thực tiễn thế giới (1911 – 1917)</div>
+          <ul class="study-list">
+            <li>Từ năm <span class="kw">1911 đến 1917</span>, Nguyễn Tất Thành đi qua nước Pháp và nhiều quốc gia ở <span class="kw">châu Âu, châu Mỹ và châu Phi</span>.</li>
+            <li>Qua lao động hòa mình cùng giai cấp cần lao ở các nước tư bản lẫn xứ thuộc địa, Người rút ra <span class="kw">nhận thức bản lề</span>: ở đâu <span class="kw">chủ nghĩa đế quốc thực dân cũng tàn bạo, áp bức</span>; ở đâu <span class="kw">người lao động nghèo khổ cũng bị bóc lột</span> → xác định rõ <span class="kw">bạn và thù</span> của nhân dân Việt Nam.</li>
+          </ul>
+        </div>
+
+        <!-- Mục 3 -->
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-gold);">3. Hoạt động tại Pháp và bước ngoặt tìm ra con đường cứu nước (1917 – 1920)</div>
+          <ul class="study-list">
+            <li>
+              <strong>Hoạt động chính trị tại Paris (1917 – 1919):</strong> Tháng <span class="kw">12/1917</span>, Người từ Anh trở về Pháp, hòa mình vào phong trào công nhân Pháp và Việt kiều; liên lạc với <span class="kw">Phan Châu Trinh, Phan Văn Trường</span>, tham gia <span class="kw">"Hội những người yêu nước Việt Nam ở Pháp"</span> và gia nhập <span class="kw">Đảng Xã hội Pháp năm 1919</span>.
+            </li>
+            <li>
+              <strong>Bản Yêu sách của nhân dân An Nam (<span class="kw">6/1919</span>):</strong> Lấy tên là <span class="kw">Nguyễn Ái Quốc</span> gửi tới <span class="kw">Hội nghị Vécxai (Versailles)</span> bản yêu sách <span class="kw">8 điểm</span> đòi quyền tự do dân chủ và bình đẳng cho nhân dân Việt Nam. Dù bị các nước đế quốc làm ngơ, bản yêu sách gây tiếng vang lớn trong dư luận Pháp và thức tỉnh phong trào trong nước.
+            </li>
+            <li>
+              <strong>Đọc Luận cương của Lênin (<span class="kw">7/1920</span>) — Bước nhảy vọt về tư tưởng:</strong> Ngày <span class="kw">16 và 17/7/1920</span>, Người đọc bản Sơ thảo lần thứ nhất <span class="kw">"Đề cương về vấn đề dân tộc và thuộc địa" của Lênin</span> đăng trên báo <span class="kw">Nhân đạo</span>.
+              <div class="quote-strip">"Chỉ có chủ nghĩa xã hội, chủ nghĩa cộng sản mới giải phóng được các dân tộc bị áp bức và những người lao động trên thế giới khỏi ách nô lệ."</div>
+              → Dấu mốc đánh dấu <span class="kw">bước nhảy vọt về chất: từ chủ nghĩa yêu nước đến với chủ nghĩa Mác – Lênin</span>.
+            </li>
+            <li>
+              <strong>Sáng lập Đảng Cộng sản Pháp (<span class="kw">12/1920</span>):</strong> Tại <span class="kw">Đại hội lần thứ 18 của Đảng Xã hội Pháp ở Tours</span>, Nguyễn Ái Quốc bỏ phiếu tán thành gia nhập <span class="kw">Quốc tế Cộng sản</span> và tham gia sáng lập <span class="kw">Đảng Cộng sản Pháp</span> → trở thành <span class="kw">người cộng sản Việt Nam đầu tiên</span>, chính thức tìm thấy <span class="kw">con đường cách mạng vô sản</span>.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mục 4 -->
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-emerald);">4. Quá trình chuẩn bị lý luận, tư tưởng và tổ chức tiến tới thành lập Đảng (1921 – 1924)</div>
+          <ul class="study-list">
+            <li>
+              <strong>Tại Pháp (<span class="kw">1921 – 1923</span>):</strong> Hoạt động tích cực trong Đảng Cộng sản Pháp, viết bài trên báo <span class="kw">Nhân đạo, Đời sống công nhân</span>, và sáng lập báo <span class="kw">Người cùng khổ (Le Paria)</span> tố cáo tội ác thực dân và truyền bá chủ nghĩa Mác – Lênin.
+            </li>
+            <li>
+              <strong>Tại Liên Xô (<span class="kw">6/1923 – 10/1924</span>):</strong> Sang Liên Xô — cái nôi Cách mạng tháng Mười Nga — học tập, dự <span class="kw">Hội nghị Quốc tế Nông dân</span> và <span class="kw">Đại hội V Quốc tế Cộng sản</span>, chuẩn bị điều kiện trở về nước trực tiếp lãnh đạo phong trào.
+            </li>
+            <li>
+              <strong>Về Quảng Châu (<span class="kw">11/1924</span>) — Đặt nền móng tổ chức đầu tiên:</strong>
+              <ul class="sub-list">
+                <li>Ngày <span class="kw">11/11/1924</span>, Nguyễn Ái Quốc đến <span class="kw">Quảng Châu (Trung Quốc)</span>.</li>
+                <li>Bắt liên lạc với những người yêu nước Việt Nam trong tổ chức <span class="kw">Tâm tâm xã</span> và thành lập một <span class="kw">nhóm bí mật gồm 9 hội viên</span>.</li>
+                <li>Tuyên truyền về chủ nghĩa Mác, Cách mạng tháng Mười Nga và Quốc tế Cộng sản; phái hội viên về nước liên lạc cơ sở yêu nước, tuyển mộ thanh niên ưu tú sang Quảng Châu mở <span class="kw">lớp huấn luyện chính trị</span> hoặc cử sang học tại <span class="kw">Trường Đại học Phương Đông ở Matxcơva</span>.</li>
+                <li>Là bước chuẩn bị trực tiếp về tổ chức, làm nòng cốt để đến năm <span class="kw">1925</span> thành lập <span class="kw">Hội Việt Nam Cách mạng Thanh niên</span> — tổ chức tiền thân mở đường cho việc ra đời Đảng Cộng sản.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mục 5 -->
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-rose);">5. Kết quả tất yếu: Hội nghị thành lập Đảng Cộng sản Việt Nam (Đầu năm 1930)</div>
+          <ul class="study-list">
+            <li>Nhờ công tác truyền bá chủ nghĩa Mác – Lênin và đào tạo cán bộ, phong trào công nhân và phong trào yêu nước Việt Nam phát triển nhảy vọt.</li>
+            <li>Trong năm <span class="kw">1929</span>, xuất hiện lần lượt <span class="kw">3 tổ chức cộng sản</span>: <span class="kw">Đông Dương Cộng sản Đảng</span>, <span class="kw">An Nam Cộng sản Đảng</span> và <span class="kw">Đông Dương Cộng sản Liên đoàn</span> — hoạt động biệt lập, tranh giành ảnh hưởng gây nguy cơ chia rẽ nội bộ.</li>
+            <li>Từ ngày <span class="kw">6/1/1930</span>, dưới sự chỉ đạo của Quốc tế Cộng sản, Nguyễn Ái Quốc chủ động triệu tập, chuẩn bị và chủ trì <span class="kw">Hội nghị hợp nhất tại Cửu Long (Hương Cảng, Trung Quốc)</span>.</li>
+            <li>Hội nghị nhất trí hợp nhất thành một chính đảng duy nhất lấy tên là <span class="kw">Đảng Cộng sản Việt Nam</span>; thông qua <span class="kw">Chính cương vắn tắt, Sách lược vắn tắt và Điều lệ vắn tắt</span> do Nguyễn Ái Quốc soạn thảo, hợp thành <span class="kw">Cương lĩnh chính trị đầu tiên của Đảng</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- III. Ý NGHĨA LỊCH SỬ -->
+      <div class="card">
+        <h2 class="card-title">III. Ý Nghĩa Lịch Sử <span class="pill pill-green">3 giá trị cốt lõi</span></h2>
+        <ul class="study-list">
+          <li><strong>1. Chấm dứt cuộc khủng hoảng đường lối:</strong> Chấm dứt hoàn toàn thời kỳ khủng hoảng sâu sắc về <span class="kw">đường lối cứu nước và giai cấp lãnh đạo</span> kéo dài hơn <span class="kw">hai phần ba thế kỷ</span>.</li>
+          <li><strong>2. Khẳng định vai trò giai cấp công nhân:</strong> Chứng minh <span class="kw">giai cấp công nhân Việt Nam</span> đã trưởng thành, giác ngộ lý luận Mác – Lênin và <span class="kw">nắm trọn vẹn ngọn cờ lãnh đạo cách mạng</span>.</li>
+          <li><strong>3. Mở ra kỷ nguyên độc lập tự do:</strong> Đưa cách mạng Việt Nam thành bộ phận khăng khít của <span class="kw">phong trào cách mạng vô sản thế giới</span>, tạo tiền đề quyết định lãnh đạo toàn dân đi tới thắng lợi <span class="kw">Tổng khởi nghĩa Cách mạng tháng Tám năm 1945</span>, khai sinh nước <span class="kw">Việt Nam Dân chủ Cộng hòa</span>.</li>
+        </ul>
+      </div>
+
+      <!-- IV. KẾT BÀI -->
+      <div class="card">
+        <h2 class="card-title">IV. Kết Bài</h2>
+        <p>
+          Quá trình ra đi tìm đường cứu nước từ năm <span class="kw">1911</span> và những cống hiến to lớn của Nguyễn Ái Quốc đến năm <span class="kw">1924</span> tại Quảng Châu — tiến tới thành lập Đảng đầu năm <span class="kw">1930</span> — là thiên anh hùng ca về <span class="kw">tinh thần độc lập, tự chủ và tư duy cách mạng sáng tạo</span>. Bằng việc kết hợp nhuần nhuyễn <span class="kw">chủ nghĩa Mác – Lênin</span> với <span class="kw">phong trào công nhân</span> và <span class="kw">phong trào yêu nước</span>, Người đã tìm ra con đường duy nhất đúng đắn cho dân tộc, mở ra trang sử vẻ vang nhất trong tiến trình lịch sử Việt Nam hiện đại.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TRỤC HÀNH TRÌNH & SƠ ĐỒ ==================== -->
+    <section id="tab-visual" class="tab-panel">
+      <!-- Sơ đồ hợp nhất 1929 -> 1930 -->
+      <div class="card">
+        <h2 class="card-title">🚩 Sơ Đồ Hợp Nhất 3 Tổ Chức Cộng Sản → Đảng Cộng Sản Việt Nam</h2>
+        <div class="merger-box">
+          <div class="org-row">
+            <div class="org-chip">1. Đông Dương Cộng sản Đảng (1929)</div>
+            <div class="org-chip">2. An Nam Cộng sản Đảng (1929)</div>
+            <div class="org-chip">3. Đông Dương Cộng sản Liên đoàn (1929)</div>
+          </div>
+          <div class="merge-arrow">▼ Từ 06/1/1930 • Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất tại Cửu Long (Hương Cảng, TQ) ▼</div>
+          <div class="party-result">
+            <h3 style="color:#fde68a; font-size:1.15rem; margin-bottom:6px;">★ ĐẢNG CỘNG SẢN VIỆT NAM ★</h3>
+            <p style="font-size:0.92rem; color:#fef3c7;">
+              Thông qua <strong>Chính cương vắn tắt + Sách lược vắn tắt + Điều lệ vắn tắt</strong> (do Nguyễn Ái Quốc soạn thảo)<br />
+              = <strong>Cương lĩnh chính trị đầu tiên của Đảng</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Công thức 3 nhân tố & 3 ý nghĩa -->
+      <div class="card">
+        <h2 class="card-title">⭐ 3 Ý Nghĩa Lịch Sử &amp; Quy Luật Ra Đời Của Đảng</h2>
+        <div class="sub-box" style="margin-top:0; margin-bottom:14px; text-align:center; border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.08);">
+          <strong style="color:#fde68a;">Công thức sáng tạo của Nguyễn Ái Quốc:</strong><br />
+          <span>Chủ nghĩa Mác – Lênin</span> &nbsp;+&nbsp; <span>Phong trào công nhân</span> &nbsp;+&nbsp; <span>Phong trào yêu nước</span> &nbsp;⇒&nbsp; <strong style="color:#fff;">Đảng Cộng sản Việt Nam</strong>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pill">Ý nghĩa 1</span>
+            <h3 style="color:#fff; font-size:1.02rem; margin:8px 0 6px;">Chấm dứt khủng hoảng</h3>
+            <p style="font-size:0.89rem; color:var(--text-muted);">Chấm dứt hoàn toàn hơn <strong>2/3 thế kỷ</strong> khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pill pill-gold">Ý nghĩa 2</span>
+            <h3 style="color:#fff; font-size:1.02rem; margin:8px 0 6px;">Giai cấp công nhân trưởng thành</h3>
+            <p style="font-size:0.89rem; color:var(--text-muted);">Giác ngộ lý luận Mác – Lênin và nắm trọn vẹn ngọn cờ lãnh đạo cách mạng Việt Nam.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pill pill-green">Ý nghĩa 3</span>
+            <h3 style="color:#fff; font-size:1.02rem; margin:8px 0 6px;">Mở ra kỷ nguyên độc lập</h3>
+            <p style="font-size:0.89rem; color:var(--text-muted);">Gắn cách mạng VN với CMVS thế giới → tiền đề quyết định thắng lợi <strong>Cách mạng tháng Tám 1945</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trục hành trình 1911 - 1930 -->
+      <div class="card">
+        <h2 class="card-title">🪐 Trục Hành Trình Nguyễn Ái Quốc (1911 – 1930)</h2>
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card">
+        <div class="fc-container">
+          <div class="fc-meta">
+            <span id="fc-counter">Thẻ 1 / 16</span>
+            <span id="fc-mastered" style="color: var(--accent-emerald); font-weight: 700;">Đã thuộc: 0 / 16</span>
+          </div>
+          <div class="fc-scene" id="fc-scene">
+            <div class="fc-card" id="fc-card">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fc-cat"></div>
+                <div class="fc-question" id="fc-question"></div>
+                <div class="fc-hint">👆 Bấm vào thẻ (hoặc Space) để lật xem đáp án</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat">Đáp án chuẩn ôn thi</div>
+                <div class="fc-answer" id="fc-answer"></div>
+                <div class="fc-hint">👆 Bấm để quay lại mặt trước</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+            <button class="btn btn-primary" id="fc-flip">🔄 Lật thẻ</button>
+            <button class="btn" id="fc-mark" style="border-color: var(--accent-emerald); color: #6ee7b7;">✅ Đánh dấu đã thuộc</button>
+            <button class="btn" id="fc-next">Thẻ tiếp ➡️</button>
+            <button class="btn btn-gold" id="fc-shuffle">🔀 Xáo trộn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">📝 Trắc Nghiệm Kiểm Tra Nhanh (15 Câu)</h2>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Kiểm tra chuẩn xác từng mốc năm, địa điểm, tổ chức và văn kiện giai đoạn 1911 – 1930.</p>
+          </div>
+          <div class="toolbar-group">
+            <span class="score-pill" id="quiz-score">Điểm: 0 / 15</span>
+            <button class="btn btn-gold" id="quiz-reset">🔄 Làm lại &amp; Xáo trộn</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DÀN Ý TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">🎯 Luyện Dàn Ý Tự Luận — Câu 6</h2>
+            <p style="font-size:0.9rem; color: var(--text-muted);">Ôn dàn ý toàn bài hoặc bốc thăm từng giai đoạn (1911–1920, 1921–1924, Hội nghị 1930 &amp; Ý nghĩa).</p>
+          </div>
+          <button class="btn btn-primary" id="random-stage-btn">🎲 Bốc thăm ngẫu nhiên 1 đề</button>
+        </div>
+        <div class="stage-pills" id="stage-pills"></div>
+        <div class="essay-box" id="essay-output"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">✦ Chúc bạn ôn tập Câu 6 thật vững và đạt điểm cao nhất! ✦</p>
+  </div>
+
+  <script>
+    /* 1. COSMOS CANVAS */
+    (function () {
+      const c = document.getElementById("cosmos-canvas"), ctx = c.getContext("2d");
+      let w, h, stars = [], shoots = [];
+      function resize() {
+        w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(200, Math.floor((w * h) / 7500)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.3,
+          a: Math.random() * 0.8 + 0.2, d: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#fff")
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.a += s.d; if (s.a <= 0.15 || s.a >= 1) s.d *= -1;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue; ctx.globalAlpha = s.a; ctx.fill();
+        }
+        if (Math.random() < 0.007 && shoots.length < 2) {
+          shoots.push({ x: Math.random() * w * 0.85, y: Math.random() * h * 0.35, vx: 7, vy: 3.5, life: 1 });
+        }
+        for (let i = shoots.length - 1; i >= 0; i--) {
+          const st = shoots[i], g = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          g.addColorStop(0, `rgba(255,255,255,${st.life})`); g.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8); ctx.stroke();
+          st.x += st.vx; st.y += st.vy; st.life -= 0.02;
+          if (st.life <= 0) shoots.splice(i, 1);
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", resize); resize(); draw();
+    })();
+
+    /* 2. TABS & MASKING */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const keywords = document.querySelectorAll(".kw");
+    toggleMaskBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("mask-mode");
+      toggleMaskBtn.classList.toggle("active-toggle", on);
+      toggleMaskBtn.textContent = on ? "🙈 Đang bật Che từ khóa (Tắt)" : "👁️ Bật chế độ Che từ khóa";
+      if (!on) keywords.forEach(k => k.classList.remove("revealed"));
+    });
+    keywords.forEach(k => k.addEventListener("click", () => { if (document.body.classList.contains("mask-mode")) k.classList.toggle("revealed"); }));
+    document.getElementById("revealAllBtn").addEventListener("click", () => keywords.forEach(k => k.classList.add("revealed")));
+    document.getElementById("hideAllBtn").addEventListener("click", () => {
+      document.body.classList.add("mask-mode");
+      toggleMaskBtn.classList.add("active-toggle");
+      toggleMaskBtn.textContent = "🙈 Đang bật Che từ khóa (Tắt)";
+      keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    /* 3. TIMELINE */
+    const timelineData = [
+      { year: "05/6/1911", type: "p1", badge: "Khởi hành", title: "Ra đi từ bến cảng Nhà Rồng (tên Văn Ba)", desc: "Xin làm phụ bếp tàu buôn thuộc hãng vận tải hợp nhất của Pháp, đi sang phương Tây — vào chính sào huyệt của kẻ thù để tìm đường cứu nước mới." },
+      { year: "1911 – 1917", type: "p1", badge: "Khảo sát thực tiễn", title: "Đi qua Pháp, châu Âu, châu Mỹ, châu Phi", desc: "Lao động hòa mình cùng giai cấp cần lao → nhận thức bản lề về bản chất áp bức của CNĐQ và tình cảnh người lao động → xác định rõ bạn và thù." },
+      { year: "12/1917 – 1919", type: "p2", badge: "Hoạt động tại Paris", title: "Từ Anh về Pháp & Gia nhập Đảng Xã hội Pháp (1919)", desc: "Liên lạc với Phan Châu Trinh, Phan Văn Trường; tham gia 'Hội những người yêu nước Việt Nam ở Pháp'." },
+      { year: "6/1919", type: "p2", badge: "Bản Yêu sách", title: "Gửi Bản Yêu sách 8 điểm tới Hội nghị Vécxai", desc: "Lấy tên Nguyễn Ái Quốc đòi quyền tự do dân chủ và bình đẳng cho nhân dân An Nam → gây tiếng vang lớn, thức tỉnh phong trào trong nước." },
+      { year: "16 – 17/7/1920", type: "p2", badge: "Bước nhảy vọt", title: "Đọc Sơ thảo Luận cương Lênin trên báo Nhân đạo", desc: "Đọc 'Đề cương về vấn đề dân tộc và thuộc địa' → bước nhảy vọt về chất từ chủ nghĩa yêu nước đến với chủ nghĩa Mác – Lênin." },
+      { year: "12/1920", type: "p2", badge: "Đại hội Tours", title: "Sáng lập Đảng Cộng sản Pháp", desc: "Tại Đại hội 18 Đảng Xã hội Pháp, bỏ phiếu tán thành gia nhập Quốc tế Cộng sản → người cộng sản Việt Nam đầu tiên, tìm thấy con đường cách mạng vô sản." },
+      { year: "1921 – 1923", type: "p3", badge: "Chuẩn bị tại Pháp", title: "Viết báo Nhân đạo, Đời sống công nhân & Sáng lập báo Người cùng khổ (Le Paria)", desc: "Tố cáo tội ác chủ nghĩa thực dân và truyền bá chủ nghĩa Mác – Lênin." },
+      { year: "6/1923 – 10/1924", type: "p3", badge: "Chuẩn bị tại Liên Xô", title: "Học tập tại Liên Xô — cái nôi Cách mạng tháng Mười Nga", desc: "Dự Hội nghị Quốc tế Nông dân và Đại hội V Quốc tế Cộng sản, chuẩn bị điều kiện về nước." },
+      { year: "11/11/1924", type: "p3", badge: "Đặt nền móng tổ chức", title: "Đến Quảng Châu (Trung Quốc) — lập nhóm bí mật 9 hội viên", desc: "Liên lạc Tâm tâm xã, mở lớp huấn luyện chính trị, cử người học Đại học Phương Đông (Matxcơva) → năm 1925 lập Hội Việt Nam Cách mạng Thanh niên." },
+      { year: "1929", type: "p4", badge: "Tiền đề trực tiếp", title: "Xuất hiện 3 tổ chức cộng sản ở Việt Nam", desc: "Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn — hoạt động biệt lập gây nguy cơ chia rẽ." },
+      { year: "Từ 06/1/1930", type: "p4", badge: "Bước ngoặt vĩ đại", title: "Hội nghị hợp nhất tại Cửu Long (Hương Cảng) — Lập Đảng Cộng sản Việt Nam", desc: "Thông qua Chính cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt (Cương lĩnh chính trị đầu tiên), chấm dứt hơn 2/3 thế kỷ khủng hoảng đường lối." }
+    ];
+
+    document.getElementById("timeline-list").innerHTML = timelineData.map(it => `
+      <div class="tl-item">
+        <div><span class="tl-year">${it.year}</span><span class="tl-badge ${it.type}">${it.badge}</span></div>
+        <h3 style="font-size:1.01rem; margin:4px 0 5px; color:#fff;">${it.title}</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted);">${it.desc}</p>
+      </div>
+    `).join("");
+
+    /* 4. FLASHCARDS (16) */
+    const fcBase = [
+      { cat: "I. Bối cảnh", q: "Tình trạng cách mạng Việt Nam cuối thế kỷ XIX – đầu thế kỷ XX trước khi Nguyễn Tất Thành ra đi?", a: "Các phong trào <strong>phong kiến</strong> (Cần Vương, Yên Thế) và <strong>dân chủ tư sản</strong> (Đông Du của PBC, Duy Tân của PCT) đều thất bại → khủng hoảng sâu sắc về <strong>đường lối cứu nước và giai cấp lãnh đạo</strong>." },
+      { cat: "II.1 Khởi đầu (1911)", q: "Hướng đi khác biệt của Nguyễn Tất Thành so với các bậc tiền bối và mốc khởi hành năm 1911?", a: "• Chọn đi sang <strong>phương Tây — vào chính sào huyệt kẻ thù</strong> để tìm hiểu bản chất và xem các nước tự do làm thế nào rồi trở về giúp đồng bào.<br>• Ngày <strong>5/6/1911</strong>, từ <strong>bến cảng Nhà Rồng</strong>, lấy tên <strong>Văn Ba</strong> làm phụ bếp tàu buôn hãng vận tải hợp nhất của Pháp." },
+      { cat: "II.2 Khảo sát (1911–1917)", q: "Nhận thức bản lề mà Nguyễn Tất Thành rút ra qua giai đoạn đi khắp châu Âu, châu Mỹ, châu Phi (1911 – 1917)?", a: "Ở đâu <strong>chủ nghĩa đế quốc thực dân cũng tàn bạo, áp bức</strong>; ở đâu <strong>người lao động nghèo khổ cũng bị bóc lột</strong> → xác định rõ <strong>bạn và thù</strong> của nhân dân Việt Nam." },
+      { cat: "II.3 Tại Paris (1917–1919)", q: "Những hoạt động chính trị ban đầu khi Nguyễn Tất Thành từ Anh trở về Pháp (12/1917 – 1919)?", a: "Hòa mình vào phong trào công nhân Pháp &amp; Việt kiều; liên lạc <strong>Phan Châu Trinh, Phan Văn Trường</strong>; tham gia <strong>\"Hội những người yêu nước Việt Nam ở Pháp\"</strong> và gia nhập <strong>Đảng Xã hội Pháp năm 1919</strong>." },
+      { cat: "II.3 Yêu sách (6/1919)", q: "Ý nghĩa của Bản Yêu sách của nhân dân An Nam (6/1919)?", a: "Lấy tên <strong>Nguyễn Ái Quốc</strong> gửi tới <strong>Hội nghị Vécxai (Versailles)</strong> bản yêu sách <strong>8 điểm</strong> đòi quyền tự do dân chủ và bình đẳng. Dù bị đế quốc làm ngơ nhưng gây <strong>tiếng vang lớn ở Pháp</strong> và <strong>thức tỉnh phong trào trong nước</strong>." },
+      { cat: "II.3 Luận cương (7/1920)", q: "Ngày tháng, tên văn kiện và tờ báo đăng Luận cương của Lênin đánh dấu bước nhảy vọt về tư tưởng của Nguyễn Ái Quốc?", a: "• Ngày <strong>16 và 17/7/1920</strong>.<br>• Đọc bản Sơ thảo lần thứ nhất <strong>\"Đề cương về vấn đề dân tộc và thuộc địa\"</strong> của Lênin trên báo <strong>Nhân đạo</strong>.<br>→ Bước nhảy vọt về chất: <strong>từ chủ nghĩa yêu nước đến với chủ nghĩa Mác – Lênin</strong>." },
+      { cat: "II.3 Đại hội Tours (12/1920)", q: "Ý nghĩa lịch sử của sự kiện Nguyễn Ái Quốc dự Đại hội lần thứ 18 Đảng Xã hội Pháp ở Tours (12/1920)?", a: "Bỏ phiếu tán thành gia nhập <strong>Quốc tế Cộng sản</strong> và tham gia sáng lập <strong>Đảng Cộng sản Pháp</strong> → trở thành <strong>người cộng sản Việt Nam đầu tiên</strong>, chính thức tìm thấy <strong>con đường cách mạng vô sản</strong>." },
+      { cat: "II.4 Tại Pháp (1921–1923)", q: "Các tờ báo tiêu biểu Nguyễn Ái Quốc viết bài và sáng lập trong giai đoạn ở Pháp (1921 – 1923)?", a: "Viết nhiều bài trên báo <strong>Nhân đạo, Đời sống công nhân</strong> và sáng lập báo <strong>Người cùng khổ (Le Paria)</strong> nhằm tố cáo tội ác thực dân và truyền bá chủ nghĩa Mác – Lênin." },
+      { cat: "II.4 Tại Liên Xô (1923–1924)", q: "Từ tháng 6/1923 đến 10/1924 tại Liên Xô, Nguyễn Ái Quốc tham dự những sự kiện quốc tế lớn nào?", a: "Học tập tại cái nôi Cách mạng tháng Mười Nga; tham dự <strong>Hội nghị Quốc tế Nông dân</strong> và <strong>Đại hội V Quốc tế Cộng sản</strong> để chuẩn bị điều kiện về nước." },
+      { cat: "II.4 Tại Quảng Châu (11/1924)", q: "Ngày 11/11/1924 đến Quảng Châu, Nguyễn Ái Quốc đã bắt liên lạc với tổ chức nào và lập nhóm gì?", a: "Bắt liên lạc với những người yêu nước trong tổ chức <strong>Tâm tâm xã</strong> và thành lập một <strong>nhóm bí mật gồm 9 hội viên</strong>." },
+      { cat: "II.4 Đào tạo cán bộ (1924–1925)", q: "Nguyễn Ái Quốc chuẩn bị trực tiếp về tổ chức và cán bộ ở Quảng Châu như thế nào?", a: "Tuyên truyền CN Mác, CMT10 Nga, QTCS; phái hội viên về nước tuyển thanh niên ưu tú sang Quảng Châu mở <strong>lớp huấn luyện chính trị</strong> hoặc cử học <strong>Trường Đại học Phương Đông (Matxcơva)</strong> → năm <strong>1925</strong> lập <strong>Hội Việt Nam Cách mạng Thanh niên</strong>." },
+      { cat: "II.5 Năm 1929", q: "Kể tên 3 tổ chức cộng sản xuất hiện ở Việt Nam năm 1929 và tình trạng hoạt động của chúng?", a: "1. <strong>Đông Dương Cộng sản Đảng</strong><br>2. <strong>An Nam Cộng sản Đảng</strong><br>3. <strong>Đông Dương Cộng sản Liên đoàn</strong><br>→ Hoạt động biệt lập, tranh giành ảnh hưởng gây nguy cơ chia rẽ nội bộ lực lượng cách mạng." },
+      { cat: "II.5 Hội nghị 1930", q: "Thời gian, địa điểm và kết quả của Hội nghị hợp nhất các tổ chức cộng sản?", a: "• Từ ngày <strong>6/1/1930</strong> tại <strong>Cửu Long (Hương Cảng, Trung Quốc)</strong> do Nguyễn Ái Quốc triệu tập, chủ trì.<br>• Hợp nhất thành một chính đảng duy nhất: <strong>Đảng Cộng sản Việt Nam</strong>." },
+      { cat: "II.5 Cương lĩnh đầu tiên", q: "Cương lĩnh chính trị đầu tiên của Đảng (1930) do Nguyễn Ái Quốc soạn thảo gồm những văn kiện nào?", a: "Gồm 3 văn kiện: <strong>Chính cương vắn tắt</strong>, <strong>Sách lược vắn tắt</strong> và <strong>Điều lệ vắn tắt</strong>." },
+      { cat: "III. Ý nghĩa lịch sử", q: "Nêu 3 ý nghĩa lịch sử trọng đại của sự ra đời Đảng Cộng sản Việt Nam?", a: "1. <strong>Chấm dứt khủng hoảng</strong> đường lối &amp; giai cấp lãnh đạo kéo dài hơn <strong>2/3 thế kỷ</strong>.<br>2. Khẳng định <strong>giai cấp công nhân trưởng thành</strong>, nắm trọn ngọn cờ lãnh đạo.<br>3. Mở ra <strong>kỷ nguyên độc lập tự do</strong>, gắn với CMVS thế giới, tiền đề thắng lợi <strong>Cách mạng tháng Tám 1945</strong>." },
+      { cat: "IV. Kết bài", q: "Ba nhân tố được Nguyễn Ái Quốc kết hợp nhuần nhuyễn để khai sinh Đảng Cộng sản Việt Nam?", a: "1. <strong>Chủ nghĩa Mác – Lênin</strong><br>2. <strong>Phong trào công nhân</strong><br>3. <strong>Phong trào yêu nước</strong>." }
+    ];
+
+    let fcDeck = fcBase.map((c, i) => ({ ...c, id: i })), fcIdx = 0;
+    const mastered = new Set();
+    const fcCard = document.getElementById("fc-card");
+    function renderFC() {
+      const c = fcDeck[fcIdx];
+      fcCard.classList.remove("flipped");
+      document.getElementById("fc-cat").textContent = c.cat;
+      document.getElementById("fc-question").innerHTML = c.q;
+      document.getElementById("fc-answer").innerHTML = c.a;
+      document.getElementById("fc-counter").textContent = `Thẻ ${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-mastered").textContent = `Đã thuộc: ${mastered.size} / ${fcDeck.length}`;
+      document.getElementById("fc-mark").textContent = mastered.has(c.id) ? "💚 Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+    }
+    document.getElementById("fc-scene").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-flip").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-prev").onclick = () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-next").onclick = () => { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-mark").onclick = () => { const id = fcDeck[fcIdx].id; mastered.has(id) ? mastered.delete(id) : mastered.add(id); renderFC(); };
+    document.getElementById("fc-shuffle").onclick = () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFC(); };
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
+      if (e.code === "Space") { e.preventDefault(); fcCard.classList.toggle("flipped"); }
+      if (e.code === "ArrowRight") { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); }
+      if (e.code === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); }
+    });
+    renderFC();
+
+    /* 5. QUIZ (15 QUESTIONS) */
+    const quizData = [
+      { q: "Ngày 5/6/1911, từ bến cảng Nhà Rồng, Nguyễn Tất Thành lấy tên gọi nào để xin làm phụ bếp ra đi tìm đường cứu nước?", opts: ["Nguyễn Ái Quốc", "Văn Ba", "Lý Thụy", "Hồ Chí Minh"], ans: 1, exp: "Ngày 5/6/1911, với tên gọi Văn Ba, Người xin làm phụ bếp trên tàu buôn thuộc hãng vận tải hợp nhất của Pháp." },
+      { q: "Điểm khác biệt căn bản trong hướng đi tìm đường cứu nước của Nguyễn Tất Thành so với Phan Bội Châu và Phan Châu Trinh là:", opts: ["Sang Nhật Bản cầu ngoại viện", "Sang Trung Quốc học tập phong trào Tân Hợi", "Đi sang phương Tây — vào chính sào huyệt kẻ thù để tìm hiểu bản chất và xem các nước tự do làm thế nào", "Ở lại trong nước tổ chức khởi nghĩa nông dân"], ans: 2, exp: "Người chọn đi sang phương Tây, vào chính sào huyệt kẻ thù để khảo sát thực tiễn rồi trở về giúp đồng bào." },
+      { q: "Nhận thức bản lề mà Nguyễn Tất Thành rút ra qua giai đoạn khảo sát thực tiễn thế giới (1911 – 1917) là gì?", opts: ["Chỉ có thực dân Pháp mới áp bức nhân dân thuộc địa", "Ở đâu CNĐQ thực dân cũng tàn bạo, áp bức; ở đâu người lao động nghèo khổ cũng bị bóc lột → xác định rõ bạn và thù", "Các nước tư bản châu Âu sẽ tự nguyện trao trả độc lập", "Cần dựa vào Nhật Bản để giải phóng châu Á"], ans: 1, exp: "Từ thực tiễn lao động ở châu Âu, châu Mỹ, châu Phi (1911–1917), Người xác định rõ bạn và thù của nhân dân Việt Nam." },
+      { q: "Tháng 12/1917, từ Anh trở về Pháp, Nguyễn Tất Thành đã liên lạc với hai nhà yêu nước nào tại Paris?", opts: ["Phan Bội Châu và Cường Để", "Phan Châu Trinh và Phan Văn Trường", "Trần Quý Cáp và Huỳnh Thúc Kháng", "Lương Văn Can và Nguyễn Hàm"], ans: 1, exp: "Người liên lạc với Phan Châu Trinh, Phan Văn Trường, tham gia 'Hội những người yêu nước Việt Nam ở Pháp' và gia nhập Đảng Xã hội Pháp (1919)." },
+      { q: "Tháng 6/1919, với tên gọi Nguyễn Ái Quốc, Người đã gửi văn kiện nào tới Hội nghị Vécxai (Versailles)?", opts: ["Chính cương vắn tắt", "Bản Yêu sách của nhân dân An Nam gồm 8 điểm", "Bản án chế độ thực dân Pháp", "Luận cương chính trị"], ans: 1, exp: "Tháng 6/1919, Người gửi Bản Yêu sách 8 điểm đòi quyền tự do dân chủ và bình đẳng cho nhân dân Việt Nam." },
+      { q: "Vào ngày 16 và 17/7/1920, Nguyễn Ái Quốc đã đọc bản Sơ thảo lần thứ nhất 'Đề cương về vấn đề dân tộc và thuộc địa' của Lênin trên tờ báo nào?", opts: ["Báo Người cùng khổ (Le Paria)", "Báo Nhân đạo", "Báo Đời sống công nhân", "Báo Thanh niên"], ans: 1, exp: "Ngày 16 và 17/7/1920, Người đọc Luận cương của Lênin đăng trên báo Nhân đạo — đánh dấu bước nhảy vọt từ chủ nghĩa yêu nước đến chủ nghĩa Mác – Lênin." },
+      { q: "Sự kiện nào vào tháng 12/1920 đưa Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên?", opts: ["Gửi Bản Yêu sách tới Hội nghị Vécxai", "Sáng lập báo Người cùng khổ", "Bỏ phiếu tán thành gia nhập Quốc tế Cộng sản và sáng lập Đảng Cộng sản Pháp tại Đại hội Tours", "Đến Quảng Châu lập nhóm bí mật 9 hội viên"], ans: 2, exp: "Tại Đại hội 18 Đảng Xã hội Pháp ở Tours (12/1920), Người tán thành gia nhập Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp." },
+      { q: "Trong giai đoạn hoạt động tại Pháp (1921 – 1923), Nguyễn Ái Quốc đã sáng lập tờ báo nào?", opts: ["Báo Nhân đạo", "Báo Đời sống công nhân", "Báo Người cùng khổ (Le Paria)", "Báo Tia lửa"], ans: 2, exp: "Tại Pháp (1921–1923), Người viết bài trên báo Nhân đạo, Đời sống công nhân và sáng lập báo Người cùng khổ (Le Paria)." },
+      { q: "Trong thời gian ở Liên Xô (6/1923 – 10/1924), Nguyễn Ái Quốc đã tham dự hai hội nghị quốc tế lớn nào?", opts: ["Hội nghị Vécxai và Đại hội Tours", "Hội nghị Quốc tế Nông dân và Đại hội V Quốc tế Cộng sản", "Đại hội I và Đại hội II Quốc tế Cộng sản", "Hội nghị hợp nhất và Đại hội VI"], ans: 1, exp: "Từ 6/1923 đến 10/1924 tại Liên Xô, Người dự Hội nghị Quốc tế Nông dân và Đại hội V Quốc tế Cộng sản." },
+      { q: "Ngày 11/11/1924, khi đến Quảng Châu (Trung Quốc), Nguyễn Ái Quốc đã bắt liên lạc với tổ chức nào và lập nhóm bí mật gồm bao nhiêu hội viên?", opts: ["Duy Tân hội — 12 hội viên", "Tâm tâm xã — 9 hội viên", "Việt Nam Quang phục hội — 7 hội viên", "Đông Kinh Nghĩa thục — 15 hội viên"], ans: 1, exp: "Tại Quảng Châu, Người bắt liên lạc với Tâm tâm xã và lập nhóm bí mật gồm 9 hội viên." },
+      { q: "Ngoài việc mở lớp huấn luyện chính trị tại Quảng Châu, Nguyễn Ái Quốc còn cử thanh niên ưu tú sang học tại trường nào?", opts: ["Trường Đông Kinh Nghĩa thục", "Trường Đại học Phương Đông ở Matxcơva", "Trường Quân sự Hoàng Phố ở Thượng Hải", "Trường Đại học Paris"], ans: 1, exp: "Người mở lớp huấn luyện chính trị ở Quảng Châu và cử thanh niên ưu tú sang học tại Trường Đại học Phương Đông ở Matxcơva." },
+      { q: "Bước chuẩn bị trực tiếp tại Quảng Châu cuối năm 1924 đã làm nòng cốt để năm 1925 thành lập tổ chức tiền thân nào?", opts: ["Đảng Cộng sản Pháp", "Hội Việt Nam Cách mạng Thanh niên", "Đông Dương Cộng sản Liên đoàn", "Hội những người yêu nước Việt Nam ở Pháp"], ans: 1, exp: "Hoạt động cuối năm 1924 tại Quảng Châu là nòng cốt trực tiếp để năm 1925 lập Hội Việt Nam Cách mạng Thanh niên." },
+      { q: "Ba tổ chức cộng sản lần lượt xuất hiện ở Việt Nam trong năm 1929 là:", opts: ["Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn", "Tâm tâm xã, Duy Tân hội, Việt Nam Quang phục hội", "Đảng Xã hội, Đảng Cộng sản Pháp, Quốc tế Cộng sản", "Đông Dương Cộng sản Đảng, Hội Thanh niên, An Nam Cộng sản Đảng"], ans: 0, exp: "Năm 1929 xuất hiện 3 tổ chức: Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng và Đông Dương Cộng sản Liên đoàn." },
+      { q: "Hội nghị hợp nhất các tổ chức cộng sản thành lập Đảng Cộng sản Việt Nam bắt đầu từ ngày nào và diễn ra ở đâu?", opts: ["Ngày 11/11/1924 tại Quảng Châu", "Từ ngày 6/1/1930 tại Cửu Long (Hương Cảng, Trung Quốc)", "Ngày 16/7/1920 tại Paris", "Ngày 3/2/1929 tại Matxcơva"], ans: 1, exp: "Từ ngày 6/1/1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất tại Cửu Long (Hương Cảng, Trung Quốc)." },
+      { q: "Sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930 đã chấm dứt cuộc khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo kéo dài bao lâu?", opts: ["Hơn một phần tư thế kỷ", "Hơn hai phần ba thế kỷ", "Đúng mười năm", "Gần ba thế kỷ"], ans: 1, exp: "Sự ra đời của Đảng đã chấm dứt hoàn toàn cuộc khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo kéo dài hơn hai phần ba thế kỷ." }
+    ];
+
+    let curQuiz = [], score = 0;
+    function renderQuiz(shuffle = false) {
+      curQuiz = shuffle ? [...quizData].sort(() => Math.random() - 0.5) : [...quizData];
+      score = 0;
+      document.getElementById("quiz-score").textContent = `Điểm: 0 / ${curQuiz.length}`;
+      const wrap = document.getElementById("quiz-container");
+      wrap.innerHTML = "";
+      curQuiz.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-text">Câu ${idx + 1}. ${item.q}</div>
+          <div class="q-options">${item.opts.map((o, oi) => `<button class="q-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${o}</button>`).join("")}</div>
+          <div class="q-explain">💡 ${item.exp}</div>
+        `;
+        const btns = card.querySelectorAll(".q-opt"), exp = card.querySelector(".q-explain");
+        btns.forEach(b => b.addEventListener("click", () => {
+          btns.forEach(x => x.disabled = true);
+          if (Number(b.dataset.oi) === item.ans) {
+            b.classList.add("correct"); score++;
+            document.getElementById("quiz-score").textContent = `Điểm: ${score} / ${curQuiz.length}`;
+          } else {
+            b.classList.add("wrong"); btns[item.ans].classList.add("correct");
+          }
+          exp.classList.add("show");
+        }));
+        wrap.appendChild(card);
+      });
+    }
+    document.getElementById("quiz-reset").onclick = () => renderQuiz(true);
+    renderQuiz(false);
+
+    /* 6. ESSAY OUTLINES */
+    const essayTopics = [
+      {
+        short: "Toàn bộ Câu 6",
+        title: "Đề tổng hợp: Trình bày hoạt động của Nguyễn Ái Quốc (1911 – 1930), sự ra đời và ý nghĩa lịch sử của Đảng Cộng sản Việt Nam",
+        open: "Khái quát cuộc khủng hoảng sâu sắc về đường lối cứu nước và giai cấp lãnh đạo sau thất bại của các phong trào phong kiến (Cần Vương, Yên Thế) và dân chủ tư sản (Đông Du, Duy Tân). Nêu sứ mệnh ra đi của Nguyễn Tất Thành (1911–1920), quá trình chuẩn bị (1921–1924) dẫn tới thành lập Đảng Cộng sản Việt Nam đầu năm 1930.",
+        points: [
+          "1. Khởi đầu (1911): Sinh ra trong gia đình trí thức yêu nước Nghệ An; khâm phục nhưng không tán thành đường lối PBC, PCT → chọn đi sang phương Tây (sào huyệt kẻ thù). Ngày 5/6/1911, từ bến cảng Nhà Rồng, tên Văn Ba làm phụ bếp tàu buôn Pháp.",
+          "2. Khảo sát thực tiễn thế giới (1911–1917): Đi qua Pháp, châu Âu, châu Mỹ, châu Phi → nhận thức bản lề: ở đâu CNĐQ cũng áp bức, người lao động cũng bị bóc lột → xác định rõ bạn và thù.",
+          "3. Hoạt động tại Pháp & bước ngoặt (1917–1920): 12/1917 về Paris, liên lạc Phan Châu Trinh, Phan Văn Trường, vào Đảng Xã hội Pháp (1919); 6/1919 gửi Bản Yêu sách 8 điểm tới Hội nghị Vécxai; 16–17/7/1920 đọc Luận cương Lênin trên báo Nhân đạo (bước nhảy vọt sang CN Mác – Lênin); 12/1920 Đại hội 18 ở Tours tán thành QTCS, sáng lập ĐCS Pháp → người cộng sản VN đầu tiên, tìm thấy con đường CMVS.",
+          "4. Chuẩn bị tư tưởng, chính trị, tổ chức (1921–1924): Pháp (1921–1923: viết báo Nhân đạo, Đời sống công nhân, lập báo Người cùng khổ); Liên Xô (6/1923–10/1924: Hội nghị QT Nông dân, ĐH V QTCS); Quảng Châu (11/11/1924: liên lạc Tâm tâm xã, lập nhóm bí mật 9 hội viên, huấn luyện chính trị, cử học ĐH Phương Đông Matxcơva → tiền đề lập Hội VNCMTN năm 1925).",
+          "5. Thành lập Đảng (Đầu năm 1930): Năm 1929 ra đời 3 tổ chức cộng sản (ĐDCSĐ, ANCSĐ, ĐDCSLĐ) có nguy cơ chia rẽ → từ 6/1/1930 NAQ chủ trì Hội nghị hợp nhất tại Cửu Long (Hương Cảng) lập Đảng Cộng sản Việt Nam, thông qua Chính cương vắn tắt, Sách lược vắn tắt, Điều lệ vắn tắt (Cương lĩnh chính trị đầu tiên).",
+          "6. Ý nghĩa lịch sử: (1) Chấm dứt khủng hoảng hơn 2/3 thế kỷ; (2) Khẳng định giai cấp công nhân trưởng thành, nắm trọn ngọn cờ lãnh đạo; (3) Mở ra kỷ nguyên độc lập tự do, gắn với CMVS thế giới, tiền đề thắng lợi CMT8 năm 1945."
+        ],
+        close: "Khẳng định hành trình 1911–1930 là thiên anh hùng ca về tinh thần độc lập, tự chủ, sáng tạo; kết hợp CN Mác – Lênin với phong trào công nhân và phong trào yêu nước, mở ra trang sử vẻ vang nhất của dân tộc."
+      },
+      {
+        short: "1. Tìm đường (1911–1920)",
+        title: "Đề nhánh 1: Trình bày hành trình tìm đường cứu nước của Nguyễn Ái Quốc giai đoạn 1911 – 1920",
+        open: "Nêu tình trạng khủng hoảng đường lối đầu thế kỷ XX và quyết định khác biệt của người thanh niên Nguyễn Tất Thành chọn đi sang phương Tây tìm con đường cứu nước mới.",
+        points: [
+          "Khởi hành (5/6/1911): Bến cảng Nhà Rồng, tên Văn Ba, làm phụ bếp trên tàu buôn hãng vận tải hợp nhất của Pháp.",
+          "Khảo sát thế giới (1911–1917): Đi qua Pháp, châu Âu, châu Mỹ, châu Phi → rút ra nhận thức bản lề về bản chất áp bức của CNĐQ và tình cảnh giai cấp cần lao → phân định rõ bạn và thù.",
+          "Tại Paris (1917–1919): 12/1917 từ Anh về Pháp, liên lạc Phan Châu Trinh, Phan Văn Trường, tham gia Hội những người yêu nước VN ở Pháp, gia nhập Đảng Xã hội Pháp (1919).",
+          "Bản Yêu sách (6/1919): Lấy tên Nguyễn Ái Quốc gửi Bản Yêu sách 8 điểm tới Hội nghị Vécxai → gây tiếng vang ở Pháp, thức tỉnh trong nước.",
+          "Bước nhảy vọt tư tưởng (16–17/7/1920): Đọc Sơ thảo 'Đề cương về vấn đề dân tộc và thuộc địa' của Lênin trên báo Nhân đạo (trích dẫn câu nói nổi tiếng) → từ chủ nghĩa yêu nước đến chủ nghĩa Mác – Lênin.",
+          "Bước ngoặt chính trị (12/1920): Đại hội 18 Đảng Xã hội Pháp ở Tours → tán thành QTCS, tham gia sáng lập ĐCS Pháp → người cộng sản VN đầu tiên, tìm thấy con đường cách mạng vô sản."
+        ],
+        close: "Tiểu kết: Chặng đường 1911–1920 đã giải quyết căn bản bài toán lịch sử cốt lõi nhất của dân tộc — tìm ra con đường cứu nước đúng đắn."
+      },
+      {
+        short: "2. Chuẩn bị (1921–1924)",
+        title: "Đề nhánh 2: Phân tích quá trình chuẩn bị về lý luận, tư tưởng và tổ chức của Nguyễn Ái Quốc (1921 – 1924)",
+        open: "Sau khi tìm thấy con đường cách mạng vô sản cuối năm 1920, Nguyễn Ái Quốc tập trung toàn lực chuẩn bị các điều kiện về tư tưởng, chính trị và tổ chức để truyền bá về nước.",
+        points: [
+          "Tại Pháp (1921–1923): Hoạt động trong ĐCS Pháp; viết nhiều bài trên báo Nhân đạo, Đời sống công nhân; sáng lập báo Người cùng khổ (Le Paria) tố cáo tội ác thực dân và truyền bá CN Mác – Lênin.",
+          "Tại Liên Xô (6/1923–10/1924): Học tập tại cái nôi CMT10 Nga; dự Hội nghị Quốc tế Nông dân và Đại hội V Quốc tế Cộng sản, chuẩn bị điều kiện về nước trực tiếp lãnh đạo.",
+          "Về Quảng Châu (11/11/1924): Bắt liên lạc với những người yêu nước trong Tâm tâm xã; thành lập nhóm bí mật 9 hội viên.",
+          "Đào tạo cán bộ & xây dựng nòng cốt: Tuyên truyền CN Mác, CMT10 Nga, QTCS; phái hội viên về nước tuyển thanh niên ưu tú sang Quảng Châu mở lớp huấn luyện chính trị hoặc cử sang học Trường Đại học Phương Đông ở Matxcơva → nòng cốt trực tiếp thành lập Hội Việt Nam Cách mạng Thanh niên (1925)."
+        ],
+        close: "Tiểu kết: Giai đoạn 1921–1924 đặt nền móng trực tiếp về lý luận, cán bộ và tổ chức cho sự ra đời tất yếu của Đảng Cộng sản Việt Nam."
+      },
+      {
+        short: "3. Lập Đảng 1930 & Ý nghĩa",
+        title: "Đề nhánh 3: Trình bày Hội nghị thành lập Đảng Cộng sản Việt Nam (đầu năm 1930) và ý nghĩa lịch sử",
+        open: "Khẳng định sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930 là kết quả tất yếu từ quá trình chuẩn bị lâu dài của Nguyễn Ái Quốc và sự phát triển nhảy vọt của phong trào trong nước.",
+        points: [
+          "Bối cảnh 1929: Xuất hiện lần lượt 3 tổ chức cộng sản (Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn) → hoạt động biệt lập, tranh giành ảnh hưởng gây nguy cơ chia rẽ.",
+          "Hội nghị hợp nhất (từ 6/1/1930): Dưới chỉ đạo Quốc tế Cộng sản, Nguyễn Ái Quốc triệu tập và chủ trì tại Cửu Long (Hương Cảng, TQ) → nhất trí hợp nhất thành một chính đảng duy nhất: Đảng Cộng sản Việt Nam.",
+          "Cương lĩnh chính trị đầu tiên: Thông qua Chính cương vắn tắt, Sách lược vắn tắt và Điều lệ vắn tắt do Nguyễn Ái Quốc soạn thảo.",
+          "Ý nghĩa 1: Chấm dứt hoàn toàn cuộc khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo kéo dài hơn 2/3 thế kỷ.",
+          "Ý nghĩa 2: Khẳng định giai cấp công nhân VN đã trưởng thành, giác ngộ lý luận Mác – Lênin và nắm trọn vẹn ngọn cờ lãnh đạo.",
+          "Ý nghĩa 3: Mở ra kỷ nguyên độc lập tự do, gắn CMVN với phong trào CMVS thế giới, tạo tiền đề quyết định thắng lợi Tổng khởi nghĩa Cách mạng tháng Tám năm 1945."
+        ],
+        close: "Kết luận: Đảng ra đời từ sự kết hợp sáng tạo giữa CN Mác – Lênin, phong trào công nhân và phong trào yêu nước, mở ra trang sử vẻ vang nhất của dân tộc."
+      }
+    ];
+
+    const pillsEl = document.getElementById("stage-pills"), outEl = document.getElementById("essay-output");
+    let activeEssay = 0;
+    function renderEssay(idx) {
+      activeEssay = idx;
+      const t = essayTopics[idx];
+      pillsEl.innerHTML = essayTopics.map((s, i) => `<button class="stage-btn ${i === idx ? "active" : ""}" data-i="${i}">${s.short}</button>`).join("");
+      pillsEl.querySelectorAll(".stage-btn").forEach(b => b.onclick = () => renderEssay(Number(b.dataset.i)));
+      outEl.innerHTML = `
+        <h3 style="color:#fff; font-size:1.12rem; margin-bottom:14px;">${t.title}</h3>
+        <div class="essay-step"><h4>1. Mở bài</h4><p>${t.open}</p></div>
+        <div class="essay-step"><h4>2. Triển khai luận điểm &amp; mốc lịch sử ăn điểm</h4><ul class="study-list" style="margin-top:6px;">${t.points.map(p => `<li>${p}</li>`).join("")}</ul></div>
+        <div class="essay-step"><h4>3. Kết bài / Tiểu kết</h4><p style="color:#a7f3d0;">✦ ${t.close}</p></div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Nhớ đủ 6 mốc vàng: 5/6/1911, 6/1919, 7/1920, 12/1920, 11/11/1924, 6/1/1930</label>
+          <label class="check-item"><input type="checkbox" /> Nêu đúng báo Người cùng khổ, Tâm tâm xã, nhóm 9 hội viên, ĐH Phương Đông</label>
+          <label class="check-item"><input type="checkbox" /> Kể đúng tên 3 tổ chức cộng sản 1929 &amp; 3 văn kiện Cương lĩnh 1930</label>
+          <label class="check-item"><input type="checkbox" /> Trình bày đủ 3 ý nghĩa lịch sử &amp; công thức 3 nhân tố ra đời Đảng</label>
+        </div>
+      `;
+    }
+    document.getElementById("random-stage-btn").onclick = () => {
+      let n = Math.floor(Math.random() * essayTopics.length);
+      if (n === activeEssay) n = (n + 1) % essayTopics.length;
+      renderEssay(n);
+    };
+    renderEssay(0);
+  </script>
+</body>
+</html>

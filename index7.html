@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Việt Nam — Câu 7: Tình Thế "Ngàn Cân Treo Sợi Tóc" (1945 – 1946)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.74);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(99, 179, 255, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(14, 116, 144, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.34), transparent 75%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.12), transparent 55%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 34px 24px 26px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.82), rgba(30, 20, 62, 0.68));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.42rem, 3.1vw, 2.3rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      font-size: 0.83rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(7, 11, 28, 0.84);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font: 600 0.9rem inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.32));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-panel { display: none; animation: fadeUp 0.35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Toolbar */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+    .pill-gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .pill-rose { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.4); color: #fecdd3; }
+    .pill-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 52, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      font: 600 0.88rem inherit;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.2); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border-color: rgba(186, 230, 253, 0.45); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(253, 224, 71, 0.45); }
+    .btn.active-toggle { background: linear-gradient(135deg, #059669, #0d9488); border-color: #6ee7b7; }
+
+    /* Keyword Masking */
+    .kw {
+      color: #fde68a;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    body.mask-mode .kw:not(.revealed) {
+      color: transparent !important;
+      background: rgba(99, 102, 241, 0.34);
+      border: 1px dashed rgba(165, 180, 252, 0.68);
+      user-select: none;
+    }
+    body.mask-mode .kw:not(.revealed):hover { background: rgba(56, 189, 248, 0.38); }
+    body.mask-mode .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-bottom: 1px solid #34d399;
+    }
+
+    /* Sub-boxes, Notes & Lists */
+    .sub-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+    }
+    .sub-title { font-weight: 700; color: var(--accent-cyan); margin-bottom: 10px; font-size: 1.03rem; }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.1);
+      border-left: 3px solid var(--accent-rose);
+      font-size: 0.94rem;
+    }
+
+    .study-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .study-list > li { position: relative; padding-left: 20px; }
+    .study-list > li::before { content: "✦"; position: absolute; left: 0; top: 1px; color: var(--accent-cyan); font-size: 0.85rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; min-width: 680px; }
+    thead { background: rgba(56, 189, 248, 0.14); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(148, 163, 255, 0.14); vertical-align: top; }
+    th { color: #bae6fd; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+
+    /* Visual Tab: Parallel 16 & 3 Enemies */
+    .parallel-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .zone-card {
+      padding: 18px;
+      border-radius: 15px;
+    }
+    .zone-north {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(30, 26, 66, 0.8));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .zone-south {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.13), rgba(32, 22, 62, 0.8));
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+    .zone-all {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.13), rgba(20, 28, 62, 0.8));
+      border: 1px solid rgba(167, 139, 250, 0.45);
+    }
+    .parallel-divider {
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px dashed var(--accent-cyan);
+      color: #bae6fd;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .pillar-card {
+      padding: 18px;
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgba(25, 36, 76, 0.8), rgba(40, 24, 74, 0.65));
+      border: 1px solid rgba(148, 163, 255, 0.28);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stat-tile {
+      padding: 14px;
+      border-radius: 13px;
+      background: rgba(15, 23, 52, 0.78);
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      text-align: center;
+    }
+    .stat-num { font-size: 1.3rem; font-weight: 800; color: var(--accent-gold); }
+    .stat-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 28px; margin-top: 12px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent-emerald), var(--accent-rose), var(--accent-gold), var(--accent-cyan));
+      border-radius: 4px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      padding: 14px 18px;
+      background: rgba(15, 22, 48, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .tl-item:hover { transform: translateX(4px); border-color: var(--accent-cyan); }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px; top: 19px; width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      border: 3px solid var(--bg-deep);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+    .tl-year {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .tl-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-left: 8px; text-transform: uppercase; }
+    .tl-badge.ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .tl-badge.warn { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .tl-badge.act { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+
+    /* Flashcards 3D */
+    .fc-container { max-width: 740px; margin: 0 auto; }
+    .fc-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.92rem; color: var(--text-muted); }
+    .fc-scene { perspective: 1200px; height: 340px; cursor: pointer; margin-bottom: 18px; }
+    .fc-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .fc-front { background: linear-gradient(145deg, rgba(20, 30, 70, 0.92), rgba(40, 22, 78, 0.88)); }
+    .fc-back { background: linear-gradient(145deg, rgba(12, 42, 62, 0.94), rgba(22, 32, 68, 0.92)); transform: rotateY(180deg); }
+    .fc-cat { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 12px; }
+    .fc-question { font-size: clamp(1.06rem, 2.4vw, 1.3rem); font-weight: 700; color: #fff; line-height: 1.45; }
+    .fc-answer { font-size: 0.96rem; color: #e2e8f0; line-height: 1.65; }
+    .fc-hint { position: absolute; bottom: 14px; font-size: 0.78rem; color: var(--text-muted); }
+    .fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Quiz */
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .score-pill { padding: 8px 16px; border-radius: 999px; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; font-weight: 700; }
+    .q-card { background: rgba(13, 19, 42, 0.78); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .q-text { font-weight: 700; font-size: 1.01rem; margin-bottom: 14px; color: #fff; }
+    .q-options { display: grid; gap: 9px; }
+    .q-opt {
+      text-align: left;
+      font: 400 0.94rem inherit;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--accent-emerald); color: #d1fae5; font-weight: 600; }
+    .q-opt.wrong { background: rgba(244, 63, 94, 0.24); border-color: var(--accent-rose); color: #ffe4e6; }
+    .q-explain { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-cyan); font-size: 0.9rem; color: #e0f2fe; display: none; }
+    .q-explain.show { display: block; }
+
+    /* Essay */
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+    .stage-btn {
+      font: 600 0.86rem inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .stage-btn.active, .stage-btn:hover { color: #fff; border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.18); }
+    .essay-box { background: rgba(10, 16, 38, 0.86); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 22px; }
+    .essay-step { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed rgba(148, 163, 255, 0.2); }
+    .essay-step:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .essay-step h4 { color: var(--accent-gold); margin-bottom: 6px; font-size: 0.98rem; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+    .check-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 255, 0.18); font-size: 0.88rem; cursor: pointer; }
+    .check-item input { accent-color: var(--accent-emerald); width: 16px; height: 16px; }
+
+    .footer-note { text-align: center; color: var(--text-muted); font-size: 0.84rem; margin-top: 32px; opacity: 0.85; }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 15px 20px; }
+      .card { padding: 18px 14px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+      .fc-scene { height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">✦ Ôn Thi Đại Học • Lịch Sử Việt Nam ✦</div>
+      <h1>CÂU 7. TÌNH THẾ "NGÀN CÂN TREO SỢI TÓC" CỦA CHÍNH PHỦ VIỆT NAM DÂN CHỦ CỘNG HÒA TRONG NĂM ĐẦU TIÊN</h1>
+      <p style="color: var(--text-muted); max-width: 820px; margin: 0 auto;">
+        Sau ngày <strong style="color:#fde68a;">02/9/1945</strong>, chính quyền cách mạng non trẻ phải đương đầu đồng thời với <strong style="color:#fda4af;">giặc đói, giặc dốt và giặc ngoại xâm – nội phản</strong> từ nhiều phía, nhưng vẫn đứng vững và trưởng thành vượt bậc.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip">🚩 02/9/1945: Khai sinh VNDCCH</span>
+        <span class="meta-chip">🗺️ Hiệp ước Potsdam • Vĩ tuyến 16</span>
+        <span class="meta-chip">⚔️ 23/9/1945: Nam Bộ kháng chiến</span>
+        <span class="meta-chip">🔥 19/12/1946: Toàn quốc kháng chiến</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Chế độ học">
+      <button class="tab-btn active" data-tab="study">📖 Học bài &amp; Che từ khóa</button>
+      <button class="tab-btn" data-tab="visual">🗺️ Sơ đồ Vĩ tuyến 16 &amp; Mốc năm</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards 3D</button>
+      <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (15 câu)</button>
+      <button class="tab-btn" data-tab="essay">🎯 Dàn ý Tự luận</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HỌC BÀI ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="study-toolbar">
+        <div class="toolbar-group">
+          <button id="toggleMaskBtn" class="btn btn-primary">👁️ Bật chế độ Che từ khóa</button>
+          <button id="revealAllBtn" class="btn">✨ Hiện lại tất cả</button>
+          <button id="hideAllBtn" class="btn">🔒 Che lại tất cả</button>
+        </div>
+        <span style="font-size:0.84rem; color: var(--text-muted);">
+          Mẹo: Bật chế độ che để luyện thuộc quân số các thế lực ngoại xâm và các mốc ngày tháng 9/1945 – 12/1946.
+        </span>
+      </div>
+
+      <!-- Mở bài -->
+      <div class="card">
+        <h2 class="card-title">🌌 Khái Quát Mở Đầu</h2>
+        <p>
+          Ngày <span class="kw">2/9/1945</span>, tại <span class="kw">Quảng trường Ba Đình</span>, Chủ tịch Hồ Chí Minh đọc bản <span class="kw">Tuyên ngôn độc lập</span>, khai sinh nước <span class="kw">Việt Nam Dân chủ Cộng hòa</span>. Ngay trong năm đầu tiên sau khi giành được độc lập, chính quyền cách mạng non trẻ phải đối mặt với muôn vàn thử thách chồng chất về cả <span class="kw">đối nội lẫn đối ngoại</span>, đẩy vận mệnh dân tộc vào tình thế <span class="kw">"ngàn cân treo sợi tóc"</span>.
+        </p>
+      </div>
+
+      <!-- Mục 1: Thuận lợi -->
+      <div class="card">
+        <h2 class="card-title">1. Bối cảnh thuận lợi cơ bản của nước Việt Nam mới <span class="pill pill-green">Điểm tựa vững chắc</span></h2>
+        <ul class="study-list">
+          <li>
+            <strong>Về quốc tế:</strong> <span class="kw">Hệ thống các nước xã hội chủ nghĩa</span> hình thành, trong đó <span class="kw">Liên Xô</span> trở thành thành trì của cách mạng thế giới. <span class="kw">Phong trào đấu tranh giải phóng dân tộc</span> và <span class="kw">phong trào công nhân</span> tại các nước tư bản phát triển mạnh mẽ, làm lay chuyển hệ thống thuộc địa của chủ nghĩa đế quốc.
+          </li>
+          <li>
+            <strong>Về trong nước:</strong> Nhân dân cả nước vừa giành được độc lập nên có <span class="kw">tinh thần phấn khởi</span>, <span class="kw">ủng hộ tuyệt đối Chính phủ Việt Nam Dân chủ Cộng hòa</span> và đặt trọn niềm tin vào <span class="kw">sự lãnh đạo sáng suốt của Chủ tịch Hồ Chí Minh</span>.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Mục 2: Khó khăn -->
+      <div class="card">
+        <h2 class="card-title">2. Những khó khăn đẩy đất nước vào tình thế "ngàn cân treo sợi tóc" <span class="pill pill-rose">Thử thách toàn diện</span></h2>
+
+        <div class="sub-box">
+          <div class="sub-title">2.1. Khó khăn về đối nội (Chính trị, kinh tế, tài chính và xã hội)</div>
+          <ul class="study-list">
+            <li>
+              <strong>Chính quyền và lực lượng vũ trang còn non trẻ:</strong> Nhà nước mới ra đời <span class="kw">chưa được quốc tế công nhận</span> và còn <span class="kw">thiếu kinh nghiệm quản lý</span>. Lực lượng vũ trang cách mạng mới hình thành, trang bị còn nhiều thiếu thốn.
+            </li>
+            <li>
+              <strong>Kinh tế nghèo nàn, tài chính trống rỗng:</strong> Nền kinh tế <span class="kw">kiệt quệ</span> và <span class="kw">ngân sách nhà nước trống rỗng</span>. Theo đánh giá của người nước ngoài lúc bấy giờ, chỉ riêng gánh nặng về kinh tế và tài chính cũng đủ khiến nền cộng hòa non trẻ phải nghiêng ngả và sụp đổ.
+            </li>
+            <li>
+              <strong>Hậu quả xã hội nặng nề:</strong> Chế độ cũ để lại những di hại nghiêm trọng, nổi bật là <span class="kw">nạn đói</span> và <span class="kw">nạn dốt (mù chữ)</span> đe dọa trực tiếp đến đời sống của đông đảo nhân dân.
+            </li>
+          </ul>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-rose);">2.2. Khó khăn về đối ngoại: Nạn ngoại xâm và các thế lực nội phản</div>
+          <p style="margin-bottom: 10px; color: var(--text-muted);">
+            Theo <span class="kw">Hiệp ước Potsdam</span>, quân Đồng Minh gồm <span class="kw">quân Anh và Trung Hoa Dân Quốc</span> tiến vào Việt Nam với danh nghĩa <span class="kw">giải giáp vũ khí quân Nhật</span>, nhưng thực chất đều mang âm mưu <span class="kw">hạ bệ Chính phủ Việt Nam Dân chủ Cộng hòa</span>:
+          </p>
+          <ul class="study-list">
+            <li>
+              <strong>Ở miền Bắc (từ <span class="kw">vĩ tuyến 16 trở ra</span>):</strong> <span class="kw">Hơn 20 vạn quân Tưởng Giới Thạch</span> kéo vào đốt phá, cướp bóc, vơ vét kinh tế và tìm cách đưa lực lượng thân Trung Quốc lên nắm quyền. Đi theo quân Tưởng là các đảng phái tay sai như <span class="kw">Việt Quốc, Việt Cách</span> ra sức chống phá, ép Chính phủ ta cung cấp lương thực, thực phẩm và đòi <span class="kw">nhượng bộ nhiều ghế trong Quốc hội cũng như Chính phủ</span>.
+            </li>
+            <li>
+              <strong>Ở miền Nam (từ <span class="kw">vĩ tuyến 16 trở vào</span>):</strong> Chỉ <span class="kw">4 ngày</span> sau khi Việt Nam tuyên bố độc lập, <span class="kw">hơn 1 vạn quân Anh</span> có mặt ở Sài Gòn, theo sau là liên quân Anh – Pháp. Quân Anh tạo điều kiện và <span class="kw">tái vũ trang cho thực dân Pháp</span> quay lại xâm lược. Ngày <span class="kw">19/9/1945</span>, Pháp tuyên bố lập chính quyền tại miền Nam; đến ngày <span class="kw">23/9/1945</span>, được Anh giúp đỡ, Pháp nổ súng <span class="kw">đánh chiếm Sài Gòn</span>. Ngày <span class="kw">9/10/1945</span>, tướng <span class="kw">Leclerc</span> đưa <span class="kw">40.000 quân Pháp</span> đến Sài Gòn và mở rộng đánh chiếm các tỉnh Nam Bộ.
+            </li>
+            <li>
+              <strong>Tàn quân Nhật:</strong> Trên đất nước ta lúc này vẫn còn <span class="kw">khoảng 6 vạn quân Nhật</span> chưa giải giáp xong, làm tình hình an ninh thêm phức tạp.
+            </li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Địa bàn</th><th>Lực lượng &amp; Quy mô</th><th>Danh nghĩa &amp; Hành động thực tế</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Miền Bắc</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">(Từ vĩ tuyến 16 trở ra)</span></td>
+                  <td><span class="kw">Hơn 20 vạn quân Tưởng Giới Thạch</span> cùng tay sai (<span class="kw">Việt Quốc, Việt Cách</span>).</td>
+                  <td>Danh nghĩa giải giáp quân Nhật; thực chất cướp bóc, vơ vét kinh tế, chống phá chính quyền, đòi cung cấp lương thực và nhượng bộ ghế trong Quốc hội, Chính phủ.</td>
+                </tr>
+                <tr>
+                  <td><strong>Miền Nam</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">(Từ vĩ tuyến 16 trở vào)</span></td>
+                  <td><span class="kw">Hơn 1 vạn quân Anh</span> và <span class="kw">40.000 quân Pháp</span> (tướng Leclerc đưa sang tháng 10/1945).</td>
+                  <td>Quân Anh giám sát quân Nhật đầu hàng nhưng tái vũ trang cho Pháp; Pháp nổ súng chiếm Sài Gòn (<span class="kw">23/9/1945</span>) và mở rộng đánh chiếm Nam Bộ.</td>
+                </tr>
+                <tr>
+                  <td><strong>Trên cả nước</strong></td>
+                  <td><span class="kw">Khoảng 6 vạn quân Nhật</span>.</td>
+                  <td>Lực lượng tàn quân chưa giải giáp xong, tạo thêm áp lực lớn về an ninh và trật tự đối với chính quyền cách mạng non trẻ.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            ⚠️ <strong>Nhận định chung:</strong> Sự hội tụ cùng lúc của <span class="kw">giặc đói, giặc dốt và giặc ngoại xâm</span> từ nhiều phía đã đặt nước Việt Nam Dân chủ Cộng hòa vào tình thế vô cùng hiểm nghèo, đòi hỏi những quyết sách đối nội và đối ngoại <span class="kw">linh hoạt, kiên quyết</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mục 3: Bản lĩnh vượt qua & Thành tựu -->
+      <div class="card">
+        <h2 class="card-title">3. Bản lĩnh vượt qua thử thách và thành tựu trong năm đầu tiên <span class="pill pill-gold">Đứng vững &amp; Củng cố</span></h2>
+        <p style="color: var(--text-muted); margin-bottom: 10px;">
+          Trái với dự đoán của giới quan sát nước ngoài rằng nền Cộng hòa sẽ nhanh chóng sụp đổ, Chính phủ Hồ Chí Minh đã từng bước đưa đất nước vượt qua thác ghềnh bằng những biện pháp đối nội và đối ngoại sáng suốt:
+        </p>
+        <ul class="study-list">
+          <li>
+            <strong>Bảo vệ độc lập và tranh thủ thời gian chuẩn bị kháng chiến:</strong> Từ <span class="kw">cuối tháng 9/1945</span>, các đoàn quân <span class="kw">"Nam tiến"</span> của <span class="kw">Vệ quốc đoàn</span> lên đường vào Nam Bộ chiến đấu ngăn chặn, làm chậm bước tiến của quân Pháp. Song song đó, trong suốt <span class="kw">năm 1946</span>, Chính phủ kiên trì <span class="kw">thương lượng ngoại giao với Pháp</span> nhằm cứu vãn hòa bình và kéo dài thời gian chuẩn bị lực lượng trước khi buộc phải phát động cuộc <span class="kw">kháng chiến toàn quốc vào đêm 19/12/1946</span>.
+          </li>
+          <li>
+            <strong>Củng cố chế độ mới và ổn định đời sống nhân dân:</strong> Chỉ trong năm đầu tiên sau Cách mạng tháng Tám, nước Việt Nam Dân chủ Cộng hòa không những đứng vững mà ngày càng được củng cố: <span class="kw">nạn đói được đẩy lùi</span>, <span class="kw">kinh tế từng bước hồi phục và phát triển</span>, <span class="kw">nạn mù chữ dần được thanh toán</span>, <span class="kw">văn hóa – giáo dục có bước tiến mới</span>, <span class="kw">an ninh quốc phòng và lực lượng vũ trang được tăng cường</span>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SƠ ĐỒ VĨ TUYẾN 16 & MỐC NĂM ==================== -->
+    <section id="tab-visual" class="tab-panel">
+      <!-- Sơ đồ địa bàn Vĩ tuyến 16 -->
+      <div class="card">
+        <h2 class="card-title">🗺️ Sơ Đồ "Thù Trong Giặc Ngoài" Theo Hiệp Ước Potsdam (Cuối 1945)</h2>
+        <div class="parallel-box">
+          <div class="zone-card zone-north">
+            <h3 style="color:#fde68a; font-size:1.05rem; margin-bottom:6px;">⬆️ MIỀN BẮC (Từ Vĩ tuyến 16 trở ra)</h3>
+            <p style="font-size:0.92rem;"><strong>&gt; 20 vạn quân Tưởng Giới Thạch</strong> + tay sai <strong>Việt Quốc, Việt Cách</strong> → cướp bóc, vơ vét kinh tế, ép cung cấp lương thực, đòi nhượng bộ ghế Quốc hội &amp; Chính phủ, mưu đưa lực lượng thân Trung Quốc lên nắm quyền.</p>
+          </div>
+
+          <div class="parallel-divider">═══════════ RANH GIỚI GIẢI GIÁP: VĨ TUYẾN 16 ═══════════</div>
+
+          <div class="zone-card zone-south">
+            <h3 style="color:#fda4af; font-size:1.05rem; margin-bottom:6px;">⬇️ MIỀN NAM (Từ Vĩ tuyến 16 trở vào)</h3>
+            <p style="font-size:0.92rem;"><strong>&gt; 1 vạn quân Anh</strong> (có mặt ở Sài Gòn chỉ 4 ngày sau 2/9) tái vũ trang cho Pháp + <strong>40.000 quân Pháp</strong> (tướng Leclerc đưa sang 9/10/1945) → 19/9 lập chính quyền miền Nam, <strong>23/9/1945 nổ súng chiếm Sài Gòn</strong>, mở rộng đánh Nam Bộ.</p>
+          </div>
+
+          <div class="zone-card zone-all">
+            <h3 style="color:#ddd6fe; font-size:1.02rem; margin-bottom:5px;">🌐 TRÊN TOÀN QUỐC</h3>
+            <p style="font-size:0.92rem;"><strong>~ 6 vạn tàn quân Nhật</strong> chưa giải giáp xong → tạo áp lực lớn về an ninh, trật tự cho chính quyền cách mạng non trẻ.</p>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-tile"><div class="stat-num">&gt; 20 vạn</div><div class="stat-desc">Quân Tưởng ở miền Bắc</div></div>
+          <div class="stat-tile"><div class="stat-num">&gt; 1 vạn</div><div class="stat-desc">Quân Anh ở miền Nam</div></div>
+          <div class="stat-tile"><div class="stat-num">40.000</div><div class="stat-desc">Quân Pháp (Leclerc, 9/10/1945)</div></div>
+          <div class="stat-tile"><div class="stat-num">~ 6 vạn</div><div class="stat-desc">Tàn quân Nhật chưa giải giáp</div></div>
+        </div>
+      </div>
+
+      <!-- 3 loại giặc -->
+      <div class="card">
+        <h2 class="card-title">⚔️ Hội Tụ 3 Thứ Giặc &amp; Kết Quả Năm Đầu Tiên</h2>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pill pill-gold">1. Giặc đói</span>
+            <h3 style="color:#fff; font-size:1.02rem; margin:8px 0 6px;">Kinh tế kiệt quệ, ngân sách trống rỗng</h3>
+            <p style="font-size:0.89rem; color:var(--text-muted);">→ <strong>Thành tựu:</strong> Nạn đói được đẩy lùi, kinh tế từng bước hồi phục và phát triển.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pill">2. Giặc dốt</span>
+            <h3 style="color:#fff; font-size:1.02rem; margin:8px 0 6px;">Nạn mù chữ nặng nề do chế độ cũ để lại</h3>
+            <p style="font-size:0.89rem; color:var(--text-muted);">→ <strong>Thành tựu:</strong> Nạn mù chữ dần được thanh toán, văn hóa – giáo dục có bước tiến mới.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pill pill-rose">3. Giặc ngoại xâm &amp; nội phản</span>
+            <h3 style="color:#fff; font-size:1.02rem; margin:8px 0 6px;">Tưởng, Anh, Pháp, tàn quân Nhật &amp; Việt Quốc, Việt Cách</h3>
+            <p style="font-size:0.89rem; color:var(--text-muted);">→ <strong>Thành tựu:</strong> Đoàn quân "Nam tiến" kìm chân Pháp; thương lượng suốt 1946; tăng cường an ninh quốc phòng &amp; LLVT.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trục mốc sự kiện -->
+      <div class="card">
+        <h2 class="card-title">🪐 Trục Mốc Thời Gian Trọng Yếu (02/9/1945 – 19/12/1946)</h2>
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card">
+        <div class="fc-container">
+          <div class="fc-meta">
+            <span id="fc-counter">Thẻ 1 / 15</span>
+            <span id="fc-mastered" style="color: var(--accent-emerald); font-weight: 700;">Đã thuộc: 0 / 15</span>
+          </div>
+          <div class="fc-scene" id="fc-scene">
+            <div class="fc-card" id="fc-card">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fc-cat"></div>
+                <div class="fc-question" id="fc-question"></div>
+                <div class="fc-hint">👆 Bấm vào thẻ (hoặc Space) để lật xem đáp án</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat">Đáp án chuẩn ôn thi</div>
+                <div class="fc-answer" id="fc-answer"></div>
+                <div class="fc-hint">👆 Bấm để quay lại mặt trước</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+            <button class="btn btn-primary" id="fc-flip">🔄 Lật thẻ</button>
+            <button class="btn" id="fc-mark" style="border-color: var(--accent-emerald); color: #6ee7b7;">✅ Đánh dấu đã thuộc</button>
+            <button class="btn" id="fc-next">Thẻ tiếp ➡️</button>
+            <button class="btn btn-gold" id="fc-shuffle">🔀 Xáo trộn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">📝 Trắc Nghiệm Kiểm Tra Nhanh (15 Câu)</h2>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Kiểm tra chắc bối cảnh thuận lợi, quân số từng lực lượng, mốc ngày tháng và thành tựu năm đầu tiên.</p>
+          </div>
+          <div class="toolbar-group">
+            <span class="score-pill" id="quiz-score">Điểm: 0 / 15</span>
+            <button class="btn btn-gold" id="quiz-reset">🔄 Làm lại &amp; Xáo trộn</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DÀN Ý TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">🎯 Luyện Dàn Ý Tự Luận — Câu 7</h2>
+            <p style="font-size:0.9rem; color: var(--text-muted);">Ôn dàn ý toàn bộ Câu 7 hoặc bốc thăm từng nhánh trọng tâm (Thuận lợi, Đối nội, Đối ngoại, Bản lĩnh &amp; Thành tựu).</p>
+          </div>
+          <button class="btn btn-primary" id="random-stage-btn">🎲 Bốc thăm ngẫu nhiên 1 đề</button>
+        </div>
+        <div class="stage-pills" id="stage-pills"></div>
+        <div class="essay-box" id="essay-output"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">✦ Chúc bạn ôn tập Câu 7 thật chắc và đạt điểm tối đa trong kỳ thi! ✦</p>
+  </div>
+
+  <script>
+    /* 1. COSMOS CANVAS */
+    (function () {
+      const c = document.getElementById("cosmos-canvas"), ctx = c.getContext("2d");
+      let w, h, stars = [], shoots = [];
+      function resize() {
+        w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(200, Math.floor((w * h) / 7500)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.3,
+          a: Math.random() * 0.8 + 0.2, d: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#fff")
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.a += s.d; if (s.a <= 0.15 || s.a >= 1) s.d *= -1;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue; ctx.globalAlpha = s.a; ctx.fill();
+        }
+        if (Math.random() < 0.007 && shoots.length < 2) {
+          shoots.push({ x: Math.random() * w * 0.85, y: Math.random() * h * 0.35, vx: 7, vy: 3.5, life: 1 });
+        }
+        for (let i = shoots.length - 1; i >= 0; i--) {
+          const st = shoots[i], g = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          g.addColorStop(0, `rgba(255,255,255,${st.life})`); g.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8); ctx.stroke();
+          st.x += st.vx; st.y += st.vy; st.life -= 0.02;
+          if (st.life <= 0) shoots.splice(i, 1);
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", resize); resize(); draw();
+    })();
+
+    /* 2. TABS & MASKING */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const keywords = document.querySelectorAll(".kw");
+    toggleMaskBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("mask-mode");
+      toggleMaskBtn.classList.toggle("active-toggle", on);
+      toggleMaskBtn.textContent = on ? "🙈 Đang bật Che từ khóa (Tắt)" : "👁️ Bật chế độ Che từ khóa";
+      if (!on) keywords.forEach(k => k.classList.remove("revealed"));
+    });
+    keywords.forEach(k => k.addEventListener("click", () => { if (document.body.classList.contains("mask-mode")) k.classList.toggle("revealed"); }));
+    document.getElementById("revealAllBtn").addEventListener("click", () => keywords.forEach(k => k.classList.add("revealed")));
+    document.getElementById("hideAllBtn").addEventListener("click", () => {
+      document.body.classList.add("mask-mode");
+      toggleMaskBtn.classList.add("active-toggle");
+      toggleMaskBtn.textContent = "🙈 Đang bật Che từ khóa (Tắt)";
+      keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    /* 3. TIMELINE */
+    const timelineData = [
+      { year: "02/9/1945", type: "ok", badge: "Khai sinh", title: "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn độc lập tại Quảng trường Ba Đình", desc: "Khai sinh nước Việt Nam Dân chủ Cộng hòa — nhân dân phấn khởi ủng hộ tuyệt đối Chính phủ mới." },
+      { year: "06/9/1945 (4 ngày sau 2/9)", type: "warn", badge: "Miền Nam", title: "Hơn 1 vạn quân Anh có mặt ở Sài Gòn", desc: "Theo Hiệp ước Potsdam vào giải giáp quân Nhật từ vĩ tuyến 16 trở vào, nhưng tạo điều kiện và tái vũ trang cho thực dân Pháp." },
+      { year: "19/9/1945", type: "warn", badge: "Âm mưu Pháp", title: "Pháp tuyên bố lập chính quyền tại miền Nam", desc: "Bước leo thang chính trị công khai nhằm tái lập ách đô hộ thực dân ở Nam Bộ." },
+      { year: "23/9/1945", type: "warn", badge: "Xâm lược lại", title: "Quân Pháp nổ súng đánh chiếm Sài Gòn", desc: "Được sự giúp đỡ của quân Anh, Pháp chính thức nổ súng xâm lược nước ta lần thứ hai." },
+      { year: "Cuối tháng 9/1945", type: "act", badge: "Chi viện Nam Bộ", title: "Các đoàn quân 'Nam tiến' của Vệ quốc đoàn lên đường", desc: "Chiến đấu ngăn chặn, làm chậm bước tiến của quân Pháp tại mặt trận Nam Bộ." },
+      { year: "09/10/1945", type: "warn", badge: "Tăng viện Pháp", title: "Tướng Leclerc đưa 40.000 quân Pháp đến Sài Gòn", desc: "Mở rộng đánh chiếm các tỉnh Nam Bộ, gia tăng áp lực quân sự cực lớn ở phía Nam." },
+      { year: "Suốt năm 1946", type: "act", badge: "Ngoại giao & Củng cố", title: "Kiên trì thương lượng với Pháp & Đẩy lùi giặc đói, giặc dốt", desc: "Cứu vãn hòa bình, kéo dài thời gian chuẩn bị lực lượng; đẩy lùi nạn đói, thanh toán dần mù chữ, tăng cường quốc phòng và LLVT." },
+      { year: "Đêm 19/12/1946", type: "act", badge: "Bước ngoặt", title: "Phát động cuộc kháng chiến toàn quốc", desc: "Chính quyền đã đứng vững và được củng cố vững chắc, sẵn sàng bước vào cuộc kháng chiến toàn dân chống Pháp." }
+    ];
+
+    document.getElementById("timeline-list").innerHTML = timelineData.map(it => `
+      <div class="tl-item">
+        <div><span class="tl-year">${it.year}</span><span class="tl-badge ${it.type}">${it.badge}</span></div>
+        <h3 style="font-size:1.01rem; margin:4px 0 5px; color:#fff;">${it.title}</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted);">${it.desc}</p>
+      </div>
+    `).join("");
+
+    /* 4. FLASHCARDS (15) */
+    const fcBase = [
+      { cat: "Mở đầu", q: "Sự kiện mở đầu nước Việt Nam mới và tên gọi tình thế đất nước trong năm đầu tiên?", a: "Ngày <strong>2/9/1945</strong>, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc <strong>Tuyên ngôn độc lập</strong>, khai sinh nước VNDCCH. Đất nước lập tức rơi vào tình thế <strong>\"ngàn cân treo sợi tóc\"</strong>." },
+      { cat: "1. Thuận lợi quốc tế", q: "Những thuận lợi cơ bản về mặt quốc tế của nước Việt Nam mới năm 1945?", a: "• <strong>Hệ thống các nước XHCN</strong> hình thành, trong đó <strong>Liên Xô</strong> là thành trì cách mạng thế giới.<br>• <strong>Phong trào giải phóng dân tộc</strong> và <strong>phong trào công nhân</strong> tại các nước tư bản phát triển mạnh, làm lay chuyển hệ thống thuộc địa CNĐQ." },
+      { cat: "1. Thuận lợi trong nước", q: "Điểm tựa thuận lợi quan trọng nhất ở trong nước của Chính phủ VNDCCH là gì?", a: "Nhân dân cả nước vừa giành độc lập nên có <strong>tinh thần phấn khởi</strong>, <strong>ủng hộ tuyệt đối Chính phủ VNDCCH</strong> và đặt trọn niềm tin vào sự lãnh đạo sáng suốt của <strong>Chủ tịch Hồ Chí Minh</strong>." },
+      { cat: "2.1 Khó khăn chính trị – QS", q: "Khó khăn về chính quyền và lực lượng vũ trang sau Cách mạng tháng Tám?", a: "Nhà nước mới ra đời <strong>chưa được quốc tế công nhận</strong>, còn <strong>thiếu kinh nghiệm quản lý</strong>; lực lượng vũ trang cách mạng mới hình thành, trang bị còn nhiều thiếu thốn." },
+      { cat: "2.1 Khó khăn KT – TC", q: "Tình hình kinh tế – tài chính và đánh giá của người nước ngoài lúc bấy giờ?", a: "Kinh tế <strong>kiệt quệ</strong>, ngân sách nhà nước <strong>trống rỗng</strong>. Người nước ngoài đánh giá chỉ riêng gánh nặng kinh tế – tài chính cũng đủ khiến nền cộng hòa non trẻ phải nghiêng ngả và sụp đổ." },
+      { cat: "2.1 Hậu quả xã hội", q: "Hai di hại xã hội nặng nề nhất do chế độ cũ để lại đe dọa đời sống nhân dân?", a: "<strong>Nạn đói</strong> và <strong>nạn dốt (mù chữ)</strong>." },
+      { cat: "2.2 Hiệp ước Potsdam", q: "Theo Hiệp ước Potsdam, hai lực lượng Đồng Minh nào vào Việt Nam với danh nghĩa gì và âm mưu thực chất ra sao?", a: "<strong>Quân Anh</strong> (từ vĩ tuyến 16 trở vào) và <strong>Trung Hoa Dân Quốc</strong> (từ vĩ tuyến 16 trở ra) vào danh nghĩa <strong>giải giáp vũ khí quân Nhật</strong>, nhưng thực chất đều mưu <strong>hạ bệ Chính phủ VNDCCH</strong>." },
+      { cat: "2.2 Miền Bắc (Vĩ tuyến 16+)", q: "Quy mô và hành động chống phá của quân Tưởng cùng tay sai ở miền Bắc?", a: "• <strong>Hơn 20 vạn quân Tưởng Giới Thạch:</strong> đốt phá, cướp bóc, vơ vét kinh tế, mưu đưa lực lượng thân Trung Quốc nắm quyền.<br>• Tay sai <strong>Việt Quốc, Việt Cách:</strong> chống phá, ép cung cấp lương thực, thực phẩm, đòi <strong>nhượng bộ nhiều ghế trong Quốc hội &amp; Chính phủ</strong>." },
+      { cat: "2.2 Miền Nam (Quân Anh)", q: "Quân Anh có mặt ở Sài Gòn lúc nào, quy mô bao nhiêu và đã làm gì tiếp tay cho Pháp?", a: "Chỉ <strong>4 ngày</strong> sau 2/9/1945, <strong>hơn 1 vạn quân Anh</strong> có mặt ở Sài Gòn (theo sau là liên quân Anh – Pháp), tạo điều kiện và <strong>tái vũ trang cho thực dân Pháp</strong> quay lại xâm lược." },
+      { cat: "2.2 Miền Nam (Mốc Pháp đánh)", q: "Nêu 3 mốc ngày tháng quan trọng của thực dân Pháp tại miền Nam (9 – 10/1945)?", a: "• <strong>19/9/1945:</strong> Pháp tuyên bố lập chính quyền tại miền Nam.<br>• <strong>23/9/1945:</strong> Được Anh giúp đỡ, Pháp nổ súng <strong>đánh chiếm Sài Gòn</strong>.<br>• <strong>9/10/1945:</strong> Tướng <strong>Leclerc</strong> đưa <strong>40.000 quân Pháp</strong> đến Sài Gòn, mở rộng đánh chiếm Nam Bộ." },
+      { cat: "2.2 Tàn quân Nhật", q: "Số lượng và tác động của tàn quân Nhật trên cả nước cuối năm 1945?", a: "Còn <strong>khoảng 6 vạn quân Nhật</strong> chưa giải giáp xong, tạo thêm áp lực lớn về an ninh và trật tự cho chính quyền non trẻ." },
+      { cat: "2. Nhận định chung", q: "Ba thứ giặc hội tụ cùng lúc tạo nên tình thế 'ngàn cân treo sợi tóc' là gì?", a: "<strong>Giặc đói, giặc dốt và giặc ngoại xâm</strong> (cùng các thế lực nội phản) từ nhiều phía → đòi hỏi quyết sách đối nội, đối ngoại linh hoạt và kiên quyết." },
+      { cat: "3. Quân sự & Ngoại giao", q: "Chính phủ đã bảo vệ độc lập và tranh thủ thời gian chuẩn bị kháng chiến như thế nào?", a: "• Cuối <strong>9/1945:</strong> Phái các đoàn quân <strong>\"Nam tiến\"</strong> của Vệ quốc đoàn vào Nam Bộ ngăn chặn, làm chậm bước tiến Pháp.<br>• Suốt <strong>năm 1946:</strong> Kiên trì thương lượng ngoại giao với Pháp cứu vãn hòa bình, kéo dài thời gian chuẩn bị trước khi phát động <strong>kháng chiến toàn quốc đêm 19/12/1946</strong>." },
+      { cat: "3. Thành tựu năm đầu", q: "Kể tên 5 thành tựu nổi bật giúp nước VNDCCH đứng vững và củng cố sau năm đầu tiên?", a: "1. <strong>Nạn đói được đẩy lùi</strong>.<br>2. <strong>Kinh tế</strong> từng bước hồi phục và phát triển.<br>3. <strong>Nạn mù chữ</strong> dần được thanh toán.<br>4. <strong>Văn hóa – giáo dục</strong> có bước tiến mới.<br>5. <strong>An ninh quốc phòng và LLVT</strong> được tăng cường." },
+      { cat: "Tổng hợp quân số", q: "Đọc nhanh 4 con số quân ngoại xâm có mặt ở Việt Nam cuối năm 1945?", a: "• Quân Tưởng (Bắc vĩ tuyến 16): <strong>&gt; 20 vạn</strong>.<br>• Quân Anh (Nam vĩ tuyến 16): <strong>&gt; 1 vạn</strong>.<br>• Quân Pháp (Leclerc): <strong>40.000 quân</strong>.<br>• Tàn quân Nhật (cả nước): <strong>~ 6 vạn</strong>." }
+    ];
+
+    let fcDeck = fcBase.map((c, i) => ({ ...c, id: i })), fcIdx = 0;
+    const mastered = new Set();
+    const fcCard = document.getElementById("fc-card");
+    function renderFC() {
+      const c = fcDeck[fcIdx];
+      fcCard.classList.remove("flipped");
+      document.getElementById("fc-cat").textContent = c.cat;
+      document.getElementById("fc-question").innerHTML = c.q;
+      document.getElementById("fc-answer").innerHTML = c.a;
+      document.getElementById("fc-counter").textContent = `Thẻ ${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-mastered").textContent = `Đã thuộc: ${mastered.size} / ${fcDeck.length}`;
+      document.getElementById("fc-mark").textContent = mastered.has(c.id) ? "💚 Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+    }
+    document.getElementById("fc-scene").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-flip").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-prev").onclick = () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-next").onclick = () => { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-mark").onclick = () => { const id = fcDeck[fcIdx].id; mastered.has(id) ? mastered.delete(id) : mastered.add(id); renderFC(); };
+    document.getElementById("fc-shuffle").onclick = () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFC(); };
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
+      if (e.code === "Space") { e.preventDefault(); fcCard.classList.toggle("flipped"); }
+      if (e.code === "ArrowRight") { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); }
+      if (e.code === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); }
+    });
+    renderFC();
+
+    /* 5. QUIZ (15 QUESTIONS) */
+    const quizData = [
+      { q: "Yếu tố quốc tế nào là điểm tựa thuận lợi cơ bản cho nước Việt Nam Dân chủ Cộng hòa sau ngày 2/9/1945?", opts: ["Chính phủ VNDCCH đã được toàn bộ các nước phương Tây công nhận ngay lập tức", "Hệ thống các nước XHCN hình thành với Liên Xô là thành trì; phong trào GPDT và công nhân phát triển mạnh", "Quân Đồng Minh chủ động giúp đỡ tài chính cho Việt Nam", "Thực dân Pháp từ bỏ ý định quay trở lại Đông Dương"], ans: 1, exp: "Hệ thống XHCN (Liên Xô làm thành trì) cùng phong trào GPDT và công nhân phát triển mạnh là thuận lợi quốc tế cơ bản." },
+      { q: "Điểm tựa thuận lợi cốt lõi ở trong nước giúp Chính phủ VNDCCH đứng vững là:", opts: ["Ngân sách nhà nước dồi dào từ chế độ cũ để lại", "Lực lượng vũ trang đã được trang bị hiện đại", "Nhân dân phấn khởi, ủng hộ tuyệt đối Chính phủ VNDCCH và tin tưởng tuyệt đối vào Chủ tịch Hồ Chí Minh", "Chưa có thế lực ngoại xâm nào tiến vào lãnh thổ"], ans: 2, exp: "Nhân dân vừa giành độc lập có tinh thần phấn khởi, ủng hộ tuyệt đối Chính phủ và Chủ tịch Hồ Chí Minh." },
+      { q: "Theo đánh giá của người nước ngoài năm 1945, riêng gánh nặng nào đã đủ khiến nền cộng hòa non trẻ phải nghiêng ngả và sụp đổ?", opts: ["Gánh nặng về kinh tế kiệt quệ và tài chính (ngân sách) trống rỗng", "Sự thiếu hụt tài nguyên thiên nhiên", "Khó khăn trong việc đặt tên quốc hiệu", "Mâu thuẫn giữa các tỉnh miền núi"], ans: 0, exp: "Kinh tế kiệt quệ và ngân sách nhà nước trống rỗng là áp lực cực lớn bị giới quan sát nước ngoài dự báo sẽ làm sụp đổ chính quyền." },
+      { q: "Hiệp ước quốc tế nào quy định quân Đồng Minh (Anh và Trung Hoa Dân Quốc) vào Việt Nam giải giáp vũ khí quân Nhật?", opts: ["Hiệp ước Vécxai", "Hiệp ước Potsdam", "Hiệp định Giơ-ne-vơ", "Hiệp ước Patơnốt"], ans: 1, exp: "Theo Hiệp ước Potsdam, quân Anh và Trung Hoa Dân Quốc vào Việt Nam giải giáp quân Nhật theo ranh giới vĩ tuyến 16." },
+      { q: "Ranh giới chia địa bàn giải giáp quân Nhật giữa quân Tưởng Giới Thạch (miền Bắc) và quân Anh (miền Nam) là:", opts: ["Vĩ tuyến 17", "Vĩ tuyến 16", "Sông Gianh", "Đèo Hải Vân"], ans: 1, exp: "Hiệp ước Potsdam quy định từ vĩ tuyến 16 trở ra là quân Tưởng Giới Thạch, từ vĩ tuyến 16 trở vào là quân Anh." },
+      { q: "Quy mô quân Tưởng Giới Thạch kéo vào miền Bắc Việt Nam cuối năm 1945 là bao nhiêu?", opts: ["Khoảng 6 vạn quân", "Hơn 1 vạn quân", "Hơn 20 vạn quân", "40.000 quân"], ans: 2, exp: "Hơn 20 vạn quân Tưởng Giới Thạch kéo vào miền Bắc đốt phá, cướp bóc, vơ vét kinh tế và chống phá chính quyền." },
+      { q: "Hai đảng phái tay sai nào theo chân quân Tưởng vào miền Bắc đòi cung cấp lương thực và nhượng bộ ghế trong Quốc hội, Chính phủ?", opts: ["Việt Quốc và Việt Cách", "Duy Tân hội và Quang phục hội", "Tâm tâm xã và Đông Kinh Nghĩa thục", "Đảng Xã hội và Liên quân Anh – Pháp"], ans: 0, exp: "Việt Quốc và Việt Cách là các đảng phái tay sai theo quân Tưởng ra sức chống phá và đòi chia ghế trong Quốc hội, Chính phủ." },
+      { q: "Quân Anh có mặt tại Sài Gòn sau khi Việt Nam tuyên bố độc lập bao nhiêu ngày và với quy mô ra sao?", opts: ["Chỉ 4 ngày sau — hơn 1 vạn quân Anh", "Sau 1 tháng — 40.000 quân Anh", "Sau 2 tuần — hơn 20 vạn quân Anh", "Sau 10 ngày — khoảng 6 vạn quân Anh"], ans: 0, exp: "Chỉ 4 ngày sau ngày 2/9/1945, hơn 1 vạn quân Anh có mặt ở Sài Gòn, sau đó tạo điều kiện và tái vũ trang cho Pháp." },
+      { q: "Ngày 19/9/1945 và ngày 23/9/1945 lần lượt gắn liền với hai sự kiện nào ở miền Nam?", opts: ["Quân Anh đến Sài Gòn và tướng Leclerc đưa quân sang", "Pháp tuyên bố lập chính quyền tại miền Nam và Pháp nổ súng đánh chiếm Sài Gòn", "Vệ quốc đoàn Nam tiến và phát động kháng chiến toàn quốc", "Quân Nhật đầu hàng và ký Hiệp ước Potsdam"], ans: 1, exp: "Ngày 19/9/1945 Pháp tuyên bố lập chính quyền tại miền Nam; ngày 23/9/1945 được Anh giúp sức, Pháp nổ súng đánh chiếm Sài Gòn." },
+      { q: "Ngày 9/10/1945, viên tướng Pháp nào đưa 40.000 quân đến Sài Gòn để mở rộng đánh chiếm các tỉnh Nam Bộ?", opts: ["Francis Garnier", "Henri Rivière", "Tướng Leclerc", "Bá Đa Lộc"], ans: 2, exp: "Ngày 9/10/1945, tướng Leclerc đưa 40.000 quân Pháp đến Sài Gòn và mở rộng đánh chiếm các tỉnh Nam Bộ." },
+      { q: "Cuối năm 1945, trên cả nước ta vẫn còn khoảng bao nhiêu tàn quân Nhật chưa giải giáp xong?", opts: ["Khoảng 1 vạn quân", "Khoảng 4 vạn quân", "Khoảng 6 vạn quân", "Hơn 20 vạn quân"], ans: 2, exp: "Vẫn còn khoảng 6 vạn tàn quân Nhật chưa giải giáp xong trên cả nước, làm tình hình an ninh thêm phức tạp." },
+      { q: "Sự hội tụ cùng lúc của 3 thứ giặc nào đã đẩy đất nước vào tình thế 'ngàn cân treo sợi tóc'?", opts: ["Giặc đói, giặc dốt và giặc ngoại xâm", "Giặc hạn, giặc lụt và nội chiến", "Giặc Tưởng, giặc Anh và giặc Nhật", "Giặc thuế, giặc dốt và tàn quân Pháp"], ans: 0, exp: "Giặc đói, giặc dốt và giặc ngoại xâm (cùng nội phản) hội tụ cùng lúc đe dọa trực tiếp sự tồn vong của nền Cộng hòa." },
+      { q: "Từ cuối tháng 9/1945, Chính phủ đã tổ chức lực lượng nào lên đường vào Nam Bộ ngăn chặn, làm chậm bước tiến quân Pháp?", opts: ["Các đoàn quân 'Nam tiến' của Vệ quốc đoàn", "Đội quân Cờ đen", "Nghĩa quân Cần Vương", "Liên quân Việt – Xô"], ans: 0, exp: "Từ cuối tháng 9/1945, các đoàn quân 'Nam tiến' của Vệ quốc đoàn vào Nam Bộ chiến đấu làm chậm bước tiến quân Pháp." },
+      { q: "Mục đích của việc Chính phủ kiên trì thương lượng ngoại giao với Pháp suốt năm 1946 là gì?", opts: ["Nhượng hẳn Nam Bộ cho Pháp", "Cứu vãn hòa bình và kéo dài thời gian chuẩn bị lực lượng trước khi buộc phải kháng chiến toàn quốc", "Chờ quân Tưởng quay lại hỗ trợ", "Xây dựng chính quyền tay sai cho Pháp"], ans: 1, exp: "Thương lượng ngoại giao suốt năm 1946 nhằm cứu vãn hòa bình và tranh thủ thời gian quý báu chuẩn bị lực lượng." },
+      { q: "Cuộc kháng chiến toàn quốc chống thực dân Pháp buộc phải phát động vào thời điểm nào?", opts: ["Ngày 23/9/1945", "Ngày 09/10/1945", "Đêm 19/12/1946", "Ngày 02/9/1946"], ans: 2, exp: "Sau thời gian kiên trì thương lượng và củng cố lực lượng, ta buộc phải phát động kháng chiến toàn quốc vào đêm 19/12/1946." }
+    ];
+
+    let curQuiz = [], score = 0;
+    function renderQuiz(shuffle = false) {
+      curQuiz = shuffle ? [...quizData].sort(() => Math.random() - 0.5) : [...quizData];
+      score = 0;
+      document.getElementById("quiz-score").textContent = `Điểm: 0 / ${curQuiz.length}`;
+      const wrap = document.getElementById("quiz-container");
+      wrap.innerHTML = "";
+      curQuiz.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-text">Câu ${idx + 1}. ${item.q}</div>
+          <div class="q-options">${item.opts.map((o, oi) => `<button class="q-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${o}</button>`).join("")}</div>
+          <div class="q-explain">💡 ${item.exp}</div>
+        `;
+        const btns = card.querySelectorAll(".q-opt"), exp = card.querySelector(".q-explain");
+        btns.forEach(b => b.addEventListener("click", () => {
+          btns.forEach(x => x.disabled = true);
+          if (Number(b.dataset.oi) === item.ans) {
+            b.classList.add("correct"); score++;
+            document.getElementById("quiz-score").textContent = `Điểm: ${score} / ${curQuiz.length}`;
+          } else {
+            b.classList.add("wrong"); btns[item.ans].classList.add("correct");
+          }
+          exp.classList.add("show");
+        }));
+        wrap.appendChild(card);
+      });
+    }
+    document.getElementById("quiz-reset").onclick = () => renderQuiz(true);
+    renderQuiz(false);
+
+    /* 6. ESSAY OUTLINES */
+    const essayTopics = [
+      {
+        short: "Toàn bộ Câu 7",
+        title: "Đề tổng hợp: Phân tích tình thế 'ngàn cân treo sợi tóc' của Chính phủ VNDCCH trong năm đầu tiên và bản lĩnh vượt qua thử thách",
+        open: "Ngày 2/9/1945 tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Ngay trong năm đầu tiên, chính quyền non trẻ phải đối mặt với muôn vàn thử thách chồng chất về đối nội và đối ngoại, đặt vận mệnh dân tộc vào tình thế 'ngàn cân treo sợi tóc'.",
+        points: [
+          "1. Bối cảnh thuận lợi cơ bản: Quốc tế (hệ thống XHCN hình thành với Liên Xô là thành trì; phong trào GPDT & công nhân phát triển mạnh làm lay chuyển thuộc địa CNĐQ). Trong nước (nhân dân phấn khởi, ủng hộ tuyệt đối Chính phủ VNDCCH và tin tưởng Chủ tịch Hồ Chí Minh).",
+          "2. Khó khăn đối nội: Chính quyền & LLVT non trẻ (chưa được quốc tế công nhận, thiếu kinh nghiệm quản lý, trang bị thiếu thốn); kinh tế kiệt quệ & tài chính trống rỗng (người nước ngoài dự đoán riêng KT-TC đủ làm sụp đổ); hậu quả xã hội nặng nề (nạn đói, nạn dốt/mù chữ).",
+          "3. Khó khăn đối ngoại (Ngoại xâm & nội phản theo Hiệp ước Potsdam): Miền Bắc (từ vĩ tuyến 16 trở ra: >20 vạn quân Tưởng + Việt Quốc, Việt Cách cướp bóc, chống phá, đòi lương thực & ghế Quốc hội/Chính phủ); Miền Nam (từ vĩ tuyến 16 trở vào: 4 ngày sau 2/9 >1 vạn quân Anh vào Sài Gòn tái vũ trang cho Pháp → 19/9 Pháp lập chính quyền miền Nam → 23/9 Pháp nổ súng chiếm Sài Gòn → 9/10 tướng Leclerc đưa 40.000 quân mở rộng chiếm Nam Bộ); Cả nước (~6 vạn tàn quân Nhật chưa giải giáp xong). → Hội tụ cùng lúc giặc đói, giặc dốt và giặc ngoại xâm.",
+          "4. Bản lĩnh vượt qua & Thành tựu năm đầu: Cuối 9/1945 đoàn quân 'Nam tiến' (Vệ quốc đoàn) ngăn chặn Pháp ở Nam Bộ; suốt năm 1946 kiên trì thương lượng ngoại giao kéo dài thời gian chuẩn bị trước khi phát động kháng chiến toàn quốc đêm 19/12/1946. Chế độ mới đứng vững & củng cố: đẩy lùi nạn đói, phục hồi phát triển kinh tế, thanh toán dần nạn mù chữ, văn hóa–giáo dục tiến bộ, an ninh quốc phòng & LLVT tăng cường."
+        ],
+        close: "Khẳng định thành tựu năm đầu tiên chứng minh bản lĩnh lãnh đạo sáng suốt, linh hoạt của Chủ tịch Hồ Chí Minh và Chính phủ VNDCCH cùng sức mạnh đồng lòng của toàn dân, đập tan mọi dự đoán sụp đổ của thế lực thù địch."
+      },
+      {
+        short: "1. Thuận lợi & Đối nội",
+        title: "Đề nhánh 1: Phân tích bối cảnh thuận lợi cơ bản và những khó khăn đối nội của nước Việt Nam mới (1945)",
+        open: "Giới thiệu sự ra đời nước VNDCCH ngày 2/9/1945: bên cạnh niềm vui độc lập, chính quyền cách mạng vừa có những điểm tựa tinh thần quý báu vừa phải gánh chịu di sản nặng nề về đối nội.",
+        points: [
+          "Thuận lợi quốc tế: Hệ thống các nước XHCN hình thành (Liên Xô làm thành trì); phong trào GPDT và phong trào công nhân ở các nước tư bản phát triển mạnh, làm lay chuyển hệ thống thuộc địa CNĐQ.",
+          "Thuận lợi trong nước: Nhân dân cả nước phấn khởi vừa giành độc lập, ủng hộ tuyệt đối Chính phủ VNDCCH và đặt trọn niềm tin vào Chủ tịch Hồ Chí Minh.",
+          "Khó khăn đối nội 1 (Chính trị – quân sự): Nhà nước chưa được quốc tế công nhận, thiếu kinh nghiệm quản lý; LLVT mới hình thành, trang bị thiếu thốn.",
+          "Khó khăn đối nội 2 (Kinh tế – tài chính): Nền kinh tế kiệt quệ, ngân sách trống rỗng (người nước ngoài đánh giá riêng gánh nặng KT-TC đủ làm nền cộng hòa nghiêng ngả, sụp đổ).",
+          "Khó khăn đối nội 3 (Xã hội): Chế độ cũ để lại di hại nặng nề là nạn đói và nạn dốt (mù chữ) đe dọa trực tiếp đời sống đông đảo nhân dân."
+        ],
+        close: "Tiểu kết: Những khó khăn đối nội cực kỳ trầm trọng đã trực tiếp cộng hưởng với họa ngoại xâm để tạo nên tình thế 'ngàn cân treo sợi tóc'."
+      },
+      {
+        short: "2. Ngoại xâm & Nội phản",
+        title: "Đề nhánh 2: Trình bày tình hình nạn ngoại xâm và các thế lực nội phản ở Việt Nam cuối năm 1945",
+        open: "Nêu cơ sở Hiệp ước Potsdam: quân Đồng Minh (Anh và Trung Hoa Dân Quốc) tiến vào Việt Nam với danh nghĩa giải giáp vũ khí quân Nhật nhưng thực chất đều mang âm mưu hạ bệ Chính phủ VNDCCH.",
+        points: [
+          "Miền Bắc (từ vĩ tuyến 16 trở ra): Hơn 20 vạn quân Tưởng Giới Thạch đốt phá, cướp bóc, vơ vét kinh tế, mưu đưa lực lượng thân Trung Quốc lên nắm quyền; tay sai Việt Quốc, Việt Cách chống phá, ép cung cấp lương thực và đòi nhượng bộ ghế Quốc hội, Chính phủ.",
+          "Miền Nam (từ vĩ tuyến 16 trở vào): Chỉ 4 ngày sau 2/9, hơn 1 vạn quân Anh có mặt tại Sài Gòn (cùng liên quân Anh – Pháp), tạo điều kiện và tái vũ trang cho Pháp.",
+          "Các mốc leo thang của Pháp: 19/9/1945 Pháp tuyên bố lập chính quyền miền Nam; 23/9/1945 được Anh giúp sức, Pháp nổ súng đánh chiếm Sài Gòn; 9/10/1945 tướng Leclerc đưa 40.000 quân Pháp đến Sài Gòn mở rộng chiếm Nam Bộ.",
+          "Trên cả nước: Khoảng 6 vạn tàn quân Nhật chưa giải giáp xong, làm tình hình an ninh trật tự thêm phức tạp."
+        ],
+        close: "Nhận định: Lập bảng tổng hợp 3 địa bàn (Miền Bắc – Miền Nam – Cả nước) và nhấn mạnh sự hội tụ cùng lúc của giặc đói, giặc dốt và giặc ngoại xâm đòi hỏi sách lược ngoại giao – quân sự cực kỳ linh hoạt."
+      },
+      {
+        short: "3. Bản lĩnh & Thành tựu",
+        title: "Đề nhánh 3: Chứng minh bản lĩnh vượt qua thử thách và thành tựu của Chính phủ VNDCCH trong năm đầu tiên",
+        open: "Trái với dự đoán của giới quan sát nước ngoài rằng nền Cộng hòa non trẻ sẽ nhanh chóng sụp đổ, Chính phủ Hồ Chí Minh đã từng bước đưa đất nước vượt qua thác ghềnh hiểm nghèo.",
+        points: [
+          "Mặt trận quân sự (Bảo vệ độc lập): Từ cuối tháng 9/1945, tổ chức các đoàn quân 'Nam tiến' của Vệ quốc đoàn vào Nam Bộ chiến đấu ngăn chặn, làm chậm bước tiến quân Pháp.",
+          "Mặt trận ngoại giao (Tranh thủ thời gian): Suốt năm 1946 kiên trì thương lượng ngoại giao với Pháp nhằm cứu vãn hòa bình và kéo dài thời gian chuẩn bị lực lượng trước khi buộc phải phát động kháng chiến toàn quốc đêm 19/12/1946.",
+          "Thành tựu kinh tế – xã hội: Nạn đói được đẩy lùi; kinh tế từng bước hồi phục và phát triển; nạn mù chữ dần được thanh toán; văn hóa – giáo dục có bước tiến mới.",
+          "Thành tựu quốc phòng – chế độ: Chính quyền cách mạng không những đứng vững mà ngày càng củng cố; an ninh quốc phòng và lực lượng vũ trang được tăng cường."
+        ],
+        close: "Kết luận: Năm đầu tiên (1945–1946) là cuộc thử lửa lịch sử khẳng định sức sống mãnh liệt của nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á và tạo nền tảng vững chắc cho 9 năm kháng chiến chống Pháp."
+      }
+    ];
+
+    const pillsEl = document.getElementById("stage-pills"), outEl = document.getElementById("essay-output");
+    let activeEssay = 0;
+    function renderEssay(idx) {
+      activeEssay = idx;
+      const t = essayTopics[idx];
+      pillsEl.innerHTML = essayTopics.map((s, i) => `<button class="stage-btn ${i === idx ? "active" : ""}" data-i="${i}">${s.short}</button>`).join("");
+      pillsEl.querySelectorAll(".stage-btn").forEach(b => b.onclick = () => renderEssay(Number(b.dataset.i)));
+      outEl.innerHTML = `
+        <h3 style="color:#fff; font-size:1.12rem; margin-bottom:14px;">${t.title}</h3>
+        <div class="essay-step"><h4>1. Mở bài</h4><p>${t.open}</p></div>
+        <div class="essay-step"><h4>2. Triển khai luận điểm &amp; số liệu ăn điểm</h4><ul class="study-list" style="margin-top:6px;">${t.points.map(p => `<li>${p}</li>`).join("")}</ul></div>
+        <div class="essay-step"><h4>3. Kết bài / Tiểu kết</h4><p style="color:#a7f3d0;">✦ ${t.close}</p></div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Nêu đủ 2 thuận lợi (quốc tế &amp; trong nước)</label>
+          <label class="check-item"><input type="checkbox" /> Nhớ chuẩn 4 số liệu quân số (&gt;20 vạn Tưởng, &gt;1 vạn Anh, 40.000 Pháp, ~6 vạn Nhật)</label>
+          <label class="check-item"><input type="checkbox" /> Nhớ đúng các mốc: 2/9, 19/9, 23/9, 9/10/1945 &amp; 19/12/1946</label>
+          <label class="check-item"><input type="checkbox" /> Trình bày đủ 5 thành tựu năm đầu &amp; đoàn quân "Nam tiến"</label>
+        </div>
+      `;
+    }
+    document.getElementById("random-stage-btn").onclick = () => {
+      let n = Math.floor(Math.random() * essayTopics.length);
+      if (n === activeEssay) n = (n + 1) % essayTopics.length;
+      renderEssay(n);
+    };
+    renderEssay(0);
+  </script>
+</body>
+</html>

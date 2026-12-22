@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Việt Nam — Câu 1: Tiến Trình Lịch Sử</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.72);
+      --bg-card-hover: rgba(20, 29, 61, 0.85);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(99, 179, 255, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Cosmic Nebula & Starfield Background */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.34), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(14, 116, 144, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.34), transparent 75%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.1), transparent 55%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 36px 24px 28px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.8), rgba(30, 20, 62, 0.65));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .exam-tip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      font-size: 0.92rem;
+      max-width: 780px;
+    }
+
+    .exam-tip strong {
+      color: var(--accent-gold);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(7, 11, 28, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.32));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Sections */
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+
+    /* Study Toolbar */
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 52, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: rgba(186, 230, 253, 0.45);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: rgba(253, 224, 71, 0.45);
+    }
+
+    .btn.active-toggle {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border-color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.3);
+    }
+
+    /* Keyword Masking */
+    .kw {
+      color: #fde68a;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.5);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    body.mask-mode .kw:not(.revealed) {
+      color: transparent !important;
+      background: rgba(99, 102, 241, 0.32);
+      border: 1px dashed rgba(165, 180, 252, 0.65);
+      text-shadow: none;
+      user-select: none;
+      position: relative;
+    }
+
+    body.mask-mode .kw:not(.revealed):hover {
+      background: rgba(56, 189, 248, 0.36);
+    }
+
+    body.mask-mode .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-bottom: 1px solid #34d399;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 680px;
+    }
+
+    thead {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 255, 0.14);
+      vertical-align: top;
+    }
+
+    th {
+      color: #bae6fd;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    /* Start / End Strip inside each period card */
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .boundary-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .boundary-start {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .boundary-end {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+
+    .boundary-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .boundary-start .boundary-label { color: var(--accent-emerald); }
+    .boundary-end .boundary-label { color: var(--accent-rose); }
+
+    /* Styled Lists */
+    .study-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-list > li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .study-list > li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+    }
+
+    .sub-list {
+      list-style: none;
+      margin-top: 8px;
+      padding-left: 14px;
+      border-left: 2px solid rgba(167, 139, 250, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sub-period-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+    }
+
+    .sub-period-title {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 10px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet), var(--accent-gold), var(--accent-emerald));
+      border-radius: 4px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tl-item:hover {
+      transform: translateX(4px);
+      border-color: var(--accent-cyan);
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 22px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      border: 3px solid var(--bg-deep);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+
+    .tl-year {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+
+    .tl-tag.start { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .tl-tag.end { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .tl-tag.mid { background: rgba(167, 139, 250, 0.2); color: #ddd6fe; }
+
+    /* Flashcards 3D */
+    .fc-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      height: 330px;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, rgba(20, 30, 70, 0.9), rgba(40, 22, 78, 0.85));
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, rgba(12, 42, 62, 0.92), rgba(22, 32, 68, 0.9));
+      transform: rotateY(180deg);
+    }
+
+    .fc-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+
+    .fc-question {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+    }
+
+    .fc-answer {
+      font-size: 1rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .fc-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .score-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .q-card {
+      background: rgba(13, 19, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .q-options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .q-opt {
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .q-opt.correct {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--accent-emerald);
+      color: #d1fae5;
+      font-weight: 600;
+    }
+
+    .q-opt.wrong {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: var(--accent-rose);
+      color: #ffe4e6;
+    }
+
+    .q-explain {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid var(--accent-cyan);
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      display: none;
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    /* Essay Simulator */
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .stage-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-btn.active, .stage-btn:hover {
+      color: #fff;
+      border-color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.18);
+    }
+
+    .essay-box {
+      background: rgba(10, 16, 38, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .essay-step {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(148, 163, 255, 0.2);
+    }
+
+    .essay-step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .essay-step h4 {
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 255, 0.18);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      accent-color: var(--accent-emerald);
+      width: 16px;
+      height: 16px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 32px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 26px 16px 22px; }
+      .card { padding: 18px 15px; }
+      .nav-tabs { top: 6px; padding: 8px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+      .fc-scene { height: 370px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="badge-top">✦ Ôn Thi Đại Học • Lịch Sử Việt Nam ✦</div>
+      <h1>CÂU 1. KHÁI QUÁT VỀ TIẾN TRÌNH LỊCH SỬ VIỆT NAM</h1>
+      <p style="color: var(--text-muted); max-width: 740px; margin: 0 auto 10px;">
+        Dòng chảy hàng vạn năm dựng nước và giữ nước qua 5 thời kỳ lớn:
+        <strong style="color:#fff;">Nguyên thủy &amp; Cổ đại → Bắc thuộc → Phong kiến (Trung đại) → Cận đại → Hiện đại</strong>
+      </p>
+      <div class="exam-tip">
+        📌 <strong>Lưu ý ăn điểm:</strong> Mỗi tiến trình ráng nêu rõ <strong>sự kiện mở đầu</strong> và <strong>sự kiện kết thúc</strong>. Đề thi thầy có thể chỉ định <strong>1 giai đoạn bất kỳ</strong> trong tiến trình để phân tích.
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-tabs" aria-label="Chế độ học">
+      <button class="tab-btn active" data-tab="study">📖 Học bài &amp; Che từ khóa</button>
+      <button class="tab-btn" data-tab="timeline">🪐 Trục thời gian (Mở – Kết)</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards 3D</button>
+      <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (15 câu)</button>
+      <button class="tab-btn" data-tab="essay">🎯 Bốc thăm đề thầy ra</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HỌC BÀI ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="study-toolbar">
+        <div class="toolbar-group">
+          <button id="toggleMaskBtn" class="btn btn-primary">👁️ Bật chế độ Che từ khóa</button>
+          <button id="revealAllBtn" class="btn">✨ Hiện lại tất cả</button>
+          <button id="hideAllBtn" class="btn">🔒 Che lại tất cả</button>
+        </div>
+        <span style="font-size:0.84rem; color: var(--text-muted);">
+          Mẹo: Bật chế độ che rồi bấm vào từng ô bị mờ để tự kiểm tra trí nhớ.
+        </span>
+      </div>
+
+      <!-- Bảng tóm tắt 5 thời kỳ -->
+      <div class="card">
+        <h2 class="card-title">🌌 Bảng Tổng Hợp 5 Thời Kỳ Lớn (Ghi nhớ nhanh Mở đầu – Kết thúc)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời kỳ</th>
+                <th>Mốc thời gian (Ước tính)</th>
+                <th>Ghi chú &amp; Dấu mốc Mở đầu → Kết thúc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Thời Nguyên thủy &amp; Cổ đại</strong></td>
+                <td><span class="kw">Từ khi có dấu vết con người – 179 TCN</span></td>
+                <td>Thời Nguyên thủy dựa trên khảo cổ học. Thời Cổ đại tính từ thời <span class="kw">các Vua Hùng</span> đến khi nước Âu Lạc bị <span class="kw">Triệu Đà sáp nhập</span> (<span class="kw">Văn Lang – Âu Lạc – Chăm Pa – Phù Nam</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Thời kỳ Bắc thuộc</strong></td>
+                <td><span class="kw">179 TCN – 938 SCN</span></td>
+                <td>Hơn <span class="kw">1000 năm</span> bị các triều đại phong kiến Trung Quốc đô hộ. Mốc bắt đầu hiện nay tính từ <span class="kw">năm 179 TCN</span>, kết thúc bằng chiến thắng <span class="kw">Bạch Đằng (938)</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Thời kỳ Phong kiến (Trung đại)</strong></td>
+                <td><span class="kw">938 – 1858</span></td>
+                <td>Bắt đầu từ <span class="kw">chiến thắng Bạch Đằng của Ngô Quyền</span>, kết thúc khi <span class="kw">Pháp bắt đầu xâm lược Việt Nam</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Thời kỳ Cận đại</strong></td>
+                <td><span class="kw">1858 – 1945</span></td>
+                <td>Giai đoạn từ khi <span class="kw">Pháp xâm lược</span> đến khi <span class="kw">Cách mạng tháng Tám thành công</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Thời kỳ Hiện đại</strong></td>
+                <td><span class="kw">1945 – nay</span></td>
+                <td>Từ khi <span class="kw">thành lập nước Việt Nam Dân chủ Cộng hòa</span> (2/9/1945) cho đến ngày nay.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Khái quát mở đầu -->
+      <div class="card">
+        <h2 class="card-title">✨ Khái Quát Chung (Dùng làm Mở bài)</h2>
+        <p style="margin-bottom: 10px;">
+          Lịch sử Việt Nam là một dòng chảy liên tục, trải dài <span class="kw">hàng vạn năm</span> từ <span class="kw">thời kỳ đồ đá cũ</span> cho đến ngày nay trên lãnh thổ Việt Nam. Đó là lịch sử của một cộng đồng <span class="kw">nhiều tộc người</span> cùng chung sức dựng nước và giữ nước trên một địa bàn có vị trí địa lý đặc biệt, nơi <span class="kw">giao thoa của các nền văn minh lớn</span>.
+        </p>
+        <p>
+          Nhìn một cách khái quát, tiến trình lịch sử dân tộc có thể được chia thành <span class="kw">5 thời kỳ lớn</span>, phản ánh sự biến đổi về <span class="kw">hình thái kinh tế - xã hội</span> và những <span class="kw">bước ngoặt chính trị</span> quan trọng của quốc gia, tương ứng với các giai đoạn: <span class="kw">Nguyên thủy, Cổ đại, Trung đại, Cận đại và Hiện đại</span>.
+        </p>
+      </div>
+
+      <!-- Giai đoạn 1 -->
+      <div class="card">
+        <h2 class="card-title">
+          1. Thời Nguyên thủy &amp; Cổ đại
+          <span class="pill-time">Dấu vết con người – 179 TCN</span>
+        </h2>
+        <div class="boundary-grid">
+          <div class="boundary-box boundary-start">
+            <span class="boundary-label">🟢 Sự kiện mở đầu</span>
+            Xuất hiện những con người đầu tiên trên đất Việt Nam (<span class="kw">vài chục vạn năm trước</span>); bước sang Cổ đại với sự hình thành nhà nước <span class="kw">Văn Lang</span> thời các Vua Hùng.
+          </div>
+          <div class="boundary-box boundary-end">
+            <span class="boundary-label">🔴 Sự kiện kết thúc</span>
+            Năm <span class="kw">179 TCN</span>, nước <span class="kw">Âu Lạc</span> của An Dương Vương bị <span class="kw">Triệu Đà</span> sáp nhập.
+          </div>
+        </div>
+        <ul class="study-list">
+          <li>
+            <strong>Thời kỳ Nguyên thủy:</strong> Mở đầu bằng sự xuất hiện của những con người đầu tiên trên đất nước Việt Nam từ khoảng <span class="kw">vài chục vạn năm trước</span>. Qua các nền văn hóa khảo cổ từ Đá cũ đến Đá mới như <span class="kw">Sơn Vi (đá cũ)</span>, <span class="kw">Hòa Bình, Bắc Sơn (đá mới)</span>, cư dân nguyên thủy từng bước chuyển từ <span class="kw">săn bắt, hái lượm</span> sang <span class="kw">nông nghiệp sơ khai</span>.
+          </li>
+          <li>
+            <strong>Thời kỳ Văn Lang – Âu Lạc (Cổ đại):</strong> Bước sang <span class="kw">thời đại kim khí</span>, sự phát triển của kỹ thuật luyện kim (<span class="kw">đồng thau và sắt</span>) tạo biến đổi sâu sắc về xã hội. Đây là giai đoạn hình thành nhà nước đầu tiên của người Việt gắn liền với <span class="kw">văn hóa Đông Sơn</span>. Nhà nước <span class="kw">Văn Lang</span> do <span class="kw">các vua Hùng</span> đứng đầu, tiếp nối bởi nhà nước <span class="kw">Âu Lạc</span> của <span class="kw">An Dương Vương</span>.
+          </li>
+          <li>
+            <strong>Các quốc gia cổ cùng thời kỳ:</strong> Ở miền Trung và miền Nam có <span class="kw">Chăm Pa</span> (nền tảng <span class="kw">văn hóa Sa Huỳnh</span>) và <span class="kw">Phù Nam</span> (nền tảng <span class="kw">văn hóa Óc Eo</span>), góp phần tạo nên sự đa dạng của lịch sử Việt Nam cổ đại.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Giai đoạn 2 -->
+      <div class="card">
+        <h2 class="card-title">
+          2. Thời kỳ Bắc thuộc &amp; Đấu tranh giành độc lập
+          <span class="pill-time">179 TCN – 938</span>
+        </h2>
+        <div class="boundary-grid">
+          <div class="boundary-box boundary-start">
+            <span class="boundary-label">🟢 Sự kiện mở đầu</span>
+            Năm <span class="kw">179 TCN</span>, Thục Phán An Dương Vương bị <span class="kw">Triệu Đà</span> dùng kế cướp nước (Trọng Thủy đánh cắp bí mật nỏ thần), Âu Lạc rơi vào tay Triệu Đà.
+          </div>
+          <div class="boundary-box boundary-end">
+            <span class="boundary-label">🔴 Sự kiện kết thúc</span>
+            Năm <span class="kw">938</span>, <span class="kw">Ngô Quyền</span> đại phá quân <span class="kw">Nam Hán</span> trên <span class="kw">sông Bạch Đằng</span>, chấm dứt hơn một thiên niên kỷ Bắc thuộc.
+          </div>
+        </div>
+        <ul class="study-list">
+          <li>
+            <strong>Ách thống trị của phong kiến phương Bắc:</strong> Bắt đầu năm <span class="kw">179 TCN</span> khi Âu Lạc rơi vào tay <span class="kw">Triệu Đà</span> (viên quan nhà Tần), mở đầu hơn <span class="kw">1000 năm</span> bị đô hộ dưới các triều đại phương Bắc (<span class="kw">Hán, Ngô, Tấn, Tống, Tề, Lương, Tùy, Đường</span>) với chính sách <span class="kw">đô hộ hà khắc</span> và <span class="kw">đồng hóa thâm độc</span>.
+          </li>
+          <li>
+            <strong>Phong trào đấu tranh kiên cường:</strong> Nhân dân kiên trì giữ gìn <span class="kw">tiếng nói, phong tục tập quán cổ truyền</span> và liên tục bùng nổ các cuộc khởi nghĩa lớn:
+            <ul class="sub-list">
+              <li><span class="kw">Hai Bà Trưng (năm 40)</span></li>
+              <li><span class="kw">Bà Triệu (248)</span></li>
+              <li><span class="kw">Lý Bí</span> lập nước <span class="kw">Vạn Xuân (542)</span></li>
+              <li><span class="kw">Mai Thúc Loan (722)</span></li>
+              <li><span class="kw">Phùng Hưng (cuối thế kỷ VIII)</span></li>
+            </ul>
+          </li>
+          <li>
+            <strong>Giành lại nền tự chủ:</strong> <span class="kw">Khúc Thừa Dụ</span> dấy binh khởi nghĩa giành quyền tự chủ năm <span class="kw">905</span>. Đến năm <span class="kw">938</span>, <span class="kw">Ngô Quyền</span> đại phá quân <span class="kw">Nam Hán</span> trên <span class="kw">sông Bạch Đằng</span>, chính thức mở ra kỷ nguyên độc lập lâu dài.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Giai đoạn 3 -->
+      <div class="card">
+        <h2 class="card-title">
+          3. Thời kỳ Phong kiến độc lập (Trung đại)
+          <span class="pill-time">938 – 1858</span>
+        </h2>
+        <div class="boundary-grid">
+          <div class="boundary-box boundary-start">
+            <span class="boundary-label">🟢 Sự kiện mở đầu</span>
+            Năm <span class="kw">938</span>, chiến thắng <span class="kw">Bạch Đằng</span> của <span class="kw">Ngô Quyền</span> mở đầu gần 10 thế kỷ độc lập tự chủ.
+          </div>
+          <div class="boundary-box boundary-end">
+            <span class="boundary-label">🔴 Sự kiện kết thúc</span>
+            Năm <span class="kw">1858</span>, thực dân <span class="kw">Pháp</span> nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng).
+          </div>
+        </div>
+        <p style="margin-bottom: 12px; color: var(--text-muted);">Gần 10 thế kỷ độc lập tự chủ trải qua <strong style="color:#fff;">4 giai đoạn phát triển chính</strong>:</p>
+        <ul class="study-list">
+          <li>
+            <strong>Thế kỷ X (Củng cố &amp; quá độ):</strong> Các triều <span class="kw">Ngô – Đinh – Tiền Lê</span> từng bước thiết lập thể chế <span class="kw">quân chủ tập quyền</span>, dẹp loạn <span class="kw">12 sứ quân (Đinh Bộ Lĩnh)</span> và đánh bại giặc <span class="kw">Tống xâm lược lần thứ nhất (Lê Hoàn năm 981)</span>.
+          </li>
+          <li>
+            <strong>Thế kỷ XI – XV (Xác lập &amp; phát triển đỉnh cao):</strong>
+            <ul class="sub-list">
+              <li>
+                <strong>Thời Lý – Trần – Hồ (<span class="kw">1010 – 1407</span>):</strong> Năm <span class="kw">1010</span>, <span class="kw">Lý Công Uẩn</span> dời đô về <span class="kw">Thăng Long</span>. Văn minh Đại Việt thăng hoa rực rỡ, đánh thắng giặc <span class="kw">Tống thời Lý (1075–1077)</span> và <span class="kw">3 lần đại thắng Mông – Nguyên thời Trần (1258, 1285, 1287–1288)</span>. Cuối TK XIV, <span class="kw">Hồ Quý Ly</span> cải cách toàn diện (<span class="kw">tiền giấy, hạn điền, quân sự...</span>) nhưng kháng chiến chống Minh thất bại (<span class="kw">1407</span>).
+              </li>
+              <li>
+                <strong>Thời Lê Sơ (<span class="kw">1428 – đầu thế kỷ XVI</span>):</strong> <span class="kw">Khởi nghĩa Lam Sơn</span> toàn thắng (<span class="kw">1427</span>) đánh đuổi quân Minh. Triều Lê Sơ đưa chế độ phong kiến Đại Việt đạt đỉnh cao toàn diện về hành chính, kinh tế, giáo dục và luật pháp (<span class="kw">bộ luật Hồng Đức</span>).
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Thế kỷ XVI – XVIII (Khủng hoảng, chia cắt &amp; phong trào Tây Sơn):</strong>
+            <ul class="sub-list">
+              <li><strong>Nội chiến kéo dài:</strong> Cục diện <span class="kw">Nam – Bắc triều (Lê – Mạc)</span> và <span class="kw">Trịnh – Nguyễn phân tranh</span> (lấy <span class="kw">sông Gianh</span> làm giới tuyến).</li>
+              <li><strong>Công cuộc khai phá Đàng Trong:</strong> Các <span class="kw">chúa Nguyễn</span> thúc đẩy di dân, khai khẩn phương Nam, thành lập <span class="kw">phủ Gia Định (1698)</span> và hoàn thành xác lập chủ quyền toàn vùng đất Nam Bộ năm <span class="kw">1757</span>.</li>
+              <li><strong>Phong trào nông dân Tây Sơn (<span class="kw">1771</span>):</strong> Lật đổ các tập đoàn phong kiến chúa Nguyễn, chúa Trịnh, vua Lê; đại phá <span class="kw">5 vạn quân Xiêm (1785)</span> và <span class="kw">29 vạn quân Thanh (1789)</span>, tạo tiền đề vững chắc cho việc thống nhất đất nước.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Nửa đầu thế kỷ XIX (<span class="kw">1802 – 1858</span>):</strong> <span class="kw">Nhà Nguyễn (1802–1945)</span> ra đời, là triều đại phong kiến cuối cùng trong lịch sử Việt Nam, trải qua <span class="kw">13 đời vua</span>. Về sau rơi vào trì trệ do chính sách <span class="kw">bảo thủ và bế quan tỏa cảng</span>.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Giai đoạn 4 & 5 -->
+      <div class="card">
+        <h2 class="card-title">
+          4 &amp; 5. Thời kỳ Cận – Hiện đại
+          <span class="pill-time">1858 – Nay</span>
+        </h2>
+
+        <!-- Cận đại -->
+        <div class="sub-period-box">
+          <div class="sub-period-title">🔹 Thời kỳ 4: Cận đại (1858 – 1945) — Chống thực dân Pháp &amp; Cách mạng tháng Tám</div>
+          <div class="boundary-grid">
+            <div class="boundary-box boundary-start">
+              <span class="boundary-label">🟢 Sự kiện mở đầu</span>
+              Năm <span class="kw">1858</span>, thực dân Pháp nổ súng xâm lược <span class="kw">bán đảo Sơn Trà (Đà Nẵng)</span>.
+            </div>
+            <div class="boundary-box boundary-end">
+              <span class="boundary-label">🔴 Sự kiện kết thúc</span>
+              <span class="kw">Cách mạng tháng Tám năm 1945</span> thành công, khai sinh nước <span class="kw">Việt Nam Dân chủ Cộng hòa (2/9/1945)</span>.
+            </div>
+          </div>
+          <ul class="study-list">
+            <li>Năm <span class="kw">1858</span>, thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng). Triều Nguyễn từng bước ký các hiệp ước đầu hàng (<span class="kw">1862, 1874, 1883, 1884</span>), biến Việt Nam thành nước <span class="kw">thuộc địa nửa phong kiến</span>.</li>
+            <li>Các phong trào yêu nước sôi nổi: <span class="kw">phong trào Cần Vương (1885–1896)</span>, <span class="kw">phong trào nông dân Yên Thế</span>, các xu hướng dân chủ tư sản của <span class="kw">Phan Bội Châu, Phan Châu Trinh</span>.</li>
+            <li>Năm <span class="kw">1930</span>, <span class="kw">Đảng Cộng sản Việt Nam</span> ra đời do <span class="kw">Nguyễn Ái Quốc</span> sáng lập. Phong trào phát triển qua các cao trào <span class="kw">1930–1931</span>, <span class="kw">1936–1939</span> và đỉnh cao là <span class="kw">Cách mạng tháng Tám năm 1945</span>, khai sinh nước Việt Nam Dân chủ Cộng hòa ngày <span class="kw">2/9/1945</span>.</li>
+          </ul>
+        </div>
+
+        <!-- Hiện đại -->
+        <div class="sub-period-box">
+          <div class="sub-period-title">🔹 Thời kỳ 5: Hiện đại (1945 – Nay) — Kháng chiến, Thống nhất &amp; Đổi mới</div>
+          <div class="boundary-grid">
+            <div class="boundary-box boundary-start">
+              <span class="boundary-label">🟢 Sự kiện mở đầu</span>
+              Ngày <span class="kw">2/9/1945</span>, thành lập nước <span class="kw">Việt Nam Dân chủ Cộng hòa</span>.
+            </div>
+            <div class="boundary-box boundary-end">
+              <span class="boundary-label">🔴 Dấu mốc hiện nay</span>
+              Đang tiếp diễn — từ <span class="kw">Đổi mới (12/1986)</span> đến đẩy mạnh <span class="kw">CNH-HĐH và hội nhập quốc tế sâu rộng</span>.
+            </div>
+          </div>
+          <ul class="study-list">
+            <li><strong>1945 – 1954 (Kháng chiến chống Pháp):</strong> Cuộc kháng chiến toàn dân, toàn diện kéo dài <span class="kw">9 năm</span> kết thúc bằng chiến thắng lịch sử <span class="kw">Điện Biên Phủ</span> và <span class="kw">Hiệp định Giơ-ne-vơ (1954)</span>, buộc Pháp công nhận độc lập, chủ quyền của Việt Nam.</li>
+            <li><strong>1954 – 1975 (Kháng chiến chống Mỹ, thống nhất đất nước):</strong> Đất nước tạm chia cắt làm hai miền theo <span class="kw">vĩ tuyến 17</span>. Miền Bắc xây dựng CNXH và chi viện cho tiền tuyến; miền Nam kiên cường đánh bại các chiến lược chiến tranh của Mỹ. Kết thúc thắng lợi với <span class="kw">Đại thắng mùa Xuân ngày 30/4/1975</span>, giải phóng hoàn toàn miền Nam, thống nhất non sông.</li>
+            <li><strong>1975 đến nay (Cả nước đi lên CNXH &amp; Thời kỳ Đổi mới):</strong>
+              <ul class="sub-list">
+                <li><strong>1975 – 1976:</strong> Hoàn thành <span class="kw">thống nhất đất nước về mặt nhà nước (1976)</span>.</li>
+                <li><strong>1976 – 1985:</strong> Khắc phục hậu quả chiến tranh, bảo vệ biên giới và thử nghiệm mô hình <span class="kw">kinh tế kế hoạch hóa tập trung</span>.</li>
+                <li><strong>Từ năm 1986 đến nay:</strong> <span class="kw">Đại hội VI của Đảng (12/1986)</span> đề ra đường lối <span class="kw">Đổi mới toàn diện</span>, đưa đất nước thoát khỏi khủng hoảng kinh tế - xã hội, đẩy mạnh <span class="kw">công nghiệp hóa, hiện đại hóa và hội nhập quốc tế sâu rộng</span>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kết luận -->
+      <div class="card">
+        <h2 class="card-title">🌟 Kết Luận</h2>
+        <p>
+          Nhìn lại toàn bộ tiến trình lịch sử Việt Nam, nổi bật lên <span class="kw">tinh thần yêu nước</span>, <span class="kw">ý chí tự lập tự cường</span> và <span class="kw">sức sống bền bỉ</span> của dân tộc qua mọi thử thách. Từ một bộ tộc nhỏ bé bên bờ sông Hồng, trải qua hàng ngàn năm đấu tranh chống ngoại xâm và cải tạo thiên nhiên, người Việt đã khẳng định vị thế của một <span class="kw">quốc gia độc lập, văn hiến</span> trên bản đồ thế giới. Hiểu biết về tiến trình lịch sử này không chỉ giúp chúng ta trân trọng công lao của cha ông mà còn là hành trang để thế hệ trẻ tiếp tục sự nghiệp xây dựng đất nước ngày càng giàu mạnh.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TIMELINE ==================== -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">🪐 Trục Thời Gian Tiến Trình Lịch Sử Việt Nam</h2>
+        <p style="color: var(--text-muted); margin-bottom: 14px;">
+          Tập trung vào các <strong>điểm chuyển giao (Mở đầu – Kết thúc)</strong> giữa 5 thời kỳ và những mốc lịch sử trọng yếu nhất.
+        </p>
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card">
+        <div class="fc-container">
+          <div class="fc-meta">
+            <span id="fc-counter">Thẻ 1 / 18</span>
+            <span id="fc-mastered" style="color: var(--accent-emerald); font-weight: 700;">Đã thuộc: 0 / 18</span>
+          </div>
+
+          <div class="fc-scene" id="fc-scene">
+            <div class="fc-card" id="fc-card">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fc-cat"></div>
+                <div class="fc-question" id="fc-question"></div>
+                <div class="fc-hint">👆 Bấm vào thẻ (hoặc phím Space) để lật xem đáp án</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat">Đáp án chuẩn ôn thi</div>
+                <div class="fc-answer" id="fc-answer"></div>
+                <div class="fc-hint">👆 Bấm để quay lại mặt trước</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+            <button class="btn btn-primary" id="fc-flip">🔄 Lật thẻ</button>
+            <button class="btn" id="fc-mark" style="border-color: var(--accent-emerald); color: #6ee7b7;">✅ Đánh dấu đã thuộc</button>
+            <button class="btn" id="fc-next">Thẻ tiếp ➡️</button>
+            <button class="btn btn-gold" id="fc-shuffle">🔀 Xáo trộn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">📝 Trắc Nghiệm Kiểm Tra Nhanh (15 Câu)</h2>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Kiểm tra mốc mở đầu – kết thúc, các triều đại và sự kiện trọng tâm.</p>
+          </div>
+          <div class="toolbar-group">
+            <span class="score-pill" id="quiz-score">Điểm: 0 / 15</span>
+            <button class="btn btn-gold" id="quiz-reset">🔄 Làm lại &amp; Xáo trộn</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BỐC THĂM ĐỀ TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">🎯 Luyện Đề Tự Luận: "Thầy chỉ ra 1 giai đoạn"</h2>
+            <p style="font-size:0.9rem; color: var(--text-muted);">
+              Bốc thăm ngẫu nhiên 1 trong 5 thời kỳ để tập trình bày đủ <strong>Mở bài → Mở đầu → Diễn biến → Kết thúc → Kết luận</strong>.
+            </p>
+          </div>
+          <button class="btn btn-primary" id="random-stage-btn">🎲 Bốc thăm ngẫu nhiên 1 giai đoạn</button>
+        </div>
+
+        <div class="stage-pills" id="stage-pills"></div>
+        <div class="essay-box" id="essay-output"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">✦ Chúc bạn ôn tập thật vững và đạt điểm cao trong kỳ thi! ✦</p>
+  </div>
+
+  <script>
+    /* ======================================================
+       1. COSMOS STARFIELD CANVAS
+    ====================================================== */
+    (function initCosmos() {
+      const canvas = document.getElementById("cosmos-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, stars = [], shootingStars = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(220, Math.floor((width * height) / 7000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.3,
+          alpha: Math.random() * 0.8 + 0.2,
+          delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#ffffff")
+        }));
+      }
+
+      function spawnShootingStar() {
+        if (Math.random() < 0.007 && shootingStars.length < 2) {
+          shootingStars.push({
+            x: Math.random() * width * 0.85,
+            y: Math.random() * height * 0.35,
+            vx: 6 + Math.random() * 4,
+            vy: 3 + Math.random() * 2.5,
+            len: 70 + Math.random() * 60,
+            life: 1
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          s.alpha += s.delta;
+          if (s.alpha <= 0.15 || s.alpha >= 1) s.delta *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue;
+          ctx.globalAlpha = s.alpha;
+          ctx.fill();
+        }
+
+        spawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, `rgba(255,255,255,${st.life})`);
+          grad.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.02;
+          if (st.life <= 0) shootingStars.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+
+    /* ======================================================
+       2. TAB SWITCHING & KEYWORD MASKING
+    ====================================================== */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const revealAllBtn = document.getElementById("revealAllBtn");
+    const hideAllBtn = document.getElementById("hideAllBtn");
+    const keywords = document.querySelectorAll(".kw");
+
+    toggleMaskBtn.addEventListener("click", () => {
+      const isMask = document.body.classList.toggle("mask-mode");
+      toggleMaskBtn.classList.toggle("active-toggle", isMask);
+      toggleMaskBtn.textContent = isMask ? "🙈 Đang bật Che từ khóa (Tắt)" : "👁️ Bật chế độ Che từ khóa";
+      if (!isMask) keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    keywords.forEach(kw => {
+      kw.addEventListener("click", () => {
+        if (document.body.classList.contains("mask-mode")) {
+          kw.classList.toggle("revealed");
+        }
+      });
+    });
+
+    revealAllBtn.addEventListener("click", () => {
+      keywords.forEach(k => k.classList.add("revealed"));
+    });
+
+    hideAllBtn.addEventListener("click", () => {
+      if (!document.body.classList.contains("mask-mode")) {
+        document.body.classList.add("mask-mode");
+        toggleMaskBtn.classList.add("active-toggle");
+        toggleMaskBtn.textContent = "🙈 Đang bật Che từ khóa (Tắt)";
+      }
+      keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    /* ======================================================
+       3. TIMELINE DATA & RENDER
+    ====================================================== */
+    const timelineData = [
+      { year: "Vài chục vạn năm trước", tag: "start", tagText: "Mở đầu TK 1", title: "Xuất hiện con người đầu tiên — Thời Nguyên thủy", desc: "Từ săn bắt, hái lượm sang nông nghiệp sơ khai qua các văn hóa khảo cổ: Sơn Vi (đá cũ), Hòa Bình & Bắc Sơn (đá mới)." },
+      { year: "Thời đại Kim khí (Vua Hùng)", tag: "mid", tagText: "Cổ đại", title: "Văn Lang – Âu Lạc, Chăm Pa & Phù Nam", desc: "Văn hóa Đông Sơn hình thành nhà nước Văn Lang (Vua Hùng) và Âu Lạc (An Dương Vương). Miền Trung có Chăm Pa (Sa Huỳnh), miền Nam có Phù Nam (Óc Eo)." },
+      { year: "179 TCN", tag: "end", tagText: "Kết TK 1 • Mở TK 2", title: "Âu Lạc rơi vào tay Triệu Đà — Mở đầu thời kỳ Bắc thuộc", desc: "Thục Phán An Dương Vương mất nước do Triệu Đà dùng kế cướp nước (Trọng Thủy đánh cắp bí mật nỏ thần). Mở đầu hơn 1000 năm bị đô hộ bởi Hán, Ngô, Tấn, Tống, Tề, Lương, Tùy, Đường." },
+      { year: "40 – Cuối TK VIII", tag: "mid", tagText: "Đấu tranh Bắc thuộc", title: "Liên tiếp các cuộc khởi nghĩa giành độc lập", desc: "Hai Bà Trưng (40), Bà Triệu (248), Lý Bí lập nước Vạn Xuân (542), Mai Thúc Loan (722), Phùng Hưng (cuối TK VIII)." },
+      { year: "905", tag: "mid", tagText: "Tự chủ", title: "Khúc Thừa Dụ giành quyền tự chủ", desc: "Dấy binh khởi nghĩa, đặt nền móng trực tiếp cho độc lập hoàn toàn." },
+      { year: "938", tag: "start", tagText: "Kết TK 2 • Mở TK 3", title: "Chiến thắng Bạch Đằng của Ngô Quyền", desc: "Đại phá quân Nam Hán, chính thức chấm dứt hơn 1000 năm Bắc thuộc, mở đầu thời kỳ Phong kiến độc lập (Trung đại)." },
+      { year: "Thế kỷ X (938 – 1009)", tag: "mid", tagText: "TK 3 • GĐ 1", title: "Củng cố & quá độ: Ngô – Đinh – Tiền Lê", desc: "Thiết lập quân chủ tập quyền; Đinh Bộ Lĩnh dẹp loạn 12 sứ quân; Lê Hoàn đánh bại giặc Tống lần thứ nhất (981)." },
+      { year: "1010 – 1407", tag: "mid", tagText: "TK 3 • GĐ 2", title: "Thời Lý – Trần – Hồ", desc: "Lý Công Uẩn dời đô về Thăng Long (1010); thắng Tống (1075–1077); 3 lần đại thắng Mông – Nguyên (1258, 1285, 1287–1288); Hồ Quý Ly cải cách nhưng chống Minh thất bại (1407)." },
+      { year: "1427 – Đầu TK XVI", tag: "mid", tagText: "TK 3 • GĐ 2", title: "Khởi nghĩa Lam Sơn toàn thắng & Triều Lê Sơ", desc: "Đánh đuổi quân Minh (1427), triều Lê Sơ (từ 1428) đưa phong kiến Đại Việt lên đỉnh cao với bộ luật Hồng Đức." },
+      { year: "TK XVI – XVIII", tag: "mid", tagText: "TK 3 • GĐ 3", title: "Chia cắt, Khai phá Đàng Trong & Phong trào Tây Sơn", desc: "Nam – Bắc triều (Lê – Mạc), Trịnh – Nguyễn (sông Gianh). Chúa Nguyễn lập phủ Gia Định (1698), xác lập chủ quyền Nam Bộ (1757). Tây Sơn (1771) phá 5 vạn quân Xiêm (1785) và 29 vạn quân Thanh (1789)." },
+      { year: "1802 – 1858", tag: "mid", tagText: "TK 3 • GĐ 4", title: "Nửa đầu thế kỷ XIX — Triều Nguyễn ra đời", desc: "Nhà Nguyễn (1802–1945) là triều đại phong kiến cuối cùng (13 đời vua), về sau trì trệ do bảo thủ và bế quan tỏa cảng." },
+      { year: "1858", tag: "end", tagText: "Kết TK 3 • Mở TK 4", title: "Thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng)", desc: "Kết thúc thời kỳ Phong kiến độc lập, mở đầu thời kỳ Cận đại. Triều Nguyễn ký các hiệp ước đầu hàng (1862, 1874, 1883, 1884)." },
+      { year: "1885 – 1939", tag: "mid", tagText: "Cận đại", title: "Phong trào yêu nước & Đảng Cộng sản Việt Nam ra đời (1930)", desc: "Cần Vương (1885–1896), Yên Thế, Phan Bội Châu, Phan Châu Trinh → Năm 1930 Nguyễn Ái Quốc sáng lập ĐCSVN → Cao trào 1930–1931 và 1936–1939." },
+      { year: "2/9/1945", tag: "start", tagText: "Kết TK 4 • Mở TK 5", title: "Cách mạng tháng Tám thành công — Khai sinh nước VNDCCH", desc: "Kết thúc thời kỳ Cận đại, chính thức mở ra thời kỳ Hiện đại (1945 – nay)." },
+      { year: "1945 – 1954", tag: "mid", tagText: "Hiện đại", title: "9 năm Kháng chiến chống Pháp", desc: "Kết thúc bằng chiến thắng Điện Biên Phủ và Hiệp định Giơ-ne-vơ (1954)." },
+      { year: "1954 – 30/4/1975", tag: "mid", tagText: "Hiện đại", title: "Kháng chiến chống Mỹ, thống nhất đất nước", desc: "Chia cắt theo vĩ tuyến 17 → Đại thắng mùa Xuân 30/4/1975 giải phóng hoàn toàn miền Nam." },
+      { year: "1976 & 12/1986 – Nay", tag: "mid", tagText: "Hiện đại", title: "Thống nhất nhà nước (1976) & Công cuộc Đổi mới (1986 – nay)", desc: "1975–1976 thống nhất nhà nước; 1976–1985 khắc phục hậu quả chiến tranh & kinh tế kế hoạch hóa tập trung; Đại hội VI (12/1986) mở ra Đổi mới toàn diện, CNH-HĐH và hội nhập quốc tế sâu rộng." }
+    ];
+
+    const tlEl = document.getElementById("timeline-list");
+    tlEl.innerHTML = timelineData.map(item => `
+      <div class="tl-item">
+        <div>
+          <span class="tl-year">${item.year}</span>
+          <span class="tl-tag ${item.tag}">${item.tagText}</span>
+        </div>
+        <h3 style="font-size:1.03rem; margin: 4px 0 6px; color:#fff;">${item.title}</h3>
+        <p style="font-size:0.92rem; color: var(--text-muted);">${item.desc}</p>
+      </div>
+    `).join("");
+
+    /* ======================================================
+       4. FLASHCARDS 3D
+    ====================================================== */
+    const flashcardsBase = [
+      { cat: "Tổng quan", q: "Tiến trình lịch sử Việt Nam gồm 5 thời kỳ lớn nào và các mốc thời gian tương ứng?", a: "1. Nguyên thủy & Cổ đại (Dấu vết con người – 179 TCN)<br>2. Bắc thuộc (179 TCN – 938)<br>3. Phong kiến / Trung đại (938 – 1858)<br>4. Cận đại (1858 – 1945)<br>5. Hiện đại (1945 – nay)." },
+      { cat: "Mở đầu – Kết thúc (TK 1)", q: "Nêu sự kiện mở đầu và kết thúc của Thời Nguyên thủy & Cổ đại?", a: "<strong>Mở đầu:</strong> Xuất hiện con người đầu tiên trên đất Việt Nam (vài chục vạn năm trước); thời Cổ đại tính từ thời các Vua Hùng.<br><strong>Kết thúc:</strong> Năm 179 TCN, nước Âu Lạc bị Triệu Đà sáp nhập." },
+      { cat: "Thời Nguyên thủy", q: "Các nền văn hóa khảo cổ tiêu biểu thời Đá cũ và Đá mới ở Việt Nam?", a: "<strong>Đá cũ:</strong> Văn hóa Sơn Vi.<br><strong>Đá mới:</strong> Văn hóa Hòa Bình, Bắc Sơn.<br>Cư dân chuyển từ săn bắt, hái lượm sang nông nghiệp sơ khai." },
+      { cat: "Thời Cổ đại", q: "Ba nền văn hóa khảo cổ gắn với các quốc gia cổ đại trên lãnh thổ Việt Nam?", a: "• <strong>Văn hóa Đông Sơn:</strong> Văn Lang (Vua Hùng) & Âu Lạc (An Dương Vương).<br>• <strong>Văn hóa Sa Huỳnh:</strong> Chăm Pa (miền Trung).<br>• <strong>Văn hóa Óc Eo:</strong> Phù Nam (miền Nam)." },
+      { cat: "Mở đầu – Kết thúc (TK 2)", q: "Nêu sự kiện mở đầu và kết thúc của Thời kỳ Bắc thuộc (179 TCN – 938)?", a: "<strong>Mở đầu (179 TCN):</strong> Thục Phán An Dương Vương bị Triệu Đà dùng kế cướp nước (Trọng Thủy đánh cắp bí mật nỏ thần).<br><strong>Kết thúc (938):</strong> Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng." },
+      { cat: "Thời Bắc thuộc", q: "Kể tên các triều đại phong kiến phương Bắc đã đô hộ nước ta và 5 cuộc khởi nghĩa tiêu biểu?", a: "<strong>Triều đại đô hộ:</strong> Hán, Ngô, Tấn, Tống, Tề, Lương, Tùy, Đường.<br><strong>Khởi nghĩa:</strong> Hai Bà Trưng (40), Bà Triệu (248), Lý Bí lập Vạn Xuân (542), Mai Thúc Loan (722), Phùng Hưng (cuối TK VIII). Tiếp đó Khúc Thừa Dụ giành tự chủ năm 905." },
+      { cat: "Mở đầu – Kết thúc (TK 3)", q: "Nêu sự kiện mở đầu và kết thúc của Thời kỳ Phong kiến độc lập / Trung đại?", a: "<strong>Mở đầu (938):</strong> Chiến thắng Bạch Đằng của Ngô Quyền.<br><strong>Kết thúc (1858):</strong> Thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng)." },
+      { cat: "Phong kiến • GĐ 1 (TK X)", q: "Thế kỷ X (củng cố & quá độ) gồm những triều đại và sự kiện nổi bật nào?", a: "Các triều <strong>Ngô – Đinh – Tiền Lê</strong> từng bước thiết lập quân chủ tập quyền; <strong>Đinh Bộ Lĩnh</strong> dẹp loạn 12 sứ quân; <strong>Lê Hoàn</strong> đánh bại giặc Tống xâm lược lần thứ nhất (981)." },
+      { cat: "Phong kiến • GĐ 2 (TK XI–XV)", q: "Các dấu mốc tiêu biểu thời Lý – Trần – Hồ (1010 – 1407)?", a: "• <strong>1010:</strong> Lý Công Uẩn dời đô về Thăng Long.<br>• Thắng giặc Tống thời Lý (<strong>1075–1077</strong>).<br>• 3 lần thắng Mông – Nguyên thời Trần (<strong>1258, 1285, 1287–1288</strong>).<br>• Cuối TK XIV: Hồ Quý Ly cải cách (tiền giấy, hạn điền, quân sự) nhưng chống Minh thất bại (<strong>1407</strong>)." },
+      { cat: "Phong kiến • GĐ 2 (Lê Sơ)", q: "Ý nghĩa của khởi nghĩa Lam Sơn và triều Lê Sơ (1428 – đầu TK XVI)?", a: "Khởi nghĩa Lam Sơn toàn thắng (<strong>1427</strong>) đánh đuổi quân Minh. Triều Lê Sơ đưa phong kiến Đại Việt đạt đỉnh cao toàn diện về hành chính, kinh tế, giáo dục và luật pháp (<strong>bộ luật Hồng Đức</strong>)." },
+      { cat: "Phong kiến • GĐ 3 (TK XVI–XVIII)", q: "3 đặc điểm lớn của thế kỷ XVI – XVIII là gì?", a: "1. <strong>Nội chiến chia cắt:</strong> Nam – Bắc triều (Lê – Mạc), Trịnh – Nguyễn phân tranh (sông Gianh).<br>2. <strong>Khai phá Đàng Trong:</strong> Chúa Nguyễn lập phủ Gia Định (1698), hoàn thành xác lập chủ quyền Nam Bộ (1757).<br>3. <strong>Phong trào Tây Sơn (1771):</strong> Lật đổ Nguyễn – Trịnh – Lê; phá 5 vạn quân Xiêm (1785) và 29 vạn quân Thanh (1789)." },
+      { cat: "Phong kiến • GĐ 4 (1802–1858)", q: "Đặc điểm của nhà Nguyễn giai đoạn nửa đầu thế kỷ XIX?", a: "Nhà Nguyễn (1802–1945) là triều đại phong kiến cuối cùng, trải qua <strong>13 đời vua</strong>. Về sau rơi vào trì trệ do chính sách <strong>bảo thủ và bế quan tỏa cảng</strong>." },
+      { cat: "Mở đầu – Kết thúc (TK 4)", q: "Nêu sự kiện mở đầu và kết thúc của Thời kỳ Cận đại (1858 – 1945)?", a: "<strong>Mở đầu (1858):</strong> Thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng).<br><strong>Kết thúc (1945):</strong> Cách mạng tháng Tám thành công, khai sinh nước VNDCCH (2/9/1945)." },
+      { cat: "Thời Cận đại", q: "Các hiệp ước đầu hàng của triều Nguyễn và các phong trào yêu nước trước năm 1930?", a: "• <strong>Hiệp ước:</strong> 1862, 1874, 1883, 1884 (biến VN thành thuộc địa nửa phong kiến).<br>• <strong>Phong trào yêu nước:</strong> Cần Vương (1885–1896), nông dân Yên Thế, xu hướng dân chủ tư sản của Phan Bội Châu & Phan Châu Trinh." },
+      { cat: "Thời Cận đại (1930–1945)", q: "Tiến trình đấu tranh dưới sự lãnh đạo của Đảng Cộng sản Việt Nam đến năm 1945?", a: "Năm <strong>1930</strong>: Nguyễn Ái Quốc sáng lập ĐCSVN → Cao trào <strong>1930–1931</strong> → Cao trào <strong>1936–1939</strong> → Đỉnh cao <strong>Cách mạng tháng Tám (1945)</strong>, khai sinh nước VNDCCH ngày <strong>2/9/1945</strong>." },
+      { cat: "Thời Hiện đại (1945–1975)", q: "Hai cuộc kháng chiến lớn trong thời kỳ Hiện đại và dấu mốc kết thúc của mỗi cuộc?", a: "• <strong>1945–1954 (Chống Pháp):</strong> 9 năm toàn dân, toàn diện → chiến thắng Điện Biên Phủ & Hiệp định Giơ-ne-vơ (1954).<br>• <strong>1954–1975 (Chống Mỹ):</strong> Chia cắt vĩ tuyến 17 → Đại thắng mùa Xuân 30/4/1975, thống nhất non sông." },
+      { cat: "Thời Hiện đại (1975–nay)", q: "Ba chặng đường phát triển của Việt Nam từ năm 1975 đến nay?", a: "• <strong>1975–1976:</strong> Thống nhất đất nước về mặt nhà nước (1976).<br>• <strong>1976–1985:</strong> Khắc phục hậu quả chiến tranh, bảo vệ biên giới, thử nghiệm kinh tế kế hoạch hóa tập trung.<br>• <strong>1986–nay:</strong> Đại hội VI (12/1986) đề ra Đổi mới toàn diện, CNH-HĐH và hội nhập quốc tế sâu rộng." },
+      { cat: "Kết luận", q: "Giá trị cốt lõi xuyên suốt toàn bộ tiến trình lịch sử Việt Nam là gì?", a: "<strong>Tinh thần yêu nước, ý chí tự lập tự cường và sức sống bền bỉ</strong> của dân tộc; khẳng định vị thế quốc gia độc lập, văn hiến và là hành trang cho thế hệ trẻ xây dựng đất nước giàu mạnh." }
+    ];
+
+    let fcDeck = flashcardsBase.map((c, idx) => ({ ...c, id: idx }));
+    let fcIndex = 0;
+    const masteredSet = new Set();
+
+    const fcCardEl = document.getElementById("fc-card");
+    const fcCatEl = document.getElementById("fc-cat");
+    const fcQEl = document.getElementById("fc-question");
+    const fcAEl = document.getElementById("fc-answer");
+    const fcCounterEl = document.getElementById("fc-counter");
+    const fcMasteredEl = document.getElementById("fc-mastered");
+    const fcMarkBtn = document.getElementById("fc-mark");
+
+    function renderCard() {
+      const card = fcDeck[fcIndex];
+      fcCardEl.classList.remove("flipped");
+      fcCatEl.textContent = card.cat;
+      fcQEl.innerHTML = card.q;
+      fcAEl.innerHTML = card.a;
+      fcCounterEl.textContent = `Thẻ ${fcIndex + 1} / ${fcDeck.length}`;
+      fcMasteredEl.textContent = `Đã thuộc: ${masteredSet.size} / ${fcDeck.length}`;
+      const isDone = masteredSet.has(card.id);
+      fcMarkBtn.textContent = isDone ? "💚 Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+    }
+
+    document.getElementById("fc-scene").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-flip").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+    fcMarkBtn.addEventListener("click", () => {
+      const id = fcDeck[fcIndex].id;
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      renderCard();
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      fcDeck = [...fcDeck].sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      renderCard();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
+      if (e.code === "Space") { e.preventDefault(); fcCardEl.classList.toggle("flipped"); }
+      if (e.code === "ArrowRight") { fcIndex = (fcIndex + 1) % fcDeck.length; renderCard(); }
+      if (e.code === "ArrowLeft") { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderCard(); }
+    });
+    renderCard();
+
+    /* ======================================================
+       5. QUIZ (15 QUESTIONS)
+    ====================================================== */
+    const quizData = [
+      {
+        q: "Mốc thời gian bắt đầu thời kỳ Bắc thuộc hiện nay được tính từ sự kiện nào?",
+        opts: ["Năm 111 TCN khi nhà Hán chiếm Nam Việt", "Năm 179 TCN khi nước Âu Lạc rơi vào tay Triệu Đà", "Năm 40 khi Hai Bà Trưng khởi nghĩa", "Năm 207 TCN khi Triệu Đà lập nước Nam Việt"],
+        ans: 1,
+        exp: "Mốc bắt đầu thời kỳ Bắc thuộc hiện nay được tính từ năm 179 TCN, sau khi An Dương Vương bị Triệu Đà dùng kế cướp nước."
+      },
+      {
+        q: "Nền văn hóa khảo cổ nào sau đây thuộc thời kỳ Đá cũ?",
+        opts: ["Văn hóa Hòa Bình", "Văn hóa Bắc Sơn", "Văn hóa Sơn Vi", "Văn hóa Đông Sơn"],
+        ans: 2,
+        exp: "Sơn Vi thuộc thời kỳ Đá cũ; Hòa Bình và Bắc Sơn thuộc Đá mới; Đông Sơn thuộc thời đại Kim khí."
+      },
+      {
+        q: "Hai quốc gia cổ Chăm Pa và Phù Nam lần lượt hình thành trên nền tảng văn hóa nào?",
+        opts: ["Đông Sơn và Sa Huỳnh", "Sa Huỳnh và Óc Eo", "Hòa Bình và Bắc Sơn", "Óc Eo và Đông Sơn"],
+        ans: 1,
+        exp: "Chăm Pa hình thành trên nền tảng văn hóa Sa Huỳnh (miền Trung), còn Phù Nam trên nền tảng văn hóa Óc Eo (miền Nam)."
+      },
+      {
+        q: "Cuộc khởi nghĩa nào năm 542 đã lập nên nước Vạn Xuân?",
+        opts: ["Khởi nghĩa Bà Triệu", "Khởi nghĩa Lý Bí", "Khởi nghĩa Mai Thúc Loan", "Khởi nghĩa Phùng Hưng"],
+        ans: 1,
+        exp: "Lý Bí khởi nghĩa năm 542 và lập nên nước Vạn Xuân."
+      },
+      {
+        q: "Nhân vật nào dấy binh khởi nghĩa giành quyền tự chủ vào năm 905?",
+        opts: ["Ngô Quyền", "Dương Đình Nghệ", "Khúc Thừa Dụ", "Đinh Bộ Lĩnh"],
+        ans: 2,
+        exp: "Khúc Thừa Dụ giành quyền tự chủ năm 905, trước khi Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng năm 938."
+      },
+      {
+        q: "Sự kiện nào vừa kết thúc thời kỳ Bắc thuộc vừa mở đầu thời kỳ Phong kiến độc lập?",
+        opts: ["Lê Hoàn đánh bại quân Tống năm 981", "Khúc Thừa Dụ giành tự chủ năm 905", "Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng năm 938", "Lý Công Uẩn dời đô về Thăng Long năm 1010"],
+        ans: 2,
+        exp: "Chiến thắng Bạch Đằng năm 938 của Ngô Quyền chính thức chấm dứt hơn 1000 năm Bắc thuộc, mở ra kỷ nguyên phong kiến độc lập (938–1858)."
+      },
+      {
+        q: "Trong thế kỷ X (giai đoạn củng cố & quá độ), ai đã đánh bại giặc Tống xâm lược lần thứ nhất năm 981?",
+        opts: ["Đinh Bộ Lĩnh", "Lê Hoàn", "Lý Thường Kiệt", "Ngô Quyền"],
+        ans: 1,
+        exp: "Đinh Bộ Lĩnh dẹp loạn 12 sứ quân; Lê Hoàn (Tiền Lê) đánh bại quân Tống xâm lược lần thứ nhất năm 981."
+      },
+      {
+        q: "Ba lần đại thắng quân Mông – Nguyên thời Trần diễn ra vào những năm nào?",
+        opts: ["1075, 1077, 1258", "1258, 1285, 1287–1288", "1258, 1281, 1288", "1248, 1285, 1288"],
+        ans: 1,
+        exp: "Nhà Trần đã 3 lần đại thắng giặc Mông – Nguyên vào các năm 1258, 1285 và 1287–1288."
+      },
+      {
+        q: "Bộ luật nổi tiếng thể hiện đỉnh cao luật pháp thời Lê Sơ là gì?",
+        opts: ["Hình thư", "Hoàng Việt luật lệ", "Bộ luật Hồng Đức", "Quốc triều khám tụng điều lệ"],
+        ans: 2,
+        exp: "Triều Lê Sơ (từ 1428) đưa Đại Việt lên đỉnh cao toàn diện với bộ luật Hồng Đức."
+      },
+      {
+        q: "Trong công cuộc khai phá Đàng Trong, các chúa Nguyễn lập phủ Gia Định và hoàn thành xác lập chủ quyền toàn vùng Nam Bộ vào hai năm nào?",
+        opts: ["1698 và 1757", "1658 và 1771", "1698 và 1785", "1757 và 1802"],
+        ans: 0,
+        exp: "Chúa Nguyễn thành lập phủ Gia Định năm 1698 và hoàn thành xác lập chủ quyền toàn vùng đất Nam Bộ năm 1757."
+      },
+      {
+        q: "Phong trào Tây Sơn (khởi nghĩa 1771) đã lập hai chiến công chống ngoại xâm lừng lẫy nào?",
+        opts: ["Đánh thắng quân Minh (1427) và quân Thanh (1789)", "Đại phá 5 vạn quân Xiêm (1785) và 29 vạn quân Thanh (1789)", "Đánh thắng quân Tống (1077) và quân Xiêm (1785)", "Đại phá 29 vạn quân Xiêm (1785) và 5 vạn quân Thanh (1789)"],
+        ans: 1,
+        exp: "Quân Tây Sơn đại phá 5 vạn quân Xiêm năm 1785 và 29 vạn quân Thanh năm 1789."
+      },
+      {
+        q: "Sự kiện mở đầu Thời kỳ Cận đại (1858 – 1945) là gì?",
+        opts: ["Triều Nguyễn ký Hiệp ước Nhâm Tuất 1862", "Thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng) năm 1858", "Phong trào Cần Vương bùng nổ năm 1885", "Nhà Nguyễn lên ngôi năm 1802"],
+        ans: 1,
+        exp: "Năm 1858, Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng), chấm dứt thời kỳ Phong kiến độc lập và mở đầu thời kỳ Cận đại."
+      },
+      {
+        q: "Triều Nguyễn đã lần lượt ký các hiệp ước đầu hàng thực dân Pháp vào những năm nào?",
+        opts: ["1858, 1862, 1874, 1884", "1862, 1874, 1883, 1884", "1862, 1873, 1882, 1885", "1860, 1874, 1883, 1885"],
+        ans: 1,
+        exp: "Triều Nguyễn ký các hiệp ước đầu hàng vào các năm 1862, 1874, 1883 và 1884, biến Việt Nam thành nước thuộc địa nửa phong kiến."
+      },
+      {
+        q: "Sự kiện nào đánh dấu mốc kết thúc Thời kỳ Cận đại và mở đầu Thời kỳ Hiện đại?",
+        opts: ["Đảng Cộng sản Việt Nam ra đời năm 1930", "Cách mạng tháng Tám thành công, khai sinh nước VNDCCH ngày 2/9/1945", "Chiến thắng Điện Biên Phủ năm 1954", "Đại thắng mùa Xuân ngày 30/4/1975"],
+        ans: 1,
+        exp: "Cách mạng tháng Tám năm 1945 thành công và sự kiện khai sinh nước VNDCCH (2/9/1945) kết thúc thời kỳ Cận đại (1858–1945) và mở đầu thời kỳ Hiện đại (1945–nay)."
+      },
+      {
+        q: "Đường lối Đổi mới toàn diện của Việt Nam được đề ra tại sự kiện nào?",
+        opts: ["Kỳ họp Quốc hội thống nhất đất nước năm 1976", "Đại hội VI của Đảng (12/1986)", "Hiệp định Giơ-ne-vơ (1954)", "Đại thắng mùa Xuân (30/4/1975)"],
+        ans: 1,
+        exp: "Đại hội VI của Đảng (tháng 12/1986) đề ra đường lối Đổi mới toàn diện, đưa đất nước thoát khỏi khủng hoảng và hội nhập quốc tế sâu rộng."
+      }
+    ];
+
+    let currentQuiz = [];
+    let score = 0;
+
+    function renderQuiz(shuffle = false) {
+      currentQuiz = shuffle ? [...quizData].sort(() => Math.random() - 0.5) : [...quizData];
+      score = 0;
+      document.getElementById("quiz-score").textContent = `Điểm: 0 / ${currentQuiz.length}`;
+      const wrap = document.getElementById("quiz-container");
+      wrap.innerHTML = "";
+
+      currentQuiz.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-text">Câu ${idx + 1}. ${item.q}</div>
+          <div class="q-options">
+            ${item.opts.map((opt, oi) => `<button class="q-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`).join("")}
+          </div>
+          <div class="q-explain">💡 ${item.exp}</div>
+        `;
+
+        const btns = card.querySelectorAll(".q-opt");
+        const expEl = card.querySelector(".q-explain");
+        btns.forEach(b => {
+          b.addEventListener("click", () => {
+            const chosen = Number(b.dataset.oi);
+            btns.forEach(x => x.disabled = true);
+            if (chosen === item.ans) {
+              b.classList.add("correct");
+              score++;
+              document.getElementById("quiz-score").textContent = `Điểm: ${score} / ${currentQuiz.length}`;
+            } else {
+              b.classList.add("wrong");
+              btns[item.ans].classList.add("correct");
+            }
+            expEl.classList.add("show");
+          });
+        });
+
+        wrap.appendChild(card);
+      });
+    }
+
+    document.getElementById("quiz-reset").addEventListener("click", () => renderQuiz(true));
+    renderQuiz(false);
+
+    /* ======================================================
+       6. ESSAY SIMULATOR ("THẦY CHỈ RA 1 GIAI ĐOẠN")
+    ====================================================== */
+    const essayStages = [
+      {
+        id: 1,
+        short: "1. Nguyên thủy & Cổ đại",
+        title: "Đề giả định: Trình bày khái quát Thời kỳ Nguyên thủy & Cổ đại (đến 179 TCN)",
+        intro: "Dẫn ngắn về dòng chảy lịch sử Việt Nam gồm 5 thời kỳ lớn (Nguyên thủy, Cổ đại, Trung đại, Cận đại, Hiện đại); định vị đây là thời kỳ mở đầu đặt nền móng hình thành dân tộc và nhà nước đầu tiên.",
+        start: "Xuất hiện những con người đầu tiên trên đất nước Việt Nam từ khoảng vài chục vạn năm trước (Nguyên thủy); thời Cổ đại tính từ thời các Vua Hùng dựng nước Văn Lang.",
+        body: [
+          "Thời Nguyên thủy: Các văn hóa khảo cổ từ Đá cũ đến Đá mới — Sơn Vi (đá cũ), Hòa Bình & Bắc Sơn (đá mới); bước chuyển từ săn bắt, hái lượm sang nông nghiệp sơ khai.",
+          "Thời Văn Lang – Âu Lạc: Thời đại kim khí (đồng thau và sắt), văn hóa Đông Sơn; nhà nước Văn Lang (các Vua Hùng) tiếp nối bởi Âu Lạc (An Dương Vương).",
+          "Đa dạng vùng miền: Ở miền Trung có Chăm Pa (văn hóa Sa Huỳnh), miền Nam có Phù Nam (văn hóa Óc Eo)."
+        ],
+        end: "Năm 179 TCN, nước Âu Lạc bị Triệu Đà sáp nhập — khép lại thời kỳ Cổ đại và đẩy đất nước vào hơn 1000 năm Bắc thuộc.",
+        outro: "Khẳng định ý nghĩa: Hình thành bản sắc văn hóa bản địa và nền tảng nhà nước sơ khai, tạo sức sống bền bỉ giúp dân tộc không bị đồng hóa ở thời kỳ tiếp theo."
+      },
+      {
+        id: 2,
+        short: "2. Bắc thuộc",
+        title: "Đề giả định: Trình bày Thời kỳ Bắc thuộc & Đấu tranh giành độc lập (179 TCN – 938)",
+        intro: "Giới thiệu khái quát 5 thời kỳ lớn của lịch sử dân tộc; nhấn mạnh thời kỳ thứ 2 là thử thách khắc nghiệt nhất kéo dài hơn 1000 năm nhưng chứng minh ý chí bất khuất của người Việt.",
+        start: "Năm 179 TCN, Thục Phán An Dương Vương bị Triệu Đà (viên quan nhà Tần) dùng kế cướp nước (Trọng Thủy đánh cắp bí mật nỏ thần), Âu Lạc rơi vào tay Triệu Đà.",
+        body: [
+          "Ách thống trị phương Bắc: Hơn 1000 năm dưới các triều đại Hán, Ngô, Tấn, Tống, Tề, Lương, Tùy, Đường với chính sách đô hộ hà khắc và đồng hóa thâm độc.",
+          "Đấu tranh kiên cường: Giữ gìn tiếng nói, phong tục tập quán; liên tục bùng nổ các cuộc khởi nghĩa: Hai Bà Trưng (40), Bà Triệu (248), Lý Bí lập nước Vạn Xuân (542), Mai Thúc Loan (722), Phùng Hưng (cuối TK VIII).",
+          "Bước ngoặt tự chủ: Khúc Thừa Dụ khởi nghĩa giành quyền tự chủ năm 905."
+        ],
+        end: "Năm 938, Ngô Quyền đại phá quân Nam Hán trên sông Bạch Đằng — chính thức chấm dứt hơn một thiên niên kỷ Bắc thuộc, mở ra kỷ nguyên độc lập lâu dài.",
+        outro: "Nhấn mạnh sức sống văn hóa và tinh thần yêu nước, tự cường không khuất phục trước ách đồng hóa."
+      },
+      {
+        id: 3,
+        short: "3. Phong kiến (Trung đại)",
+        title: "Đề giả định: Trình bày Thời kỳ Phong kiến độc lập / Trung đại (938 – 1858)",
+        intro: "Khái quát vị trí của thời kỳ Phong kiến độc lập (gần 10 thế kỷ) trong tiến trình 5 thời kỳ lớn — giai đoạn xây dựng quốc gia độc lập, văn hiến Đại Việt rực rỡ qua 4 chặng phát triển.",
+        start: "Năm 938, chiến thắng Bạch Đằng của Ngô Quyền mở đầu kỷ nguyên độc lập tự chủ lâu dài.",
+        body: [
+          "Thế kỷ X (Củng cố & quá độ): Ngô – Đinh – Tiền Lê thiết lập quân chủ tập quyền; Đinh Bộ Lĩnh dẹp loạn 12 sứ quân; Lê Hoàn thắng Tống lần 1 (981).",
+          "Thế kỷ XI – XV (Xác lập & đỉnh cao): Lý – Trần – Hồ (1010–1407) với Lý Công Uẩn dời đô Thăng Long (1010), thắng Tống (1075–1077), 3 lần thắng Mông – Nguyên (1258, 1285, 1287–1288), Hồ Quý Ly cải cách nhưng thua Minh (1407). Lê Sơ (1428–đầu TK XVI) sau khởi nghĩa Lam Sơn (1427) đạt đỉnh cao với bộ luật Hồng Đức.",
+          "Thế kỷ XVI – XVIII (Chia cắt & Tây Sơn): Nam – Bắc triều (Lê – Mạc), Trịnh – Nguyễn (sông Gianh); chúa Nguyễn khai phá Đàng Trong lập phủ Gia Định (1698), xác lập chủ quyền Nam Bộ (1757); Tây Sơn (1771) lật đổ các tập đoàn phong kiến, phá 5 vạn quân Xiêm (1785) và 29 vạn quân Thanh (1789).",
+          "Nửa đầu thế kỷ XIX (1802–1858): Nhà Nguyễn (1802–1945) là triều phong kiến cuối cùng (13 đời vua), về sau trì trệ do bảo thủ, bế quan tỏa cảng."
+        ],
+        end: "Năm 1858, thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng), khép lại gần 10 thế kỷ phong kiến độc lập.",
+        outro: "Khẳng định thành tựu rực rỡ về văn hiến, chủ quyền lãnh thổ và nghệ thuật giữ nước của cha ông."
+      },
+      {
+        id: 4,
+        short: "4. Cận đại",
+        title: "Đề giả định: Trình bày Thời kỳ Cận đại (1858 – 1945)",
+        intro: "Giới thiệu tiến trình 5 thời kỳ lớn; xác định thời kỳ Cận đại là giai đoạn chống thực dân Pháp, khủng hoảng rồi tìm thấy con đường cứu nước đúng đắn dẫn tới độc lập.",
+        start: "Năm 1858, thực dân Pháp nổ súng xâm lược bán đảo Sơn Trà (Đà Nẵng).",
+        body: [
+          "Quá trình mất nước: Triều Nguyễn từng bước ký các hiệp ước đầu hàng (1862, 1874, 1883, 1884), biến Việt Nam thành nước thuộc địa nửa phong kiến.",
+          "Các phong trào yêu nước trước 1930: Phong trào Cần Vương (1885–1896), phong trào nông dân Yên Thế, các xu hướng dân chủ tư sản của Phan Bội Châu, Phan Châu Trinh.",
+          "Bước ngoặt 1930: Đảng Cộng sản Việt Nam ra đời do Nguyễn Ái Quốc sáng lập, lãnh đạo các cao trào 1930–1931 và 1936–1939 tiến tới tổng khởi nghĩa."
+        ],
+        end: "Cách mạng tháng Tám năm 1945 thành công, khai sinh nước Việt Nam Dân chủ Cộng hòa ngày 2/9/1945 — chấm dứt thời kỳ Cận đại, mở ra kỷ nguyên Hiện đại.",
+        outro: "Khẳng định ý nghĩa lịch sử của Cách mạng tháng Tám và sức mạnh đại đoàn kết dân tộc."
+      },
+      {
+        id: 5,
+        short: "5. Hiện đại",
+        title: "Đề giả định: Trình bày Thời kỳ Hiện đại (1945 – nay)",
+        intro: "Khái quát 5 thời kỳ lớn của lịch sử dân tộc; nhấn mạnh thời kỳ Hiện đại là thời kỳ bảo vệ độc lập, thống nhất non sông, xây dựng CNXH và Đổi mới hội nhập.",
+        start: "Ngày 2/9/1945, thành lập nước Việt Nam Dân chủ Cộng hòa (sau thắng lợi Cách mạng tháng Tám).",
+        body: [
+          "1945 – 1954 (Kháng chiến chống Pháp): 9 năm toàn dân, toàn diện kết thúc bằng chiến thắng Điện Biên Phủ và Hiệp định Giơ-ne-vơ (1954), buộc Pháp công nhận độc lập, chủ quyền.",
+          "1954 – 1975 (Kháng chiến chống Mỹ, thống nhất đất nước): Chia cắt tạm thời theo vĩ tuyến 17; miền Bắc xây dựng CNXH và chi viện, miền Nam đánh bại các chiến lược chiến tranh của Mỹ → Đại thắng mùa Xuân 30/4/1975 giải phóng miền Nam, thống nhất non sông.",
+          "1975 – nay (Đi lên CNXH & Đổi mới): 1975–1976 thống nhất đất nước về mặt nhà nước (1976); 1976–1985 khắc phục hậu quả chiến tranh, bảo vệ biên giới, thử nghiệm kinh tế kế hoạch hóa tập trung; từ 1986 (Đại hội VI — 12/1986) Đổi mới toàn diện, thoát khủng hoảng, đẩy mạnh CNH-HĐH và hội nhập quốc tế sâu rộng."
+        ],
+        end: "Thời kỳ vẫn đang tiếp diễn đến ngày nay với công cuộc Đổi mới, công nghiệp hóa, hiện đại hóa và hội nhập quốc tế.",
+        outro: "Liên hệ trách nhiệm thế hệ trẻ: trân trọng công lao cha ông và tiếp tục xây dựng đất nước ngày càng giàu mạnh."
+      }
+    ];
+
+    const stagePillsEl = document.getElementById("stage-pills");
+    const essayOutEl = document.getElementById("essay-output");
+    let activeStageIdx = 0;
+
+    function renderEssay(idx) {
+      activeStageIdx = idx;
+      const st = essayStages[idx];
+      stagePillsEl.innerHTML = essayStages.map((s, i) =>
+        `<button class="stage-btn ${i === idx ? "active" : ""}" data-idx="${i}">${s.short}</button>`
+      ).join("");
+
+      stagePillsEl.querySelectorAll(".stage-btn").forEach(b => {
+        b.addEventListener("click", () => renderEssay(Number(b.dataset.idx)));
+      });
+
+      essayOutEl.innerHTML = `
+        <h3 style="color:#fff; font-size:1.15rem; margin-bottom:14px;">${st.title}</h3>
+        <div class="essay-step">
+          <h4>1. Mở bài (Định vị giai đoạn trong tiến trình 5 thời kỳ)</h4>
+          <p>${st.intro}</p>
+        </div>
+        <div class="essay-step">
+          <h4>2. Sự kiện mở đầu (Bắt buộc có điểm!)</h4>
+          <p style="color:#6ee7b7;">🟢 ${st.start}</p>
+        </div>
+        <div class="essay-step">
+          <h4>3. Nội dung &amp; Diễn biến cốt lõi</h4>
+          <ul class="study-list" style="margin-top:6px;">
+            ${st.body.map(line => `<li>${line}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="essay-step">
+          <h4>4. Sự kiện kết thúc (Bắt buộc có điểm!)</h4>
+          <p style="color:#fda4af;">🔴 ${st.end}</p>
+        </div>
+        <div class="essay-step">
+          <h4>5. Kết bài &amp; Ý nghĩa</h4>
+          <p>${st.outro}</p>
+        </div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Đã nêu đúng mốc năm &amp; sự kiện mở đầu</label>
+          <label class="check-item"><input type="checkbox" /> Đã trình bày đủ các ý chính / tiểu giai đoạn</label>
+          <label class="check-item"><input type="checkbox" /> Đã nêu rõ sự kiện kết thúc chuyển giai đoạn</label>
+          <label class="check-item"><input type="checkbox" /> Có mở bài khái quát &amp; kết luận ý nghĩa</label>
+        </div>
+      `;
+    }
+
+    document.getElementById("random-stage-btn").addEventListener("click", () => {
+      let next = Math.floor(Math.random() * essayStages.length);
+      if (next === activeStageIdx) next = (next + 1) % essayStages.length;
+      renderEssay(next);
+    });
+
+    renderEssay(0);
+  </script>
+</body>
+</html>

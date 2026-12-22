@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Ôn Thi Lịch Sử Việt Nam — Tổng Hợp 8 Chuyên Đề</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.74);
+      --bg-card-hover: rgba(20, 30, 66, 0.88);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(56, 189, 248, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 18px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Cosmic Background */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.36), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 22%, rgba(14, 116, 144, 0.3), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.35), transparent 75%),
+        radial-gradient(circle at 78% 76%, rgba(217, 119, 6, 0.12), transparent 55%);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 40px 24px 32px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.84), rgba(30, 20, 62, 0.7));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.7rem, 3.8vw, 2.65rem);
+      line-height: 1.24;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Progress & Action Bar */
+    .control-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .progress-count {
+      color: var(--accent-emerald);
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(148, 163, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet), var(--accent-emerald));
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font: 600 0.88rem inherit;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: rgba(186, 230, 253, 0.45);
+    }
+
+    .btn-primary:hover { filter: brightness(1.12); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: rgba(253, 224, 71, 0.45);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font: 600 0.82rem inherit;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      color: #fff;
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    /* Random Banner */
+    .random-banner {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(124, 58, 237, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .random-banner.show { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards Grid */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .topic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent, linear-gradient(90deg, var(--accent-cyan), var(--accent-violet)));
+      opacity: 0.85;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-5px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+
+    .topic-card.done {
+      border-color: rgba(52, 211, 153, 0.52);
+    }
+
+    .topic-card.highlight {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.35);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .time-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .topic-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .topic-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .file-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #c4b5fd;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(148, 163, 255, 0.2);
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .done-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    .topic-card.done .done-toggle {
+      color: #6ee7b7;
+    }
+
+    .open-link {
+      font-size: 0.87rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.85), rgba(124, 58, 237, 0.85));
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .open-link:hover {
+      filter: brightness(1.16);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 38px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 28px 16px 24px; }
+      .control-panel { padding: 16px; }
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="badge-top">✦ Cổng Ôn Thi Lịch Sử Việt Nam • Vũ Trụ Tri Thức ✦</div>
+      <h1>TỔNG HỢP 8 CHUYÊN ĐỀ ÔN THI LỊCH SỬ VIỆT NAM</h1>
+      <p>
+        Hệ thống liên kết nhanh toàn bộ 8 bài ôn tập từ <strong style="color:#fff;">Tiến trình Lịch sử Việt Nam</strong> đến <strong style="color:#fde68a;">Năm đầu tiên của nước Việt Nam Dân chủ Cộng hòa (1945 – 1946)</strong>. Đánh dấu tiến độ học tập được lưu tự động ngay trên trình duyệt.
+      </p>
+    </header>
+
+    <!-- PROGRESS & CONTROLS -->
+    <section class="control-panel">
+      <div class="progress-top">
+        <span class="progress-label">🚀 Tiến độ ôn thi của bạn</span>
+        <span class="progress-count" id="progress-text">0 / 8 chuyên đề đã ôn xong (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="action-row">
+        <div class="filter-pills" id="filter-pills">
+          <button class="filter-btn active" data-filter="all">Tất cả (8)</button>
+          <button class="filter-btn" data-filter="todo">Chưa ôn</button>
+          <button class="filter-btn" data-filter="done">Đã ôn xong</button>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="random-btn">🎲 Bốc thăm ngẫu nhiên 1 câu</button>
+          <button class="btn" id="reset-btn">🔄 Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <div class="random-banner" id="random-banner">
+        <div>
+          <span style="font-size:0.8rem; color:#fde68a; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">🎯 Đề bốc thăm ngẫu nhiên</span>
+          <div id="random-title" style="font-weight:700; color:#fff; font-size:1rem; margin-top:2px;"></div>
+        </div>
+        <a id="random-go" href="#" class="btn btn-gold">Mở bài ôn ngay →</a>
+      </div>
+    </section>
+
+    <!-- HUB GRID -->
+    <main class="hub-grid" id="hub-grid"></main>
+
+    <p class="footer-note">✦ Đặt file này (ví dụ <code>index.html</code>) cùng thư mục với 8 file <code>index1.html</code> → <code>index7.html</code> để mở liên kết trực tiếp ✦</p>
+  </div>
+
+  <script>
+    /* ======================================================
+       1. COSMOS STARFIELD CANVAS
+    ====================================================== */
+    (function initCosmos() {
+      const canvas = document.getElementById("cosmos-canvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, stars = [], shoots = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(220, Math.floor((w * h) / 7000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.5 + 0.3,
+          a: Math.random() * 0.8 + 0.2,
+          d: (Math.random() * 0.014 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#ffffff")
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.a += s.d;
+          if (s.a <= 0.15 || s.a >= 1) s.d *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue;
+          ctx.globalAlpha = s.a;
+          ctx.fill();
+        }
+
+        if (Math.random() < 0.007 && shoots.length < 2) {
+          shoots.push({
+            x: Math.random() * w * 0.85,
+            y: Math.random() * h * 0.35,
+            vx: 6.5 + Math.random() * 3.5,
+            vy: 3 + Math.random() * 2,
+            life: 1
+          });
+        }
+
+        for (let i = shoots.length - 1; i >= 0; i--) {
+          const st = shoots[i];
+          const g = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          g.addColorStop(0, `rgba(255,255,255,${st.life})`);
+          g.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.02;
+          if (st.life <= 0) shoots.splice(i, 1);
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+
+    /* ======================================================
+       2. HUB DATA & PROGRESS TRACKING
+    ====================================================== */
+    const STORAGE_KEY = "lsvn_study_hub_done_v1";
+
+    const topics = [
+      {
+        id: "cau1",
+        badge: "Câu 1",
+        time: "Nguyên thủy – Nay",
+        title: "Khái Quát Về Tiến Trình Lịch Sử Việt Nam",
+        desc: "Hệ thống 5 thời kỳ lớn cùng sự kiện mở đầu – kết thúc: Nguyên thủy & Cổ đại, Bắc thuộc, Phong kiến, Cận đại và Hiện đại.",
+        href: "index1.html",
+        accent: "linear-gradient(90deg, #38bdf8, #818cf8)"
+      },
+      {
+        id: "cau2",
+        badge: "Câu 2",
+        time: "TK VII TCN – 179 TCN",
+        title: "Nhà Nước Văn Lang – Âu Lạc",
+        desc: "Nông nghiệp dùng cày, phân hóa xã hội, bộ máy 3 cấp Văn Lang, kháng chiến chống Tần, thành Cổ Loa, nỏ liên châu & Văn minh sông Hồng.",
+        href: "index2.html",
+        accent: "linear-gradient(90deg, #fbbf24, #f97316)"
+      },
+      {
+        id: "cau3",
+        badge: "Câu 3",
+        time: "1396 – 1407",
+        title: "Hồ Quý Ly Và Chính Sách Cải Cách Của Hồ Quý Ly",
+        desc: "Cải cách toàn diện về chính trị – quân sự, kinh tế – tài chính (Hạn điền, Hạn nô, Thông bảo hội sao, thuế lũy tiến), văn hóa – giáo dục và đánh giá.",
+        href: "index3.html",
+        accent: "linear-gradient(90deg, #a78bfa, #38bdf8)"
+      },
+      {
+        id: "cau4_1",
+        badge: "Câu 4.1",
+        time: "1858 – 1884",
+        title: "Cuộc Kháng Chiến Chống Pháp Và Trách Nhiệm Của Nhà Nguyễn",
+        desc: "Diễn biến 26 năm qua 3 giai đoạn, 2 trận Cầu Giấy, bảng hệ thống 4 bản Hiệp ước (1862, 1874, 1883, 1884) và đánh giá trách nhiệm lịch sử.",
+        href: "index4_1.html",
+        accent: "linear-gradient(90deg, #fb7185, #f59e0b)"
+      },
+      {
+        id: "cau4_2",
+        badge: "Câu 4.2",
+        time: "Đánh giá lịch sử",
+        title: "Nhà Nguyễn Đã Đầu Hàng Giặc Hay Kháng Chiến Chống Giặc?",
+        desc: "5 sai lầm cốt lõi, phản biện so sánh Nhật Bản & Xiêm, bối cảnh khách quan thời đại và bảng 6 sự kiện đánh giá thái độ công bằng.",
+        href: "index4_2.html",
+        accent: "linear-gradient(90deg, #f43f5e, #a78bfa)"
+      },
+      {
+        id: "cau5",
+        badge: "Câu 5",
+        time: "Đầu thế kỷ XX",
+        title: "Phong Trào Yêu Nước Của Phan Bội Châu Và Phan Châu Trinh",
+        desc: "Chuyển biến sang tư tưởng dân chủ tư sản: Xu hướng bạo động (Duy Tân hội, Đông Du, Quang phục hội) đối chiếu xu hướng cải cách (Duy Tân, Đông Kinh Nghĩa thục).",
+        href: "index5.html",
+        accent: "linear-gradient(90deg, #34d399, #38bdf8)"
+      },
+      {
+        id: "cau6",
+        badge: "Câu 6",
+        time: "1911 – 1930",
+        title: "Hoạt Động Của Nguyễn Ái Quốc Và Sự Ra Đời ĐCSVN",
+        desc: "Từ bến Nhà Rồng (5/6/1911), Bản Yêu sách (1919), Luận cương Lênin (7/1920), Đại hội Tours, chuẩn bị tại Pháp – Liên Xô – Quảng Châu đến Hội nghị hợp nhất (1930).",
+        href: "index6.html",
+        accent: "linear-gradient(90deg, #ef4444, #fbbf24)"
+      },
+      {
+        id: "cau7",
+        badge: "Câu 7",
+        time: "1945 – 1946",
+        title: "Tình Thế \"Ngàn Cân Treo Sợi Tóc\" Trong Năm Đầu Tiên",
+        desc: "Thuận lợi cơ bản, giặc đói – giặc dốt – giặc ngoại xâm (vĩ tuyến 16: Tưởng, Anh, Pháp, Nhật), đoàn quân Nam tiến và thành tựu năm đầu.",
+        href: "index7.html",
+        accent: "linear-gradient(90deg, #38bdf8, #34d399)"
+      }
+    ];
+
+    let doneMap = {};
+    try {
+      doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      doneMap = {};
+    }
+
+    let currentFilter = "all";
+    let highlightedId = null;
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+      } catch {}
+    }
+
+    function updateProgressBar() {
+      const total = topics.length;
+      const doneCount = topics.filter(t => doneMap[t.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById("progress-text").textContent = `${doneCount} / ${total} chuyên đề đã ôn xong (${pct}%)`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("hub-grid");
+      const filtered = topics.filter(t => {
+        if (currentFilter === "done") return !!doneMap[t.id];
+        if (currentFilter === "todo") return !doneMap[t.id];
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 40px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; color: var(--text-muted);">
+            ${currentFilter === "todo" ? "🎉 Tuyệt vời! Bạn đã hoàn thành toàn bộ 8/8 chuyên đề ôn thi!" : "Chưa có chuyên đề nào được đánh dấu hoàn thành."}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const isDone = !!doneMap[t.id];
+        const isHi = highlightedId === t.id;
+        return `
+          <article class="topic-card ${isDone ? "done" : ""} ${isHi ? "highlight" : ""}" style="--card-accent: ${t.accent};" data-id="${t.id}">
+            <div>
+              <div class="card-top-row">
+                <span class="q-badge">${t.badge}</span>
+                <span class="time-badge">${t.time}</span>
+              </div>
+              <h2 class="topic-title">${t.title}</h2>
+              <p class="topic-desc">${t.desc}</p>
+              <span class="file-tag">📄 ${t.href}</span>
+            </div>
+            <div class="card-footer">
+              <label class="done-toggle">
+                <input type="checkbox" ${isDone ? "checked" : ""} data-toggle="${t.id}" />
+                <span>${isDone ? "Đã ôn xong" : "Đánh dấu đã ôn"}</span>
+              </label>
+              <a class="open-link" href="${t.href}">Vào học →</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("input[data-toggle]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const id = cb.dataset.toggle;
+          doneMap[id] = cb.checked;
+          saveProgress();
+          updateProgressBar();
+          renderGrid();
+        });
+      });
+    }
+
+    document.querySelectorAll("#filter-pills .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-pills .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    document.getElementById("random-btn").addEventListener("click", () => {
+      const pool = topics.filter(t => !doneMap[t.id]);
+      const source = pool.length ? pool : topics;
+      const picked = source[Math.floor(Math.random() * source.length)];
+      highlightedId = picked.id;
+
+      const banner = document.getElementById("random-banner");
+      document.getElementById("random-title").textContent = `${picked.badge}: ${picked.title}`;
+      document.getElementById("random-go").href = picked.href;
+      banner.classList.add("show");
+
+      if (currentFilter !== "all") {
+        currentFilter = "all";
+        document.querySelectorAll("#filter-pills .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      }
+      renderGrid();
+      const targetCard = document.querySelector(`.topic-card[data-id="${picked.id}"]`);
+      if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      if (!confirm("Đặt lại toàn bộ tiến độ đánh dấu đã ôn?")) return;
+      doneMap = {};
+      highlightedId = null;
+      document.getElementById("random-banner").classList.remove("show");
+      saveProgress();
+      updateProgressBar();
+      renderGrid();
+    });
+
+    updateProgressBar();
+    renderGrid();
+  </script>
+</body>
+</html>

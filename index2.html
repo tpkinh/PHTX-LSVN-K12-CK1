@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Việt Nam — Câu 2: Nhà Nước Văn Lang – Âu Lạc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.74);
+      --bg-card-hover: rgba(20, 29, 61, 0.88);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(99, 179, 255, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Cosmic Nebula & Starfield Background */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(14, 116, 144, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.34), transparent 75%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.12), transparent 55%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 36px 24px 28px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.82), rgba(30, 20, 62, 0.68));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(7, 11, 28, 0.84);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.32));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Sections */
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+
+    .pill-gold {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+
+    /* Study Toolbar */
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 52, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: rgba(186, 230, 253, 0.45);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: rgba(253, 224, 71, 0.45);
+    }
+
+    .btn.active-toggle {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      border-color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.3);
+    }
+
+    /* Keyword Masking */
+    .kw {
+      color: #fde68a;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.5);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    body.mask-mode .kw:not(.revealed) {
+      color: transparent !important;
+      background: rgba(99, 102, 241, 0.34);
+      border: 1px dashed rgba(165, 180, 252, 0.68);
+      text-shadow: none;
+      user-select: none;
+    }
+
+    body.mask-mode .kw:not(.revealed):hover {
+      background: rgba(56, 189, 248, 0.38);
+    }
+
+    body.mask-mode .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-bottom: 1px solid #34d399;
+    }
+
+    /* Sub Boxes & Lists */
+    .sub-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+    }
+
+    .sub-title {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .study-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-list > li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .study-list > li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+    }
+
+    .note-banner {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(167, 139, 250, 0.12);
+      border-left: 3px solid var(--accent-violet);
+      font-size: 0.94rem;
+      color: #ede9fe;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 640px;
+    }
+
+    thead {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 255, 0.14);
+      vertical-align: top;
+    }
+
+    th {
+      color: #bae6fd;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    /* Stats / Visual Grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(24, 35, 76, 0.72), rgba(15, 23, 52, 0.85));
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Culture Flow & Hierarchy Diagrams */
+    .culture-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .culture-node {
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(30, 41, 82, 0.72), rgba(49, 27, 86, 0.56));
+      border: 1px solid rgba(167, 139, 250, 0.34);
+      position: relative;
+    }
+
+    .culture-step {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .culture-node h3 {
+      font-size: 1.08rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .culture-time {
+      font-size: 0.86rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Pyramid / 3-Level Apparatus Diagram */
+    .pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pyr-level {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .pyr-1 {
+      max-width: 520px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(180, 83, 9, 0.25));
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .pyr-2 {
+      max-width: 720px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.24));
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .pyr-3 {
+      max-width: 920px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(13, 148, 136, 0.22));
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .pyr-arrow {
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+      line-height: 1;
+    }
+
+    /* Concentric Co Loa Visual */
+    .coloa-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 16px;
+    }
+
+    .coloa-rings {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 3px dashed var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.16);
+      flex-shrink: 0;
+    }
+
+    .coloa-ring-mid {
+      width: 178px;
+      height: 178px;
+      border-radius: 50%;
+      border: 3px dashed var(--accent-violet);
+      background: rgba(167, 139, 250, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coloa-ring-in {
+      width: 100px;
+      height: 100px;
+      border-radius: 16px;
+      border: 3px solid var(--accent-gold);
+      background: rgba(251, 191, 36, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fde68a;
+      padding: 6px;
+    }
+
+    .coloa-legend {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-row {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid var(--accent-cyan);
+      font-size: 0.9rem;
+    }
+
+    /* Flashcards 3D */
+    .fc-container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      height: 340px;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, rgba(20, 30, 70, 0.92), rgba(40, 22, 78, 0.88));
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, rgba(12, 42, 62, 0.94), rgba(22, 32, 68, 0.92));
+      transform: rotateY(180deg);
+    }
+
+    .fc-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+
+    .fc-question {
+      font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+    }
+
+    .fc-answer {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .fc-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .score-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .q-card {
+      background: rgba(13, 19, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .q-options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .q-opt {
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .q-opt.correct {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--accent-emerald);
+      color: #d1fae5;
+      font-weight: 600;
+    }
+
+    .q-opt.wrong {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: var(--accent-rose);
+      color: #ffe4e6;
+    }
+
+    .q-explain {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid var(--accent-cyan);
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      display: none;
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    /* Essay Outline Simulator */
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .stage-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-btn.active, .stage-btn:hover {
+      color: #fff;
+      border-color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.18);
+    }
+
+    .essay-box {
+      background: rgba(10, 16, 38, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .essay-step {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(148, 163, 255, 0.2);
+    }
+
+    .essay-step:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .essay-step h4 {
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 255, 0.18);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      accent-color: var(--accent-emerald);
+      width: 16px;
+      height: 16px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 32px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 26px 16px 22px; }
+      .card { padding: 18px 15px; }
+      .nav-tabs { top: 6px; padding: 8px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+      .fc-scene { height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="badge-top">✦ Ôn Thi Đại Học • Lịch Sử Việt Nam ✦</div>
+      <h1>CÂU 2. NHÀ NƯỚC VĂN LANG – ÂU LẠC</h1>
+      <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+        Bước chuyển mình từ thời đại nguyên thủy sang xã hội có giai cấp và nhà nước đầu tiên của người Việt cổ, gắn liền với đỉnh cao <strong style="color:#fde68a;">văn hóa Đông Sơn</strong> và nền <strong style="color:#bae6fd;">Văn minh sông Hồng</strong>.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip">⏳ Niên đại: Thế kỷ VII TCN – 179 TCN</span>
+        <span class="meta-chip">⚔️ Kháng chiến chống Tần: 214 – 208 TCN</span>
+        <span class="meta-chip">🏯 Nước Âu Lạc: 208 – 179 TCN</span>
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-tabs" aria-label="Chế độ học">
+      <button class="tab-btn active" data-tab="study">📖 Học bài &amp; Che từ khóa</button>
+      <button class="tab-btn" data-tab="visual">🏛️ Sơ đồ &amp; Thông số</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards 3D</button>
+      <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (15 câu)</button>
+      <button class="tab-btn" data-tab="essay">🎯 Dàn ý Tự luận</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HỌC BÀI ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="study-toolbar">
+        <div class="toolbar-group">
+          <button id="toggleMaskBtn" class="btn btn-primary">👁️ Bật chế độ Che từ khóa</button>
+          <button id="revealAllBtn" class="btn">✨ Hiện lại tất cả</button>
+          <button id="hideAllBtn" class="btn">🔒 Che lại tất cả</button>
+        </div>
+        <span style="font-size:0.84rem; color: var(--text-muted);">
+          Mẹo: Bật chế độ che rồi bấm vào từng ô bị mờ để tự kiểm tra số liệu &amp; mốc lịch sử.
+        </span>
+      </div>
+
+      <!-- Tổng quan -->
+      <div class="card">
+        <h2 class="card-title">🌌 Tổng Quan (Mở bài chuẩn)</h2>
+        <p>
+          Thời kỳ <span class="kw">Văn Lang – Âu Lạc</span> (từ khoảng <span class="kw">thế kỷ VII TCN đến năm 179 TCN</span>) đánh dấu bước chuyển mình của xã hội Việt cổ từ <span class="kw">thời đại nguyên thủy</span> sang <span class="kw">xã hội có giai cấp và nhà nước đầu tiên</span>, gắn liền với đỉnh cao <span class="kw">văn hóa Đông Sơn</span> và nền <span class="kw">Văn minh sông Hồng</span>.
+        </p>
+      </div>
+
+      <!-- Mục 1 -->
+      <div class="card">
+        <h2 class="card-title">
+          1. Kinh tế nông nghiệp dùng cày và sự phân hóa xã hội tạo tiền đề lập nước
+          <span class="pill-time">Tiền đề kinh tế – xã hội</span>
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 10px;">
+          Sự ra đời của nhà nước đầu tiên bắt nguồn trực tiếp từ những chuyển biến sâu sắc trong đời sống vật chất và cấu trúc xã hội thời Hùng Vương.
+        </p>
+
+        <div class="sub-box">
+          <div class="sub-title">1.1. Chuyển biến kinh tế</div>
+          <ul class="study-list">
+            <li>
+              <strong>Kỹ thuật luyện kim và công cụ lao động:</strong> Công cụ bằng <span class="kw">đồng thau chiếm ưu thế</span>, kết hợp cùng sự tiến bộ của <span class="kw">công cụ bằng sắt</span> đã thúc đẩy sức sản xuất phát triển mạnh mẽ.
+            </li>
+            <li>
+              <strong>Nông nghiệp lúa nước dùng cày:</strong> Phổ biến từ trung du đến đồng bằng; việc chế tạo <span class="kw">lưỡi cày</span> giúp <span class="kw">nông nghiệp dùng cày thay thế nông nghiệp dùng cuốc</span> trước đó. Công tác trị thủy, thủy lợi trở nên bức thiết với biện pháp <span class="kw">"tưới ruộng theo nước triều lên xuống"</span> cùng các hình thức canh tác trên <span class="kw">ruộng nước, bãi và nương rẫy</span>.
+            </li>
+            <li>
+              <strong>Chăn nuôi, thủ công nghiệp và thương mại:</strong> Nghề chăn nuôi trâu, bò, gia súc, gia cầm và đánh cá phát triển rộng rãi. Luyện kim đạt trình độ điêu luyện với đỉnh cao là <span class="kw">trống đồng, thạp đồng</span>; nghề gốm bằng <span class="kw">bàn xoay</span> được cải tiến. Sản phẩm dư thừa thúc đẩy trao đổi hàng hóa với các nước trong khu vực, minh chứng qua sự xuất hiện của <span class="kw">trống đồng loại 1 Hegơ</span> của Văn Lang tại <span class="kw">Thái Lan và Malaixia</span>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title">1.2. Chuyển biến xã hội</div>
+          <ul class="study-list">
+            <li>
+              <strong>Sự xuất hiện chế độ tư hữu:</strong> Sản phẩm dư thừa tăng lên làm nảy sinh <span class="kw">chế độ tư hữu tài sản</span> và <span class="kw">phân hóa giàu nghèo</span>. Dấu tích phân hóa này đã manh nha từ thời <span class="kw">Phùng Nguyên</span> (thể hiện qua sự chênh lệch hiện vật tùy táng trong <span class="kw">12 ngôi mộ tại Lũng Hòa, Vĩnh Phú</span>) và ngày càng rõ nét.
+            </li>
+            <li>
+              <strong>Ba tầng lớp xã hội chính:</strong>
+              <span class="kw">Quý tộc</span> (tộc trưởng, tù trưởng bộ lạc, thủ lĩnh liên minh bộ lạc và người giàu),
+              <span class="kw">Dân tự do</span> (tầng lớp đông đảo nhất, lực lượng sản xuất chủ yếu) và
+              <span class="kw">Nô tì</span> (tầng lớp thấp kém nhất).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mục 2 -->
+      <div class="card">
+        <h2 class="card-title">
+          2. Nhà nước Văn Lang thời Hùng Vương – Hình thái nhà nước đầu tiên
+          <span class="pill-time">TK VII TCN – 208 TCN</span>
+        </h2>
+
+        <div class="sub-box">
+          <div class="sub-title">2.1. Địa bàn, cư dân và niên đại</div>
+          <ul class="study-list">
+            <li>
+              <strong>Địa bàn và cư dân:</strong> Cư trú trên địa bàn tương ứng với vùng <span class="kw">Bắc Bộ, Bắc Trung Bộ</span> ngày nay và một phần phía Nam <span class="kw">Quảng Đông, Quảng Tây (Trung Quốc)</span>. Cư dân chủ yếu là người <span class="kw">Lạc Việt</span>, một bộ tộc thuộc khối <span class="kw">Bách Việt</span>.
+            </li>
+            <li>
+              <strong>Niên đại và tiến trình văn hóa:</strong> Thời đại Hùng Vương tương ứng với <span class="kw">thời đại kim khí</span> qua <span class="kw">4 giai đoạn</span> nối tiếp:
+              <span class="kw">Phùng Nguyên (4.000 – 3.500 năm trước)</span>,
+              <span class="kw">Đồng Đậu (3.500 – 3.100 năm trước)</span>,
+              <span class="kw">Gò Mun (3.100 – 2.700 năm trước)</span> và
+              <span class="kw">Đông Sơn (2.700 – 1.900 năm trước)</span>.
+              Thời kỳ Văn Lang – Âu Lạc kéo dài từ khoảng <span class="kw">thế kỷ VII TCN đến năm 179 TCN</span>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title">2.2. Tổ chức bộ máy nhà nước (3 cấp gọn nhẹ) và pháp luật</div>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 10px;">
+            Tổ chức theo hệ thống <span class="kw">3 cấp gọn nhẹ</span>, mang đậm dấu ấn của chế độ bộ lạc – công xã:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cấp hành chính</th>
+                  <th>Người đứng đầu / Chức danh</th>
+                  <th>Chức năng và đặc điểm tổ chức</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Trung ương</strong></td>
+                  <td><span class="kw">Hùng Vương, Lạc hầu, Lạc tướng</span></td>
+                  <td>Hùng Vương đứng đầu (<span class="kw">cha truyền con nối</span>), vừa <span class="kw">chỉ huy quân sự</span> vừa <span class="kw">chủ trì lễ nghi tôn giáo</span>. <span class="kw">Lạc hầu</span> nắm quân đội trấn áp địa phương; <span class="kw">Lạc tướng</span> giúp việc cai quản các bộ.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cấp bộ (Bộ lạc)</strong></td>
+                  <td><span class="kw">Lạc tướng (Phụ đạo, Bộ tướng)</span></td>
+                  <td>Cả nước chia thành các bộ; Lạc tướng đứng đầu mỗi bộ theo chế độ <span class="kw">cha truyền con nối</span>, thực chất là tù trưởng hoặc thủ lĩnh một vùng.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cấp cơ sở (Công xã nông thôn)</strong></td>
+                  <td><span class="kw">Bồ chính (già làng) &amp; Hội đồng công xã</span></td>
+                  <td>Đơn vị cơ sở gọi là <span class="kw">kẻ, chiềng, chạ</span>. Bồ chính đứng đầu cùng nhóm hoạt động như Hội đồng công xã điều hành công việc tại <span class="kw">nhà công cộng trung tâm</span>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-banner">
+            ⚖️ <strong>Pháp luật &amp; đánh giá:</strong> Về quản lý xã hội, nhà nước Văn Lang bước đầu sử dụng <span class="kw">luật tục (tập quán pháp)</span> chứ <span class="kw">chưa có luật pháp thành văn</span>. Tuy còn ở hình thái phôi thai, bộ máy này đã đánh dấu bước chuyển căn bản từ xã hội nguyên thủy sang xã hội có giai cấp và nhà nước.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mục 3 -->
+      <div class="card">
+        <h2 class="card-title">
+          3. Kháng chiến chống Tần và Nhà nước Âu Lạc thời An Dương Vương
+          <span class="pill-time pill-gold">214 TCN – 179 TCN</span>
+        </h2>
+
+        <div class="sub-box">
+          <div class="sub-title">3.1. Thắng lợi của cuộc kháng chiến chống Tần (<span class="kw">214 – 208 TCN</span>)</div>
+          <ul class="study-list">
+            <li>
+              <strong>Bối cảnh xâm lược:</strong> Năm <span class="kw">218 TCN</span>, <span class="kw">Tần Thủy Hoàng</span> sai Hiệu úy <span class="kw">Đồ Thư</span> chỉ huy <span class="kw">50 vạn quân</span> tiến xuống chinh phục đất đai Bách Việt phía Nam <span class="kw">sông Trường Giang</span>, tràn vào phía Bắc và Đông Bắc nước ta.
+            </li>
+            <li>
+              <strong>Liên minh chiến đấu và kết quả:</strong> Hai tộc người <span class="kw">Lạc Việt và Tây Âu</span> gần gũi về dòng máu, địa vực, văn hóa đã sát cánh chiến đấu lâu dài từ năm <span class="kw">214 đến năm 208 TCN</span>. Nhân dân vào rừng <span class="kw">đánh du kích ban đêm</span>, làm quân Tần tuyệt lương và tổn thất nặng nề; cuối cùng đại phá quân Tần, <span class="kw">giết chết chủ tướng Đồ Thư</span>, buộc <span class="kw">Tần Nhị Thế</span> phải bãi binh vào năm <span class="kw">208 TCN</span>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title">3.2. Sự thành lập nước Âu Lạc (<span class="kw">208 – 179 TCN</span>) và thành tựu quân sự nổi bật</div>
+          <ul class="study-list">
+            <li>
+              <strong>Hợp nhất lập nước Âu Lạc:</strong> Sau thắng lợi chống Tần, thủ lĩnh bộ lạc Tây Âu là <span class="kw">Thục Phán</span> lên thay Hùng Vương, lập ra nước <span class="kw">Âu Lạc</span>, xưng là <span class="kw">An Dương Vương</span> và đóng đô ở <span class="kw">Cổ Loa</span>. Đây là sự <span class="kw">hợp nhất hòa bình</span> về cư dân và đất đai giữa Lạc Việt và Tây Âu, kế tục và phát triển cao hơn nước Văn Lang.
+            </li>
+            <li>
+              <strong>Sáng chế nỏ liên châu:</strong> Kỹ thuật quân sự phát triển vượt bậc với loại nỏ bắn một lần nhiều phát tên (<span class="kw">nỏ liễu</span> hay <span class="kw">nỏ liên châu</span>, được thần thánh hóa thành <span class="kw">"nỏ thần"</span>). Năm <span class="kw">1957</span>, khảo cổ học đã phát hiện <span class="kw">kho hàng vạn mũi tên đồng tại Cầu Vực</span> (phía Nam thành Cổ Loa).
+            </li>
+            <li>
+              <strong>Kiến trúc quân sự thành Cổ Loa:</strong> Quy mô tối thiểu <span class="kw">2.168.200 m³</span> đất đá đào đắp, gồm <span class="kw">3 vòng thành</span> kiên cố (thành ngoài <span class="kw">hơn 8.000 m</span>, thành giữa <span class="kw">6.500 m</span>, thành trong <span class="kw">1.600 m</span>), chân thành dày <span class="kw">20 – 30 m</span>, có hào sâu rộng <span class="kw">10 – 30 m</span> thông với cả hai hệ thống <span class="kw">sông Hồng và sông Thái Bình</span>, vừa là căn cứ bộ binh vừa là căn cứ thủy quân lợi hại.
+            </li>
+          </ul>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-rose);">3.3. Nguyên nhân sụp đổ năm <span class="kw">179 TCN</span></div>
+          <p>
+            Dựa vào thành Cổ Loa kiên cố, nỏ liên châu và các tướng giỏi như <span class="kw">Cao Lỗ, Nồi Hầu</span>, nhân dân Âu Lạc đã nhiều lần đánh bại quân xâm lược của <span class="kw">Triệu Đà (nước Nam Việt)</span>. Sau nhiều lần thất bại, Triệu Đà chuyển sang mưu kế <span class="kw">giảng hòa và cầu hôn công chúa Mỵ Châu</span> cho con trai là <span class="kw">Trọng Thủy</span>. Lợi dụng việc ở rể, Trọng Thủy <span class="kw">dò la bí mật quân sự</span> và <span class="kw">mua chuộc, chia rẽ nội bộ</span> Âu Lạc khiến các tướng tài như <span class="kw">Cao Lỗ, Nồi Hầu, Đinh Toán</span> bị bạc đãi hoặc bỏ đi. Khi Triệu Đà bất ngờ tấn công, An Dương Vương <span class="kw">mất cảnh giác</span> và thất bại nhanh chóng. Năm <span class="kw">179 TCN</span>, Âu Lạc rơi vào ách đô hộ của nhà Triệu, mở đầu <span class="kw">hơn một nghìn năm Bắc thuộc</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mục 4 -->
+      <div class="card">
+        <h2 class="card-title">4. Nền Văn minh sông Hồng và giá trị bản sắc trường tồn</h2>
+        <ul class="study-list">
+          <li>
+            <strong>Tính bản địa và sự phát triển liên tục:</strong> Nền <span class="kw">Văn minh sông Hồng</span> (văn minh Văn Lang – Âu Lạc) bắt nguồn sâu xa từ cộng đồng cư dân <span class="kw">nông nghiệp trồng lúa nước</span> ở Bắc Bộ và Bắc Trung Bộ, phát triển liên tục từ <span class="kw">văn hóa Phùng Nguyên đến đỉnh cao Đông Sơn</span>.
+          </li>
+          <li>
+            <strong>Ý nghĩa lịch sử lâu dài:</strong> Kết tinh <span class="kw">bản lĩnh, truyền thống, cốt cách và lối sống</span> của người Việt cổ, đặt nền móng vững chắc cho <span class="kw">bản sắc văn hóa dân tộc</span> và trở thành <span class="kw">cội nguồn sức mạnh tinh thần</span> giúp nhân dân ta <span class="kw">không bị đồng hóa</span> trong suốt hơn một nghìn năm Bắc thuộc.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SƠ ĐỒ & THÔNG SỐ ==================== -->
+    <section id="tab-visual" class="tab-panel">
+      <!-- 4 giai đoạn văn hóa kim khí -->
+      <div class="card">
+        <h2 class="card-title">🏺 Chuỗi 4 Giai Đoạn Văn Hóa Thời Đại Kim Khí</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Sự phát triển liên tục, bản địa của cư dân Việt cổ từ sơ kỳ kim khí đến đỉnh cao lập nước:</p>
+        <div class="culture-flow">
+          <div class="culture-node">
+            <span class="culture-step">Giai đoạn 1</span>
+            <h3>Phùng Nguyên</h3>
+            <div class="culture-time">4.000 – 3.500 năm trước</div>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Manh nha phân hóa giàu nghèo (12 ngôi mộ tại Lũng Hòa, Vĩnh Phú).</p>
+          </div>
+          <div class="culture-node">
+            <span class="culture-step">Giai đoạn 2</span>
+            <h3>Đồng Đậu</h3>
+            <div class="culture-time">3.500 – 3.100 năm trước</div>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Kỹ thuật luyện kim đồng thau phát triển mạnh mẽ, nối tiếp Phùng Nguyên.</p>
+          </div>
+          <div class="culture-node">
+            <span class="culture-step">Giai đoạn 3</span>
+            <h3>Gò Mun</h3>
+            <div class="culture-time">3.100 – 2.700 năm trước</div>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Đồ đồng đa dạng, công cụ lao động cải tiến mạnh, tạo đà cho Đông Sơn.</p>
+          </div>
+          <div class="culture-node" style="border-color: rgba(251, 191, 36, 0.55);">
+            <span class="culture-step" style="background:rgba(52,211,153,0.2); color:#6ee7b7;">Đỉnh cao</span>
+            <h3>Đông Sơn</h3>
+            <div class="culture-time">2.700 – 1.900 năm trước</div>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Đỉnh cao Văn minh sông Hồng: trống đồng, thạp đồng, nhà nước Văn Lang – Âu Lạc.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sơ đồ 3 cấp bộ máy nhà nước Văn Lang -->
+      <div class="card">
+        <h2 class="card-title">🏛️ Sơ Đồ Bộ Máy Nhà Nước Văn Lang (3 Cấp)</h2>
+        <div class="pyramid">
+          <div class="pyr-level pyr-1">
+            <strong style="color:#fde68a; font-size:1.05rem;">CẤP TRUNG ƯƠNG</strong><br />
+            <span><strong>Hùng Vương</strong> (cha truyền con nối; quân sự + lễ nghi tôn giáo)</span><br />
+            <span style="font-size:0.88rem; color:#fef3c7;">Giúp việc: <strong>Lạc hầu</strong> (nắm quân đội trấn áp địa phương) &amp; <strong>Lạc tướng</strong> (cai quản các bộ)</span>
+          </div>
+          <div class="pyr-arrow">▼</div>
+          <div class="pyr-level pyr-2">
+            <strong style="color:#bae6fd; font-size:1.02rem;">CẤP BỘ (BỘ LẠC)</strong><br />
+            <span><strong>Lạc tướng</strong> (Phụ đạo, Bộ tướng) — cha truyền con nối, thực chất là tù trưởng / thủ lĩnh vùng</span>
+          </div>
+          <div class="pyr-arrow">▼</div>
+          <div class="pyr-level pyr-3">
+            <strong style="color:#a7f3d0; font-size:1.02rem;">CẤP CƠ SỞ (CÔNG XÃ NÔNG THÔN: Kẻ, Chiềng, Chạ)</strong><br />
+            <span><strong>Bồ chính (già làng)</strong> &amp; <strong>Hội đồng công xã</strong> điều hành tại nhà công cộng trung tâm • Quản lý bằng <strong>luật tục</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thông số thành Cổ Loa -->
+      <div class="card">
+        <h2 class="card-title">🏯 Kiến Trúc Quân Sự Thành Cổ Loa &amp; Nỏ Liên Châu</h2>
+        <div class="coloa-wrap">
+          <div class="coloa-rings" title="Mô phỏng 3 vòng thành Cổ Loa">
+            <div class="coloa-ring-mid">
+              <div class="coloa-ring-in">
+                <span>THÀNH TRONG</span>
+                <span style="color:#fff;">1.600 m</span>
+              </div>
+            </div>
+          </div>
+          <div class="coloa-legend">
+            <div class="legend-row" style="border-left-color: var(--accent-cyan);">
+              <strong>Vòng thành ngoài:</strong> dài <strong>hơn 8.000 m</strong>
+            </div>
+            <div class="legend-row" style="border-left-color: var(--accent-violet);">
+              <strong>Vòng thành giữa:</strong> dài <strong>6.500 m</strong>
+            </div>
+            <div class="legend-row" style="border-left-color: var(--accent-gold);">
+              <strong>Vòng thành trong:</strong> dài <strong>1.600 m</strong>
+            </div>
+            <div class="legend-row" style="border-left-color: var(--accent-emerald);">
+              <strong>Khối lượng &amp; hào nước:</strong> Tối thiểu <strong>2.168.200 m³</strong> đất đá đào đắp; chân thành dày <strong>20 – 30 m</strong>; hào sâu rộng <strong>10 – 30 m</strong> thông với <strong>sông Hồng &amp; sông Thái Bình</strong> → căn cứ cả bộ binh lẫn thủy quân.
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num">50 vạn</div>
+            <div class="stat-label">Quân Tần do Đồ Thư chỉ huy năm 218 TCN</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">214 – 208 TCN</div>
+            <div class="stat-label">Liên minh Lạc Việt – Tây Âu kháng chiến thắng lợi</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">1957</div>
+            <div class="stat-label">Phát hiện kho hàng vạn mũi tên đồng tại Cầu Vực</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">179 TCN</div>
+            <div class="stat-label">Âu Lạc sụp đổ → Mở đầu hơn 1000 năm Bắc thuộc</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng so sánh Văn Lang vs Âu Lạc -->
+      <div class="card">
+        <h2 class="card-title">⚖️ So Sánh Nhanh: Văn Lang vs. Âu Lạc</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Nhà nước Văn Lang</th>
+                <th>Nhà nước Âu Lạc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Thời gian</strong></td>
+                <td>Khoảng thế kỷ VII TCN – 208 TCN</td>
+                <td>208 TCN – 179 TCN</td>
+              </tr>
+              <tr>
+                <td><strong>Người đứng đầu</strong></td>
+                <td>Các Vua Hùng (cha truyền con nối)</td>
+                <td>Thục Phán — An Dương Vương</td>
+              </tr>
+              <tr>
+                <td><strong>Cư dân &amp; quy mô</strong></td>
+                <td>Chủ yếu người Lạc Việt (Bắc Bộ, Bắc Trung Bộ, một phần Nam Quảng Đông – Quảng Tây)</td>
+                <td>Hợp nhất hòa bình hai tộc người Lạc Việt &amp; Tây Âu — kế tục và phát triển cao hơn Văn Lang</td>
+              </tr>
+              <tr>
+                <td><strong>Kinh đô / Quân sự</strong></td>
+                <td>Bộ máy 3 cấp gọn nhẹ, luật tục; chưa có công trình phòng thủ quy mô lớn như Cổ Loa</td>
+                <td>Đóng đô ở Cổ Loa (3 vòng thành, hào thông sông Hồng &amp; Thái Bình); có nỏ liên châu &amp; tướng tài Cao Lỗ, Nồi Hầu, Đinh Toán</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card">
+        <div class="fc-container">
+          <div class="fc-meta">
+            <span id="fc-counter">Thẻ 1 / 18</span>
+            <span id="fc-mastered" style="color: var(--accent-emerald); font-weight: 700;">Đã thuộc: 0 / 18</span>
+          </div>
+
+          <div class="fc-scene" id="fc-scene">
+            <div class="fc-card" id="fc-card">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fc-cat"></div>
+                <div class="fc-question" id="fc-question"></div>
+                <div class="fc-hint">👆 Bấm vào thẻ (hoặc phím Space) để lật xem đáp án</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat">Đáp án chuẩn ôn thi</div>
+                <div class="fc-answer" id="fc-answer"></div>
+                <div class="fc-hint">👆 Bấm để quay lại mặt trước</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+            <button class="btn btn-primary" id="fc-flip">🔄 Lật thẻ</button>
+            <button class="btn" id="fc-mark" style="border-color: var(--accent-emerald); color: #6ee7b7;">✅ Đánh dấu đã thuộc</button>
+            <button class="btn" id="fc-next">Thẻ tiếp ➡️</button>
+            <button class="btn btn-gold" id="fc-shuffle">🔀 Xáo trộn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">📝 Trắc Nghiệm Kiểm Tra Nhanh (15 Câu)</h2>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Luyện nhớ chắc dẫn chứng khảo cổ, bộ máy 3 cấp, kháng chiến chống Tần và thành Cổ Loa.</p>
+          </div>
+          <div class="toolbar-group">
+            <span class="score-pill" id="quiz-score">Điểm: 0 / 15</span>
+            <button class="btn btn-gold" id="quiz-reset">🔄 Làm lại &amp; Xáo trộn</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DÀN Ý TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">🎯 Luyện Dàn Ý Tự Luận — Câu 2</h2>
+            <p style="font-size:0.9rem; color: var(--text-muted);">
+              Chọn ôn toàn bộ Câu 2 hoặc bấm bốc thăm 1 nhánh câu hỏi nhỏ để kiểm tra khả năng triển khai ý và dẫn chứng.
+            </p>
+          </div>
+          <button class="btn btn-primary" id="random-stage-btn">🎲 Bốc thăm ngẫu nhiên 1 đề</button>
+        </div>
+
+        <div class="stage-pills" id="stage-pills"></div>
+        <div class="essay-box" id="essay-output"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">✦ Chúc bạn ôn tập Câu 2 thật chắc và đạt điểm tối đa! ✦</p>
+  </div>
+
+  <script>
+    /* ======================================================
+       1. COSMOS STARFIELD CANVAS
+    ====================================================== */
+    (function initCosmos() {
+      const canvas = document.getElementById("cosmos-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, stars = [], shootingStars = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(220, Math.floor((width * height) / 7000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.3,
+          alpha: Math.random() * 0.8 + 0.2,
+          delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#ffffff")
+        }));
+      }
+
+      function spawnShootingStar() {
+        if (Math.random() < 0.007 && shootingStars.length < 2) {
+          shootingStars.push({
+            x: Math.random() * width * 0.85,
+            y: Math.random() * height * 0.35,
+            vx: 6 + Math.random() * 4,
+            vy: 3 + Math.random() * 2.5,
+            life: 1
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          s.alpha += s.delta;
+          if (s.alpha <= 0.15 || s.alpha >= 1) s.delta *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue;
+          ctx.globalAlpha = s.alpha;
+          ctx.fill();
+        }
+
+        spawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, `rgba(255,255,255,${st.life})`);
+          grad.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.02;
+          if (st.life <= 0) shootingStars.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+
+    /* ======================================================
+       2. TAB SWITCHING & KEYWORD MASKING
+    ====================================================== */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const revealAllBtn = document.getElementById("revealAllBtn");
+    const hideAllBtn = document.getElementById("hideAllBtn");
+    const keywords = document.querySelectorAll(".kw");
+
+    toggleMaskBtn.addEventListener("click", () => {
+      const isMask = document.body.classList.toggle("mask-mode");
+      toggleMaskBtn.classList.toggle("active-toggle", isMask);
+      toggleMaskBtn.textContent = isMask ? "🙈 Đang bật Che từ khóa (Tắt)" : "👁️ Bật chế độ Che từ khóa";
+      if (!isMask) keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    keywords.forEach(kw => {
+      kw.addEventListener("click", () => {
+        if (document.body.classList.contains("mask-mode")) {
+          kw.classList.toggle("revealed");
+        }
+      });
+    });
+
+    revealAllBtn.addEventListener("click", () => {
+      keywords.forEach(k => k.classList.add("revealed"));
+    });
+
+    hideAllBtn.addEventListener("click", () => {
+      if (!document.body.classList.contains("mask-mode")) {
+        document.body.classList.add("mask-mode");
+        toggleMaskBtn.classList.add("active-toggle");
+        toggleMaskBtn.textContent = "🙈 Đang bật Che từ khóa (Tắt)";
+      }
+      keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    /* ======================================================
+       3. FLASHCARDS 3D (18 CARDS)
+    ====================================================== */
+    const flashcardsBase = [
+      { cat: "Tổng quan", q: "Niên đại và ý nghĩa khái quát của thời kỳ Văn Lang – Âu Lạc?", a: "Khoảng <strong>thế kỷ VII TCN – năm 179 TCN</strong>. Đánh dấu bước chuyển từ thời đại nguyên thủy sang xã hội có giai cấp và nhà nước đầu tiên, gắn với đỉnh cao <strong>văn hóa Đông Sơn</strong> và nền <strong>Văn minh sông Hồng</strong>." },
+      { cat: "1.1 Kinh tế", q: "Bước tiến đột phá trong nông nghiệp thời Hùng Vương là gì?", a: "Chế tạo <strong>lưỡi cày</strong> giúp <strong>nông nghiệp dùng cày thay thế nông nghiệp dùng cuốc</strong>; phổ biến từ trung du đến đồng bằng; trị thủy với biện pháp <strong>\"tưới ruộng theo nước triều lên xuống\"</strong> và canh tác trên ruộng nước, bãi, nương rẫy." },
+      { cat: "1.1 Kinh tế", q: "Minh chứng khảo cổ nào cho thấy hoạt động trao đổi hàng hóa của Văn Lang với khu vực?", a: "Luyện kim đạt đỉnh cao với trống đồng, thạp đồng; gốm bàn xoay cải tiến. Minh chứng giao thương khu vực là sự xuất hiện của <strong>trống đồng loại 1 Hegơ</strong> của Văn Lang tại <strong>Thái Lan và Malaixia</strong>." },
+      { cat: "1.2 Xã hội", q: "Dẫn chứng khảo cổ về sự manh nha phân hóa giàu nghèo thời Phùng Nguyên?", a: "Thể hiện qua sự chênh lệch hiện vật tùy táng trong <strong>12 ngôi mộ tại Lũng Hòa (Vĩnh Phú)</strong>, sau đó chế độ tư hữu và phân hóa giàu nghèo ngày càng rõ nét." },
+      { cat: "1.2 Xã hội", q: "Xã hội thời Văn Lang phân hóa thành 3 tầng lớp chính nào?", a: "1. <strong>Quý tộc</strong> (tộc trưởng, tù trưởng bộ lạc, thủ lĩnh liên minh bộ lạc, người giàu).<br>2. <strong>Dân tự do</strong> (tầng lớp đông đảo nhất, lực lượng sản xuất chủ yếu).<br>3. <strong>Nô tì</strong> (tầng lớp thấp kém nhất)." },
+      { cat: "2.1 Địa bàn & Cư dân", q: "Địa bàn cư trú và cư dân chủ yếu của nhà nước Văn Lang?", a: "<strong>Địa bàn:</strong> Bắc Bộ, Bắc Trung Bộ ngày nay và một phần phía Nam Quảng Đông, Quảng Tây (Trung Quốc).<br><strong>Cư dân:</strong> Chủ yếu là người <strong>Lạc Việt</strong>, thuộc khối <strong>Bách Việt</strong>." },
+      { cat: "2.1 Niên đại văn hóa", q: "Kể tên và niên đại 4 giai đoạn văn hóa thời đại kim khí nối tiếp nhau?", a: "1. <strong>Phùng Nguyên:</strong> 4.000 – 3.500 năm trước.<br>2. <strong>Đồng Đậu:</strong> 3.500 – 3.100 năm trước.<br>3. <strong>Gò Mun:</strong> 3.100 – 2.700 năm trước.<br>4. <strong>Đông Sơn:</strong> 2.700 – 1.900 năm trước." },
+      { cat: "2.2 Bộ máy Văn Lang", q: "Cấp Trung ương của nhà nước Văn Lang gồm những chức danh nào và vai trò ra sao?", a: "• <strong>Hùng Vương:</strong> đứng đầu (cha truyền con nối), vừa chỉ huy quân sự vừa chủ trì lễ nghi tôn giáo.<br>• <strong>Lạc hầu:</strong> nắm quân đội trấn áp địa phương.<br>• <strong>Lạc tướng:</strong> giúp việc cai quản các bộ." },
+      { cat: "2.2 Bộ máy Văn Lang", q: "Cấp bộ và cấp cơ sở của nhà nước Văn Lang được tổ chức như thế nào?", a: "• <strong>Cấp bộ:</strong> Đứng đầu là <strong>Lạc tướng</strong> (Phụ đạo, Bộ tướng) theo chế độ cha truyền con nối.<br>• <strong>Cấp cơ sở (công xã nông thôn):</strong> Đơn vị là <strong>kẻ, chiềng, chạ</strong>; đứng đầu là <strong>Bồ chính (già làng)</strong> cùng <strong>Hội đồng công xã</strong> điều hành tại nhà công cộng trung tâm." },
+      { cat: "2.2 Pháp luật", q: "Nhà nước Văn Lang quản lý xã hội bằng hình thức pháp luật nào?", a: "Bước đầu sử dụng <strong>luật tục (tập quán pháp)</strong>, <strong>chưa có luật pháp thành văn</strong>. Tuy còn phôi thai nhưng đã đánh dấu bước chuyển căn bản sang xã hội có giai cấp và nhà nước." },
+      { cat: "3.1 Kháng chiến chống Tần", q: "Bối cảnh quân Tần xâm lược năm 218 TCN?", a: "Năm <strong>218 TCN</strong>, <strong>Tần Thủy Hoàng</strong> sai Hiệu úy <strong>Đồ Thư</strong> chỉ huy <strong>50 vạn quân</strong> tiến xuống chinh phục đất đai Bách Việt phía Nam sông Trường Giang, tràn vào phía Bắc và Đông Bắc nước ta." },
+      { cat: "3.1 Kháng chiến chống Tần", q: "Diễn biến chính và kết quả cuộc kháng chiến chống Tần (214 – 208 TCN)?", a: "Hai tộc người <strong>Lạc Việt và Tây Âu</strong> liên minh chiến đấu lâu dài; vào rừng <strong>đánh du kích ban đêm</strong> làm quân Tần tuyệt lương, tổn thất nặng; cuối cùng đại phá quân Tần, <strong>giết chủ tướng Đồ Thư</strong>, buộc <strong>Tần Nhị Thế bãi binh năm 208 TCN</strong>." },
+      { cat: "3.2 Nhà nước Âu Lạc", q: "Hoàn cảnh và bản chất sự thành lập nước Âu Lạc (208 – 179 TCN)?", a: "Sau thắng lợi chống Tần, thủ lĩnh Tây Âu là <strong>Thục Phán</strong> lên thay Hùng Vương, lập nước <strong>Âu Lạc</strong>, xưng <strong>An Dương Vương</strong>, đóng đô ở <strong>Cổ Loa</strong>. Đây là sự <strong>hợp nhất hòa bình</strong> về cư dân và đất đai giữa Lạc Việt và Tây Âu." },
+      { cat: "3.2 Quân sự Âu Lạc", q: "Thành tựu vũ khí nổi bật của Âu Lạc và minh chứng khảo cổ năm 1957?", a: "Sáng chế <strong>nỏ liên châu</strong> (nỏ liễu, dân gian gọi là \"nỏ thần\") bắn một lần nhiều phát tên.<br>Năm <strong>1957</strong>, khảo cổ học phát hiện <strong>kho hàng vạn mũi tên đồng tại Cầu Vực</strong> (phía Nam thành Cổ Loa)." },
+      { cat: "3.2 Thành Cổ Loa", q: "Nêu các thông số kỹ thuật quan trọng của kiến trúc quân sự thành Cổ Loa?", a: "• Tối thiểu <strong>2.168.200 m³</strong> đất đá đào đắp.<br>• <strong>3 vòng thành:</strong> ngoài hơn 8.000 m, giữa 6.500 m, trong 1.600 m.<br>• Chân thành dày <strong>20 – 30 m</strong>; hào sâu rộng <strong>10 – 30 m</strong> thông với cả <strong>sông Hồng và sông Thái Bình</strong> → căn cứ bộ binh & thủy quân lợi hại." },
+      { cat: "3.3 Sụp đổ 179 TCN", q: "Kể tên các tướng giỏi của Âu Lạc và mưu kế của Triệu Đà?", a: "Các tướng giỏi: <strong>Cao Lỗ, Nồi Hầu, Đinh Toán</strong>.<br>Sau nhiều lần thất bại, Triệu Đà (Nam Việt) dùng mưu <strong>giảng hòa, cầu hôn Mỵ Châu cho Trọng Thủy</strong>; ở rể dò la bí mật quân sự và mua chuộc, chia rẽ nội bộ Âu Lạc." },
+      { cat: "3.3 Sụp đổ 179 TCN", q: "Nguyên nhân trực tiếp dẫn đến sự sụp đổ của Âu Lạc năm 179 TCN?", a: "Nội bộ bị chia rẽ khiến các tướng tài (Cao Lỗ, Nồi Hầu, Đinh Toán) bị bạc đãi hoặc bỏ đi; khi Triệu Đà bất ngờ tấn công, <strong>An Dương Vương mất cảnh giác</strong> và thất bại nhanh chóng, mở đầu hơn 1000 năm Bắc thuộc." },
+      { cat: "4. Văn minh sông Hồng", q: "Tính chất và ý nghĩa lịch sử lâu dài của nền Văn minh sông Hồng?", a: "• <strong>Tính bản địa & liên tục:</strong> từ cư dân trồng lúa nước Bắc Bộ, Bắc Trung Bộ, từ Phùng Nguyên đến đỉnh cao Đông Sơn.<br>• <strong>Ý nghĩa:</strong> Kết tinh bản lĩnh, cốt cách, lối sống Việt cổ; đặt nền móng bản sắc dân tộc và là <strong>cội nguồn sức mạnh tinh thần chống đồng hóa</strong> suốt hơn 1000 năm Bắc thuộc." }
+    ];
+
+    let fcDeck = flashcardsBase.map((c, idx) => ({ ...c, id: idx }));
+    let fcIndex = 0;
+    const masteredSet = new Set();
+
+    const fcCardEl = document.getElementById("fc-card");
+    const fcCatEl = document.getElementById("fc-cat");
+    const fcQEl = document.getElementById("fc-question");
+    const fcAEl = document.getElementById("fc-answer");
+    const fcCounterEl = document.getElementById("fc-counter");
+    const fcMasteredEl = document.getElementById("fc-mastered");
+    const fcMarkBtn = document.getElementById("fc-mark");
+
+    function renderCard() {
+      const card = fcDeck[fcIndex];
+      fcCardEl.classList.remove("flipped");
+      fcCatEl.textContent = card.cat;
+      fcQEl.innerHTML = card.q;
+      fcAEl.innerHTML = card.a;
+      fcCounterEl.textContent = `Thẻ ${fcIndex + 1} / ${fcDeck.length}`;
+      fcMasteredEl.textContent = `Đã thuộc: ${masteredSet.size} / ${fcDeck.length}`;
+      const isDone = masteredSet.has(card.id);
+      fcMarkBtn.textContent = isDone ? "💚 Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+    }
+
+    document.getElementById("fc-scene").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-flip").addEventListener("click", () => fcCardEl.classList.toggle("flipped"));
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+    fcMarkBtn.addEventListener("click", () => {
+      const id = fcDeck[fcIndex].id;
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      renderCard();
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      fcDeck = [...fcDeck].sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      renderCard();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
+      if (e.code === "Space") { e.preventDefault(); fcCardEl.classList.toggle("flipped"); }
+      if (e.code === "ArrowRight") { fcIndex = (fcIndex + 1) % fcDeck.length; renderCard(); }
+      if (e.code === "ArrowLeft") { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderCard(); }
+    });
+    renderCard();
+
+    /* ======================================================
+       4. QUIZ (15 QUESTIONS)
+    ====================================================== */
+    const quizData = [
+      {
+        q: "Minh chứng khảo cổ nào cho thấy hoạt động trao đổi hàng hóa giữa Văn Lang với các nước trong khu vực?",
+        opts: ["Kho mũi tên đồng tại Cầu Vực", "Trống đồng loại 1 Hegơ của Văn Lang được phát hiện tại Thái Lan và Malaixia", "12 ngôi mộ cổ tại Lũng Hòa (Vĩnh Phú)", "Các lưỡi cày bằng sắt tại vùng đồng bằng"],
+        ans: 1,
+        exp: "Sự xuất hiện của trống đồng loại 1 Hegơ của Văn Lang tại Thái Lan và Malaixia chứng minh giao thương khu vực phát triển."
+      },
+      {
+        q: "Dấu tích manh nha sự phân hóa giàu nghèo từ thời Phùng Nguyên được thể hiện qua di chỉ nào?",
+        opts: ["Cầu Vực (Cổ Loa)", "12 ngôi mộ tại Lũng Hòa (Vĩnh Phú)", "Sơn Vi (Phú Thọ)", "Bắc Sơn (Lạng Sơn)"],
+        ans: 1,
+        exp: "Sự chênh lệch hiện vật tùy táng trong 12 ngôi mộ tại Lũng Hòa (Vĩnh Phú) chứng minh phân hóa giàu nghèo đã manh nha từ thời Phùng Nguyên."
+      },
+      {
+        q: "Tầng lớp đông đảo nhất và là lực lượng sản xuất chủ yếu trong xã hội Văn Lang là:",
+        opts: ["Quý tộc", "Dân tự do", "Nô tì", "Bồ chính"],
+        ans: 1,
+        exp: "Xã hội gồm 3 tầng lớp: Quý tộc, Dân tự do (đông đảo nhất, lực lượng sản xuất chủ yếu) và Nô tì (thấp kém nhất)."
+      },
+      {
+        q: "Thứ tự đúng của 4 giai đoạn văn hóa thời đại kim khí tương ứng với thời đại Hùng Vương là:",
+        opts: ["Phùng Nguyên → Gò Mun → Đồng Đậu → Đông Sơn", "Đồng Đậu → Phùng Nguyên → Gò Mun → Đông Sơn", "Phùng Nguyên → Đồng Đậu → Gò Mun → Đông Sơn", "Phùng Nguyên → Đồng Đậu → Đông Sơn → Gò Mun"],
+        ans: 2,
+        exp: "4 giai đoạn nối tiếp: Phùng Nguyên (4.000–3.500), Đồng Đậu (3.500–3.100), Gò Mun (3.100–2.700) và Đông Sơn (2.700–1.900 năm trước)."
+      },
+      {
+        q: "Trong bộ máy nhà nước Văn Lang ở cấp Trung ương, ai là người nắm quân đội trấn áp địa phương?",
+        opts: ["Lạc hầu", "Lạc tướng", "Bồ chính", "Phụ đạo"],
+        ans: 0,
+        exp: "Ở Trung ương, Hùng Vương đứng đầu; Lạc hầu nắm quân đội trấn áp địa phương; Lạc tướng giúp việc cai quản các bộ."
+      },
+      {
+        q: "Đơn vị hành chính cấp cơ sở (công xã nông thôn) thời Văn Lang được gọi là gì và do ai đứng đầu?",
+        opts: ["Bộ — do Lạc tướng đứng đầu", "Kẻ, chiềng, chạ — do Bồ chính (già làng) và Hội đồng công xã điều hành", "Làng, xã — do Lạc hầu đứng đầu", "Hương, giáp — do Bộ tướng đứng đầu"],
+        ans: 1,
+        exp: "Đơn vị cơ sở là kẻ, chiềng, chạ; Bồ chính (già làng) cùng Hội đồng công xã điều hành tại nhà công cộng trung tâm."
+      },
+      {
+        q: "Đặc điểm pháp luật của nhà nước Văn Lang là gì?",
+        opts: ["Đã ban hành bộ luật thành văn đầu tiên", "Áp dụng luật pháp nhà Tần", "Bước đầu sử dụng luật tục (tập quán pháp), chưa có luật pháp thành văn", "Hoàn toàn chưa có quy tắc quản lý xã hội nào"],
+        ans: 2,
+        exp: "Nhà nước Văn Lang bước đầu quản lý xã hội bằng luật tục (tập quán pháp), chưa có luật pháp thành văn."
+      },
+      {
+        q: "Năm 218 TCN, Tần Thủy Hoàng sai ai chỉ huy bao nhiêu quân tiến xuống chinh phục đất đai Bách Việt?",
+        opts: ["Triệu Đà chỉ huy 30 vạn quân", "Hiệu úy Đồ Thư chỉ huy 50 vạn quân", "Hiệu úy Đồ Thư chỉ huy 29 vạn quân", "Tần Nhị Thế trực tiếp chỉ huy 50 vạn quân"],
+        ans: 1,
+        exp: "Năm 218 TCN, Tần Thủy Hoàng sai Hiệu úy Đồ Thư chỉ huy 50 vạn quân tiến xuống phía Nam sông Trường Giang."
+      },
+      {
+        q: "Cuộc kháng chiến chống Tần của liên minh Lạc Việt và Tây Âu diễn ra trong khoảng thời gian nào và kết thúc ra sao?",
+        opts: ["218 – 214 TCN; ký hiệp ước giảng hòa", "214 – 208 TCN; giết chết chủ tướng Đồ Thư, buộc Tần Nhị Thế bãi binh năm 208 TCN", "208 – 179 TCN; đánh bại quân Triệu Đà", "214 – 179 TCN; buộc Tần Thủy Hoàng rút quân"],
+        ans: 1,
+        exp: "Kháng chiến diễn ra từ 214 đến 208 TCN bằng chiến thuật du kích ban đêm trong rừng, giết Đồ Thư, buộc Tần Nhị Thế bãi binh năm 208 TCN."
+      },
+      {
+        q: "Bản chất của sự ra đời nhà nước Âu Lạc (208 – 179 TCN) là gì?",
+        opts: ["Cuộc chinh phục vũ trang của Tây Âu đối với Lạc Việt", "Sự hợp nhất hòa bình về cư dân và đất đai giữa Lạc Việt và Tây Âu", "Sự sáp nhập của nước Nam Việt vào Văn Lang", "Sự chia tách Văn Lang thành hai quốc gia riêng biệt"],
+        ans: 1,
+        exp: "Sau thắng lợi chống Tần, Thục Phán (Tây Âu) lên thay Hùng Vương, tạo nên sự hợp nhất hòa bình giữa Lạc Việt và Tây Âu."
+      },
+      {
+        q: "Năm 1957, các nhà khảo cổ học đã phát hiện kho hàng vạn mũi tên đồng tại địa điểm nào?",
+        opts: ["Lũng Hòa (Vĩnh Phú)", "Cầu Vực (phía Nam thành Cổ Loa)", "Đông Sơn (Thanh Hóa)", "Gò Mun (Phú Thọ)"],
+        ans: 1,
+        exp: "Năm 1957 phát hiện kho hàng vạn mũi tên đồng tại Cầu Vực (phía Nam thành Cổ Loa), minh chứng cho kỹ thuật nỏ liên châu."
+      },
+      {
+        q: "Chiều dài 3 vòng thành Cổ Loa (ngoài – giữa – trong) lần lượt là:",
+        opts: ["Hơn 8.000 m – 6.500 m – 1.600 m", "6.500 m – 3.000 m – 1.600 m", "Hơn 10.000 m – 6.500 m – 2.000 m", "8.000 m – 5.000 m – 1.200 m"],
+        ans: 0,
+        exp: "Thành Cổ Loa gồm 3 vòng kiên cố: thành ngoài hơn 8.000 m, thành giữa 6.500 m và thành trong 1.600 m."
+      },
+      {
+        q: "Hệ thống hào nước rộng 10 – 30 m của thành Cổ Loa thông với hai hệ thống sông nào?",
+        opts: ["Sông Hồng và sông Mã", "Sông Hồng và sông Thái Bình", "Sông Đà và sông Lô", "Sông Thái Bình và sông Lam"],
+        ans: 1,
+        exp: "Hào thành Cổ Loa thông với cả hai hệ thống sông Hồng và sông Thái Bình, biến Cổ Loa thành căn cứ lợi hại của cả bộ binh lẫn thủy quân."
+      },
+      {
+        q: "Những tướng tài nào của Âu Lạc đã bị bạc đãi hoặc bỏ đi do mưu kế chia rẽ nội bộ của Trọng Thủy – Triệu Đà?",
+        opts: ["Lý Ông Trọng, Cao Lỗ, Nồi Hầu", "Cao Lỗ, Nồi Hầu, Đinh Toán", "Lạc Hầu, Cao Lỗ, Đinh Toán", "Phụ Đạo, Nồi Hầu, Đinh Toán"],
+        ans: 1,
+        exp: "Trọng Thủy mua chuộc, chia rẽ nội bộ khiến các tướng tài như Cao Lỗ, Nồi Hầu, Đinh Toán bị bạc đãi hoặc bỏ đi."
+      },
+      {
+        q: "Ý nghĩa lịch sử lâu dài nổi bật nhất của nền Văn minh sông Hồng đối với hơn 1000 năm Bắc thuộc sau đó là gì?",
+        opts: ["Giúp Âu Lạc mở rộng lãnh thổ sang toàn bộ Đông Nam Á", "Tạo ra hệ thống luật thành văn hoàn chỉnh nhất khu vực", "Đặt nền móng bản sắc văn hóa dân tộc, trở thành cội nguồn sức mạnh tinh thần giúp nhân dân ta không bị đồng hóa", "Giúp triều đại Hùng Vương duy trì liên tục đến thế kỷ X"],
+        ans: 2,
+        exp: "Văn minh sông Hồng kết tinh bản lĩnh, cốt cách Việt cổ, là cội nguồn sức mạnh tinh thần giúp dân tộc không bị đồng hóa suốt hơn 1000 năm Bắc thuộc."
+      }
+    ];
+
+    let currentQuiz = [];
+    let score = 0;
+
+    function renderQuiz(shuffle = false) {
+      currentQuiz = shuffle ? [...quizData].sort(() => Math.random() - 0.5) : [...quizData];
+      score = 0;
+      document.getElementById("quiz-score").textContent = `Điểm: 0 / ${currentQuiz.length}`;
+      const wrap = document.getElementById("quiz-container");
+      wrap.innerHTML = "";
+
+      currentQuiz.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-text">Câu ${idx + 1}. ${item.q}</div>
+          <div class="q-options">
+            ${item.opts.map((opt, oi) => `<button class="q-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`).join("")}
+          </div>
+          <div class="q-explain">💡 ${item.exp}</div>
+        `;
+
+        const btns = card.querySelectorAll(".q-opt");
+        const expEl = card.querySelector(".q-explain");
+        btns.forEach(b => {
+          b.addEventListener("click", () => {
+            const chosen = Number(b.dataset.oi);
+            btns.forEach(x => x.disabled = true);
+            if (chosen === item.ans) {
+              b.classList.add("correct");
+              score++;
+              document.getElementById("quiz-score").textContent = `Điểm: ${score} / ${currentQuiz.length}`;
+            } else {
+              b.classList.add("wrong");
+              btns[item.ans].classList.add("correct");
+            }
+            expEl.classList.add("show");
+          });
+        });
+
+        wrap.appendChild(card);
+      });
+    }
+
+    document.getElementById("quiz-reset").addEventListener("click", () => renderQuiz(true));
+    renderQuiz(false);
+
+    /* ======================================================
+       5. ESSAY OUTLINE SIMULATOR
+    ====================================================== */
+    const essayTopics = [
+      {
+        short: "Toàn bộ Câu 2",
+        title: "Đề tổng hợp: Trình bày quá trình hình thành, phát triển của Nhà nước Văn Lang – Âu Lạc và ý nghĩa nền Văn minh sông Hồng",
+        open: "Nêu niên đại (thế kỷ VII TCN – 179 TCN) và ý nghĩa chuyển mình từ xã hội nguyên thủy sang xã hội có giai cấp & nhà nước đầu tiên, gắn với văn hóa Đông Sơn và Văn minh sông Hồng.",
+        points: [
+          "Ý 1 — Tiền đề kinh tế & xã hội: Công cụ đồng thau chiếm ưu thế + sắt; nông nghiệp lúa nước dùng cày thay dùng cuốc, tưới ruộng theo nước triều; trống đồng loại 1 Hegơ ở Thái Lan, Malaixia; tư hữu & phân hóa giàu nghèo từ Phùng Nguyên (12 mộ Lũng Hòa, Vĩnh Phú) → 3 tầng lớp: Quý tộc, Dân tự do, Nô tì.",
+          "Ý 2 — Nhà nước Văn Lang: Bắc Bộ, Bắc Trung Bộ, một phần Nam Quảng Đông/Quảng Tây; người Lạc Việt (Bách Việt); 4 giai đoạn văn hóa (Phùng Nguyên → Đồng Đậu → Gò Mun → Đông Sơn); bộ máy 3 cấp (Trung ương: Hùng Vương – Lạc hầu – Lạc tướng; Cấp bộ: Lạc tướng; Cơ sở: kẻ, chiềng, chạ với Bồ chính & Hội đồng công xã); dùng luật tục.",
+          "Ý 3 — Kháng chiến chống Tần & Nhà nước Âu Lạc: 218 TCN Đồ Thư đem 50 vạn quân → liên minh Lạc Việt – Tây Âu kháng chiến du kích (214–208 TCN), giết Đồ Thư, Tần Nhị Thế bãi binh → Thục Phán lập Âu Lạc (208–179 TCN), đóng đô Cổ Loa; nỏ liên châu (kho tên đồng Cầu Vực 1957), thành Cổ Loa (2.168.200 m³, 3 vòng thành, hào thông sông Hồng & Thái Bình); sụp đổ 179 TCN do mưu kế Triệu Đà – Trọng Thủy và mất cảnh giác.",
+          "Ý 4 — Văn minh sông Hồng: Tính bản địa, phát triển liên tục từ Phùng Nguyên đến Đông Sơn; đặt nền móng bản sắc văn hóa và cội nguồn sức mạnh chống đồng hóa suốt hơn 1000 năm Bắc thuộc."
+        ],
+        close: "Khẳng định thời kỳ Văn Lang – Âu Lạc là nền móng đầu tiên của lịch sử dựng nước và giữ nước Việt Nam."
+      },
+      {
+        short: "1. Tiền đề lập nước",
+        title: "Đề nhánh 1: Phân tích tiền đề kinh tế và xã hội dẫn tới sự ra đời Nhà nước Văn Lang",
+        open: "Dẫn dắt: Nhà nước đầu tiên không ra đời ngẫu nhiên mà bắt nguồn trực tiếp từ chuyển biến về sức sản xuất (kinh tế) và phân hóa cấu trúc xã hội thời Hùng Vương.",
+        points: [
+          "Kinh tế — Luyện kim: Đồng thau chiếm ưu thế kết hợp tiến bộ công cụ sắt.",
+          "Kinh tế — Nông nghiệp: Lưỡi cày giúp nông nghiệp dùng cày thay dùng cuốc; yêu cầu trị thủy, thủy lợi ('tưới ruộng theo nước triều lên xuống'), canh tác ruộng nước, bãi, nương rẫy.",
+          "Kinh tế — Thủ công & thương mại: Chăn nuôi, đánh cá; luyện kim đỉnh cao (trống đồng, thạp đồng), gốm bàn xoay; sản phẩm dư thừa giao thương khu vực (trống đồng loại 1 Hegơ tại Thái Lan, Malaixia).",
+          "Xã hội — Tư hữu & phân hóa: Của cải dư thừa tạo chế độ tư hữu, manh nha từ Phùng Nguyên (12 ngôi mộ tại Lũng Hòa, Vĩnh Phú).",
+          "Xã hội — 3 tầng lớp: Quý tộc (tộc trưởng, tù trưởng, thủ lĩnh, người giàu) – Dân tự do (đông đảo nhất, sản xuất chính) – Nô tì (thấp kém nhất)."
+        ],
+        close: "Kết nối: Yêu cầu trị thủy, bảo vệ lãnh thổ và điều hòa mâu thuẫn xã hội từ phân hóa giai cấp đòi hỏi phải có bộ máy nhà nước ra đời."
+      },
+      {
+        short: "2. Bộ máy Văn Lang",
+        title: "Đề nhánh 2: Trình bày địa bàn, niên đại và tổ chức bộ máy Nhà nước Văn Lang thời Hùng Vương",
+        open: "Giới thiệu nhà nước Văn Lang là hình thái nhà nước đầu tiên mở đầu kỷ nguyên dựng nước của người Việt cổ.",
+        points: [
+          "Địa bàn & cư dân: Bắc Bộ, Bắc Trung Bộ và một phần Nam Quảng Đông, Quảng Tây (TQ); cư dân chủ yếu là người Lạc Việt thuộc khối Bách Việt.",
+          "Niên đại & 4 giai đoạn kim khí: Phùng Nguyên (4.000–3.500), Đồng Đậu (3.500–3.100), Gò Mun (3.100–2.700), Đông Sơn (2.700–1.900 năm trước); Văn Lang – Âu Lạc kéo dài từ TK VII TCN đến 179 TCN.",
+          "Bộ máy 3 cấp: (1) Trung ương: Hùng Vương (cha truyền con nối, quân sự + tôn giáo), Lạc hầu (quân đội trấn áp địa phương), Lạc tướng (cai quản các bộ); (2) Cấp bộ: Lạc tướng (Phụ đạo, Bộ tướng) cha truyền con nối; (3) Cơ sở (kẻ, chiềng, chạ): Bồ chính (già làng) & Hội đồng công xã tại nhà công cộng trung tâm.",
+          "Pháp luật: Quản lý bằng luật tục (tập quán pháp), chưa có luật thành văn."
+        ],
+        close: "Đánh giá: Tuy còn gọn nhẹ, phôi thai và mang dấu ấn công xã – bộ lạc nhưng đã đánh dấu bước chuyển căn bản sang xã hội có giai cấp và nhà nước."
+      },
+      {
+        short: "3. Chống Tần & Âu Lạc",
+        title: "Đề nhánh 3: Trình bày cuộc kháng chiến chống Tần, thành tựu quân sự và nguyên nhân sụp đổ của Âu Lạc",
+        open: "Khái quát: Cuộc chiến chống đế chế Tần đã hợp nhất Lạc Việt và Tây Âu thành nước Âu Lạc (208–179 TCN), đưa quốc gia cổ đại lên trình độ tổ chức và quân sự cao hơn.",
+        points: [
+          "Kháng chiến chống Tần (214–208 TCN): 218 TCN Tần Thủy Hoàng sai Đồ Thư đem 50 vạn quân đánh Bách Việt → Lạc Việt & Tây Âu liên minh đánh du kích ban đêm trong rừng, cắt lương, giết Đồ Thư → Tần Nhị Thế bãi binh năm 208 TCN.",
+          "Thành lập Âu Lạc: Thục Phán (Tây Âu) thay Hùng Vương, lập Âu Lạc, xưng An Dương Vương, đóng đô Cổ Loa — hợp nhất hòa bình Lạc Việt & Tây Âu.",
+          "Thành tựu quân sự: Nỏ liên châu / nỏ liễu ('nỏ thần' — minh chứng kho hàng vạn mũi tên đồng Cầu Vực 1957); Thành Cổ Loa (≥ 2.168.200 m³ đất đá, 3 vòng thành: >8.000 m, 6.500 m, 1.600 m; chân dày 20–30 m; hào sâu rộng 10–30 m thông sông Hồng & Thái Bình — căn cứ bộ binh & thủy quân).",
+          "Nguyên nhân sụp đổ (179 TCN): Triệu Đà (Nam Việt) thua nhiều lần nên giảng hòa, cầu hôn Mỵ Châu cho Trọng Thủy; ở rể dò bí mật quân sự, mua chuộc chia rẽ làm Cao Lỗ, Nồi Hầu, Đinh Toán bị bạc đãi/bỏ đi; An Dương Vương mất cảnh giác khi bị đánh úp → rơi vào ách đô hộ nhà Triệu (179 TCN)."
+        ],
+        close: "Bài học lịch sử sâu sắc về giữ gìn đoàn kết nội bộ, trọng dụng hiền tài và đề cao cảnh giác trong sự nghiệp giữ nước."
+      },
+      {
+        short: "4. Văn minh sông Hồng",
+        title: "Đề nhánh 4: Phân tích đặc trưng và giá trị trường tồn của nền Văn minh sông Hồng",
+        open: "Khẳng định Văn minh sông Hồng (văn minh Văn Lang – Âu Lạc) là nền văn minh đầu tiên của dân tộc Việt Nam, đạt đỉnh cao ở văn hóa Đông Sơn.",
+        points: [
+          "Tính bản địa sâu sắc: Bắt nguồn từ cộng đồng cư dân nông nghiệp trồng lúa nước ở Bắc Bộ và Bắc Trung Bộ (gắn với lưỡi cày đồng, trị thủy, trống đồng, thạp đồng, kẻ/chiềng/chạ).",
+          "Tính phát triển liên tục: Kế thừa liền mạch qua 4 giai đoạn Phùng Nguyên → Đồng Đậu → Gò Mun → đỉnh cao Đông Sơn.",
+          "Giá trị kết tinh bản sắc: Đúc kết bản lĩnh, truyền thống, cốt cách và lối sống của người Việt cổ.",
+          "Sức sống chống đồng hóa: Trở thành cội nguồn sức mạnh tinh thần kiên cường giúp dân tộc giữ vững bản sắc, không bị đồng hóa trong suốt hơn một nghìn năm Bắc thuộc."
+        ],
+        close: "Khẳng định đây là nền tảng trường tồn nuôi dưỡng bản sắc và sức mạnh Việt Nam qua mọi thời đại."
+      }
+    ];
+
+    const stagePillsEl = document.getElementById("stage-pills");
+    const essayOutEl = document.getElementById("essay-output");
+    let activeIdx = 0;
+
+    function renderEssay(idx) {
+      activeIdx = idx;
+      const t = essayTopics[idx];
+      stagePillsEl.innerHTML = essayTopics.map((s, i) =>
+        `<button class="stage-btn ${i === idx ? "active" : ""}" data-idx="${i}">${s.short}</button>`
+      ).join("");
+
+      stagePillsEl.querySelectorAll(".stage-btn").forEach(b => {
+        b.addEventListener("click", () => renderEssay(Number(b.dataset.idx)));
+      });
+
+      essayOutEl.innerHTML = `
+        <h3 style="color:#fff; font-size:1.14rem; margin-bottom:14px;">${t.title}</h3>
+        <div class="essay-step">
+          <h4>1. Mở bài</h4>
+          <p>${t.open}</p>
+        </div>
+        <div class="essay-step">
+          <h4>2. Triển khai luận điểm &amp; dẫn chứng ăn điểm</h4>
+          <ul class="study-list" style="margin-top:6px;">
+            ${t.points.map(p => `<li>${p}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="essay-step">
+          <h4>3. Kết bài / Tiểu kết</h4>
+          <p style="color:#a7f3d0;">✦ ${t.close}</p>
+        </div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Đã nêu đúng niên đại &amp; mốc năm trọng yếu</label>
+          <label class="check-item"><input type="checkbox" /> Đã đưa đủ dẫn chứng khảo cổ (Lũng Hòa, Hegơ, Cầu Vực)</label>
+          <label class="check-item"><input type="checkbox" /> Đã nhớ rõ thông số 3 cấp Văn Lang / 3 vòng thành Cổ Loa</label>
+          <label class="check-item"><input type="checkbox" /> Đã rút ra ý nghĩa Văn minh sông Hồng / bài học giữ nước</label>
+        </div>
+      `;
+    }
+
+    document.getElementById("random-stage-btn").addEventListener("click", () => {
+      let next = Math.floor(Math.random() * essayTopics.length);
+      if (next === activeIdx) next = (next + 1) % essayTopics.length;
+      renderEssay(next);
+    });
+
+    renderEssay(0);
+  </script>
+</body>
+</html>

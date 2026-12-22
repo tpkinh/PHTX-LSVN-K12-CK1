@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Việt Nam — Câu 5: Phan Bội Châu và Phan Châu Trinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.74);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(99, 179, 255, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(14, 116, 144, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.34), transparent 75%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.12), transparent 55%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 34px 24px 26px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.82), rgba(30, 20, 62, 0.68));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.48rem, 3.2vw, 2.38rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      font-size: 0.83rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(7, 11, 28, 0.84);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font: 600 0.9rem inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.32));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-panel { display: none; animation: fadeUp 0.35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Toolbar */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+    .pill-gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .pill-rose { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.4); color: #fecdd3; }
+    .pill-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 52, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      font: 600 0.88rem inherit;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.2); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border-color: rgba(186, 230, 253, 0.45); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(253, 224, 71, 0.45); }
+    .btn.active-toggle { background: linear-gradient(135deg, #059669, #0d9488); border-color: #6ee7b7; }
+
+    /* Keyword Masking */
+    .kw {
+      color: #fde68a;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    body.mask-mode .kw:not(.revealed) {
+      color: transparent !important;
+      background: rgba(99, 102, 241, 0.34);
+      border: 1px dashed rgba(165, 180, 252, 0.68);
+      user-select: none;
+    }
+    body.mask-mode .kw:not(.revealed):hover { background: rgba(56, 189, 248, 0.38); }
+    body.mask-mode .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-bottom: 1px solid #34d399;
+    }
+
+    /* Sub-boxes, Quotes & Lists */
+    .sub-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+    }
+    .sub-title { font-weight: 700; color: var(--accent-cyan); margin-bottom: 10px; font-size: 1.03rem; }
+
+    .quote-strip {
+      margin: 12px 0 6px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid var(--accent-gold);
+      font-style: italic;
+      color: #fef3c7;
+      font-size: 0.94rem;
+    }
+
+    .tip-box {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(167, 139, 250, 0.42);
+    }
+
+    .study-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .study-list > li { position: relative; padding-left: 20px; }
+    .study-list > li::before { content: "✦"; position: absolute; left: 0; top: 1px; color: var(--accent-cyan); font-size: 0.85rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; min-width: 680px; }
+    thead { background: rgba(56, 189, 248, 0.14); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(148, 163, 255, 0.14); vertical-align: top; }
+    th { color: #bae6fd; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+
+    /* Dual Comparison & Timeline Visuals */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .trend-card {
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 0.92rem;
+    }
+    .trend-pbc {
+      background: linear-gradient(155deg, rgba(244, 63, 94, 0.11), rgba(30, 22, 62, 0.72));
+      border: 1px solid rgba(251, 113, 133, 0.42);
+    }
+    .trend-pct {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.11), rgba(16, 32, 64, 0.72));
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+
+    .trend-head {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .motto-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .timeline { position: relative; padding-left: 28px; margin-top: 12px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-rose), var(--accent-emerald), var(--accent-gold));
+      border-radius: 4px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      padding: 14px 18px;
+      background: rgba(15, 22, 48, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .tl-item:hover { transform: translateX(4px); border-color: var(--accent-cyan); }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px; top: 19px; width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      border: 3px solid var(--bg-deep);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+    .tl-year {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.14);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .tl-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-left: 8px; text-transform: uppercase; }
+    .tl-badge.pbc { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+    .tl-badge.pct { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .tl-badge.ctx { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+
+    /* Flashcards 3D */
+    .fc-container { max-width: 740px; margin: 0 auto; }
+    .fc-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.92rem; color: var(--text-muted); }
+    .fc-scene { perspective: 1200px; height: 340px; cursor: pointer; margin-bottom: 18px; }
+    .fc-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .fc-front { background: linear-gradient(145deg, rgba(20, 30, 70, 0.92), rgba(40, 22, 78, 0.88)); }
+    .fc-back { background: linear-gradient(145deg, rgba(12, 42, 62, 0.94), rgba(22, 32, 68, 0.92)); transform: rotateY(180deg); }
+    .fc-cat { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 12px; }
+    .fc-question { font-size: clamp(1.06rem, 2.4vw, 1.3rem); font-weight: 700; color: #fff; line-height: 1.45; }
+    .fc-answer { font-size: 0.96rem; color: #e2e8f0; line-height: 1.65; }
+    .fc-hint { position: absolute; bottom: 14px; font-size: 0.78rem; color: var(--text-muted); }
+    .fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Quiz */
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .score-pill { padding: 8px 16px; border-radius: 999px; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; font-weight: 700; }
+    .q-card { background: rgba(13, 19, 42, 0.78); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .q-text { font-weight: 700; font-size: 1.01rem; margin-bottom: 14px; color: #fff; }
+    .q-options { display: grid; gap: 9px; }
+    .q-opt {
+      text-align: left;
+      font: 400 0.94rem inherit;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--accent-emerald); color: #d1fae5; font-weight: 600; }
+    .q-opt.wrong { background: rgba(244, 63, 94, 0.24); border-color: var(--accent-rose); color: #ffe4e6; }
+    .q-explain { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-cyan); font-size: 0.9rem; color: #e0f2fe; display: none; }
+    .q-explain.show { display: block; }
+
+    /* Essay */
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+    .stage-btn {
+      font: 600 0.86rem inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .stage-btn.active, .stage-btn:hover { color: #fff; border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.18); }
+    .essay-box { background: rgba(10, 16, 38, 0.86); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 22px; }
+    .essay-step { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed rgba(148, 163, 255, 0.2); }
+    .essay-step:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .essay-step h4 { color: var(--accent-gold); margin-bottom: 6px; font-size: 0.98rem; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+    .check-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 255, 0.18); font-size: 0.88rem; cursor: pointer; }
+    .check-item input { accent-color: var(--accent-emerald); width: 16px; height: 16px; }
+
+    .footer-note { text-align: center; color: var(--text-muted); font-size: 0.84rem; margin-top: 32px; opacity: 0.85; }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 15px 20px; }
+      .card { padding: 18px 14px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+      .fc-scene { height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">✦ Ôn Thi Đại Học • Lịch Sử Việt Nam ✦</div>
+      <h1>CÂU 5. PHONG TRÀO YÊU NƯỚC CỦA PHAN BỘI CHÂU VÀ PHAN CHÂU TRINH</h1>
+      <p style="color: var(--text-muted); max-width: 820px; margin: 0 auto;">
+        Bước chuyển hệ tư tưởng từ <strong style="color:#fda4af;">ngọn cờ phong kiến</strong> sang <strong style="color:#bae6fd;">dân chủ tư sản</strong> đầu thế kỷ XX qua hai xu hướng tiêu biểu: <strong style="color:#fda4af;">Bạo động (Phan Bội Châu)</strong> và <strong style="color:#6ee7b7;">Cải cách – Duy tân (Phan Châu Trinh)</strong>.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip">🔥 Phan Bội Châu (1867 – 1940)</span>
+        <span class="meta-chip">🌱 Phan Châu Trinh (1872 – 1926)</span>
+        <span class="meta-chip">📚 Chuyển hệ tư tưởng: Phong kiến → Dân chủ tư sản</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Chế độ học">
+      <button class="tab-btn active" data-tab="study">📖 Học bài &amp; Che từ khóa</button>
+      <button class="tab-btn" data-tab="visual">⚖️ So sánh PBC vs PCT &amp; Mốc năm</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards 3D</button>
+      <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (15 câu)</button>
+      <button class="tab-btn" data-tab="essay">🎯 Dàn ý Tự luận</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HỌC BÀI ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="study-toolbar">
+        <div class="toolbar-group">
+          <button id="toggleMaskBtn" class="btn btn-primary">👁️ Bật chế độ Che từ khóa</button>
+          <button id="revealAllBtn" class="btn">✨ Hiện lại tất cả</button>
+          <button id="hideAllBtn" class="btn">🔒 Che lại tất cả</button>
+        </div>
+        <span style="font-size:0.84rem; color: var(--text-muted);">
+          Mẹo: Bật chế độ che để luyện thuộc khẩu hiệu, tên tổ chức, mốc năm và câu nói nổi tiếng của hai cụ Phan.
+        </span>
+      </div>
+
+      <!-- I. Bối cảnh -->
+      <div class="card">
+        <h2 class="card-title">I. Bối cảnh lịch sử và sự chuyển biến tư tưởng đầu thế kỷ XX <span class="pill">Chuyển hệ tư tưởng</span></h2>
+        <p>
+          Sau thất bại của <span class="kw">phong trào Cần Vương</span> và <span class="kw">phong trào nông dân Yên Thế</span> cuối thế kỷ XIX, phong trào giải phóng dân tộc dưới <span class="kw">ngọn cờ phong kiến chấm dứt</span>, đặt giới trí thức Nho học vào cuộc <span class="kw">khủng hoảng sâu sắc về đường lối cứu nước</span>. Trong bối cảnh <span class="kw">chương trình khai thác thuộc địa</span> của thực dân Pháp làm nảy sinh các giai tầng mới (<span class="kw">công nhân, tư sản, tiểu tư sản</span>), cùng ảnh hưởng từ cuộc <span class="kw">cải cách năm Mậu Tuất (1898) ở Trung Quốc</span>, tấm gương <span class="kw">Duy Tân thành công của Nhật Bản</span> và các <span class="kw">Tân thư, Tân văn</span>, tầng lớp sĩ phu yêu nước tiến bộ đã tiếp nhận <span class="kw">tư tưởng dân chủ tư sản</span>. Từ đây, hai xu hướng cứu nước tiêu biểu đầu thế kỷ XX hình thành, gắn với tên tuổi <span class="kw">Phan Bội Châu</span> và <span class="kw">Phan Châu Trinh</span>.
+        </p>
+      </div>
+
+      <!-- II. Hai xu hướng -->
+      <div class="card">
+        <h2 class="card-title">II. Hai xu hướng cứu nước tiêu biểu <span class="pill pill-gold">Bạo động vs. Cải cách</span></h2>
+
+        <!-- 1. Phan Bội Châu -->
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-rose);">1. Con đường cứu nước của Phan Bội Châu (1867 – 1940) – Xu hướng bạo động</div>
+          <ul class="study-list">
+            <li>
+              <strong>Tư tưởng chủ đạo:</strong> Chủ trương giành lại độc lập bằng <span class="kw">bạo động vũ trang trên toàn quốc</span>, kết hợp cải cách kinh tế, văn hóa, tư tưởng và đặc biệt nhấn mạnh chủ trương <span class="kw">xuất dương cầu ngoại viện</span>. Qua đọc Tân thư, Tân văn, ông dự định nhờ <span class="kw">Nhật Bản</span> (quốc gia châu Á <span class="kw">"đồng chủng, đồng văn"</span>) giúp đuổi Pháp để xây dựng Việt Nam theo mô hình <span class="kw">quân chủ lập hiến</span> của Nhật Bản.
+            </li>
+            <li>
+              <strong>Thành lập Duy Tân hội (<span class="kw">1904</span>):</strong> Phan Bội Châu, <span class="kw">Nguyễn Hàm</span> cùng các đồng chí tìm <span class="kw">Cường Để</span> làm hội chủ, lập Duy Tân hội với <span class="kw">3 mục tiêu cốt lõi</span>: <span class="kw">thu phục nhân tâm, góp nhiều tiền của và mua sắm vũ khí</span> chuẩn bị cho cuộc nổi dậy toàn dân.
+            </li>
+            <li>
+              <strong>Phong trào Đông Du (<span class="kw">1905 – 1908</span>):</strong> Năm <span class="kw">1905</span>, Phan Bội Châu sang Nhật cầu viện. Sau khi tiếp xúc chính khách Nhật và nhà tư tưởng <span class="kw">Lương Khải Siêu</span> — người khuyên tạm gác cầu viện để chuyển sang <span class="kw">cầu học</span> đào tạo nhân tài, bồi đắp thực lực quốc gia — ông phát động phong trào <span class="kw">Đông Du</span>. Từ 1905–1908, phong trào mở rộng cả 3 miền Bắc – Trung – Nam, đưa khoảng <span class="kw">200 thanh niên</span> sang Nhật du học. Cuối năm <span class="kw">1908</span>, Pháp câu kết chính quyền Nhật phá hoại phong trào; Phan Bội Châu và Cường Để bị trục xuất, chuyển sang hoạt động ở <span class="kw">Trung Quốc</span>.
+            </li>
+            <li>
+              <strong>Thành lập Việt Nam Quang phục hội (<span class="kw">1912</span>):</strong> Sau <span class="kw">Cách mạng Tân Hợi</span> ở Trung Quốc, Phan Bội Châu giải tán Duy Tân hội và lập <span class="kw">Việt Nam Quang phục hội</span> nhằm đánh đuổi Pháp, khôi phục nước Việt Nam và xây dựng chính thể <span class="kw">dân chủ cộng hòa</span>, tiếp tục chuẩn bị vũ trang kháng Pháp. Về sau, dưới tác động của tư tưởng <span class="kw">Tôn Trung Sơn</span> và <span class="kw">Cách mạng tháng Mười Nga</span>, ông có chuyển biến nhận thức chính trị và dự định cải tổ tổ chức, nhưng đã bị bắt và đưa về nước.
+            </li>
+          </ul>
+        </div>
+
+        <!-- 2. Phan Châu Trinh -->
+        <div class="sub-box">
+          <div class="sub-title" style="color: var(--accent-emerald);">2. Con đường cứu nước của Phan Châu Trinh (1872 – 1926) – Xu hướng cải cách (Duy tân)</div>
+          <div class="quote-strip">
+            "Bất bạo động, bạo động tắc tử; bất vọng ngoại, vọng ngoại giả ngu."<br />
+            "Nếu không đập tan được nền quân chủ thì dầu có khôi phục lại được nước cũng không phải là hạnh phúc cho dân."
+          </div>
+          <ul class="study-list" style="margin-top:10px;">
+            <li>
+              <strong>Tư tưởng chủ đạo:</strong> Chủ trương cứu nước bằng biện pháp <span class="kw">cải cách</span>, dựa vào chính quyền thực dân Pháp để tiến hành duy tân với khẩu hiệu <span class="kw">"ỷ Pháp cầu tiến bộ"</span>; kịch liệt lên án bạo động và cầu ngoại viện (<span class="kw">"bất bạo động, bạo động tắc tử, bất vọng ngoại, vọng ngoại giả ngu"</span>).
+            </li>
+            <li>
+              <strong>Đề cao dân chủ, dân quyền và bài trừ phong kiến:</strong> Kế thừa tư tưởng canh tân nửa sau thế kỷ XIX của <span class="kw">Nguyễn Trường Tộ, Nguyễn Lộ Trạch</span>, đóng góp nổi trội của ông là công khai truyền bá <span class="kw">tư tưởng dân chủ</span> với cốt lõi là <span class="kw">vấn đề dân quyền</span>. Ông coi chế độ phong kiến là thủ phạm làm đất nước lụn bại, đồng thời vạch trần thái độ dung túng quan lại hà hiếp nhân dân của chính phủ bảo hộ.
+            </li>
+            <li>
+              <strong>Phương châm hành động:</strong> Xác định việc cứu nước tùy thuộc sự giác ngộ của người dân nên phải thực hiện <span class="kw">"khai dân trí, chấn dân khí, hậu dân sinh"</span>.
+            </li>
+            <li>
+              <strong>Phong trào Duy Tân ở Trung Kỳ (<span class="kw">1905 – 1908</span>) và Đông Kinh Nghĩa thục:</strong> Cùng <span class="kw">Trần Quý Cáp, Huỳnh Thúc Kháng</span> vận động từ <span class="kw">Quảng Nam đến Bình Thuận</span>: lập hội buôn, mở cơ sở sản xuất, mở trường học kiểu mới dạy <span class="kw">chữ Quốc ngữ</span>, xây dựng lối sống mới, đấu tranh bằng hình thức <span class="kw">đưa dân nguyện</span>. Ông nhiệt tình ủng hộ và nhiều lần diễn thuyết tại <span class="kw">Đông Kinh Nghĩa thục</span> (do <span class="kw">Lương Văn Can</span> và các nhà nho tiến bộ thành lập tháng <span class="kw">3/1907</span> nhằm chống cựu học, truyền bá chữ Quốc ngữ và chấn hưng công thương nghiệp).
+            </li>
+            <li>
+              <strong>Diễn biến cuối phong trào:</strong> Năm <span class="kw">1908</span>, tinh thần duy tân góp phần làm bùng lên <span class="kw">phong trào chống thuế ở Trung Kỳ</span>. Pháp đàn áp, bắt đày Phan Châu Trinh, Trần Quý Cáp, Huỳnh Thúc Kháng ra <span class="kw">Côn Đảo</span>. Năm <span class="kw">1911</span>, ông bị giam lỏng ở <span class="kw">Mỹ Tho</span> rồi sang <span class="kw">Pháp</span> tiếp tục lãnh đạo phong trào trước khi về nước năm <span class="kw">1925</span> và mất tại <span class="kw">Sài Gòn năm 1926</span>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- III. Bảng đối chiếu -->
+      <div class="card">
+        <h2 class="card-title">III. Bảng đối chiếu hai xu hướng cứu nước đầu thế kỷ XX</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tiêu chí so sánh</th><th>Phan Bội Châu (Xu hướng bạo động)</th><th>Phan Châu Trinh (Xu hướng cải cách)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phương pháp chủ đạo</strong></td>
+                <td><span class="kw">Bạo động vũ trang toàn quốc</span>, kết hợp cải cách kinh tế – văn hóa và xuất dương cầu ngoại viện.</td>
+                <td><span class="kw">Cải cách ôn hòa ("bất bạo động")</span>, nâng cao dân trí, dân khí, dân sinh; phản đối cầu ngoại viện.</td>
+              </tr>
+              <tr>
+                <td><strong>Chỗ dựa / Đối ngoại</strong></td>
+                <td>Cầu viện <span class="kw">Nhật Bản ("đồng chủng, đồng văn")</span>, về sau chuyển sang hoạt động tại Trung Quốc.</td>
+                <td>Dựa vào chính quyền thực dân Pháp để canh tân (<span class="kw">"ỷ Pháp cầu tiến bộ"</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>Mục tiêu thể chế</strong></td>
+                <td>Ban đầu <span class="kw">Quân chủ lập hiến (1904)</span>; từ năm <span class="kw">1912</span> chuyển sang <span class="kw">Dân chủ cộng hòa</span>.</td>
+                <td>Đả kích quân chủ chuyên chế, đề cao tư tưởng <span class="kw">dân chủ và dân quyền</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Tổ chức &amp; Phong trào</strong></td>
+                <td><span class="kw">Duy Tân hội (1904)</span>, <span class="kw">Đông Du (1905–1908)</span>, <span class="kw">Việt Nam Quang phục hội (1912)</span>.</td>
+                <td><span class="kw">Phong trào Duy Tân ở Trung Kỳ (1905–1908)</span>, ủng hộ <span class="kw">Đông Kinh Nghĩa thục (1907)</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- IV. Đánh giá chung -->
+      <div class="card">
+        <h2 class="card-title">IV. Đánh giá chung: Ý nghĩa, hạn chế và bài học lịch sử</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:220px;">Phương diện</th><th>Nội dung đánh giá trọng tâm</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Đóng góp và ý nghĩa</strong></td>
+                <td>Chuyển phong trào yêu nước Việt Nam sang phạm trù <span class="kw">cách mạng dân chủ tư sản</span>, gắn độc lập dân tộc với thay đổi thể chế theo hướng quyền lực thuộc về người dân. Diễn ra <span class="kw">trên phạm vi toàn quốc</span> với nhiều hình thức phong phú (bạo động kết hợp cải cách, bí mật kết hợp công khai, mở hội buôn, lập trường học, biểu tình...) và lôi cuốn đông đảo nhân dân tham gia.</td>
+              </tr>
+              <tr>
+                <td><strong>Hạn chế và nguyên nhân thất bại</strong></td>
+                <td>Do hạn chế thời đại và bản thân người lãnh đạo, cả hai đều <span class="kw">chưa nhận thức đúng đắn, toàn diện về bản chất kẻ thù</span> trong thời đại đế quốc chủ nghĩa; chưa xác định đầy đủ nhiệm vụ giải phóng dân tộc; chưa có đường lối, phương pháp phù hợp và <span class="kw">thiếu cương lĩnh, chương trình hành động chung chặt chẽ</span>. Lực lượng cơ bản là <span class="kw">nông dân chưa được huy động triệt để và có tổ chức</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Bài học lịch sử</strong></td>
+                <td>Để lại bài học kinh nghiệm quý giá cho thế hệ tiếp nối — điển hình là <span class="kw">Nguyễn Ái Quốc</span>, người khâm phục tinh thần tiền bối nhưng nhận thấy <span class="kw">sự bế tắc của cả hai con đường</span> để từ đó tìm ra <span class="kw">con đường cách mạng vô sản</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ghi nhớ trọng tâm -->
+      <div class="tip-box">
+        <strong style="color:#fde68a; font-size:1rem;">📌 Ghi nhớ trọng tâm khi làm bài thi:</strong>
+        <p style="margin-top:6px;">
+          Cần làm rõ tính chất <span class="kw">"bước chuyển hệ tư tưởng"</span> từ phong kiến sang dân chủ tư sản, chỉ ra <span class="kw">điểm gặp gỡ</span> (cùng mục tiêu cứu nước, tiếp thu Tân thư, mở mang dân trí) và <span class="kw">điểm khác biệt cốt lõi</span> (bạo động cầu viện ở Phan Bội Châu đối lập với cải cách bất bạo động ở Phan Châu Trinh), từ đó lý giải vì sao cả hai xu hướng đều bế tắc trước yêu cầu giải phóng dân tộc.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SO SÁNH & MỐC NĂM ==================== -->
+    <section id="tab-visual" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">⚔️ Đối Chiếu Trực Quan: Điểm Gặp Gỡ &amp; Điểm Khác Biệt Cốt Lõi</h2>
+        <div class="sub-box" style="margin-top:0; margin-bottom:14px; border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.08);">
+          <strong style="color:#bae6fd;">🤝 Điểm gặp gỡ chung:</strong> Xuất phát từ lòng yêu nước thiết tha • Đều là sĩ phu Nho học tiến bộ tiếp thu <strong>Tân thư, Tân văn</strong> và tư tưởng <strong>dân chủ tư sản</strong> • Đều coi trọng <strong>mở mang dân trí</strong>, phát triển kinh tế – văn hóa • Đều bế tắc do chưa nhận rõ bản chất đế quốc và chưa huy động triệt để lực lượng nông dân.
+        </div>
+
+        <div class="dual-grid">
+          <div class="trend-card trend-pbc">
+            <div class="trend-head" style="color: var(--accent-rose);">
+              <span>🔥 Phan Bội Châu (1867 – 1940)</span>
+              <span class="pill pill-rose">Bạo động</span>
+            </div>
+            <div class="motto-box" style="color:#fecdd3;">
+              Khẩu hiệu / Chiến lược: Bạo động vũ trang toàn quốc + Xuất dương cầu ngoại viện (Nhật Bản "đồng chủng, đồng văn").
+            </div>
+            <ul class="study-list">
+              <li><strong>Thể chế:</strong> 1904 Quân chủ lập hiến → 1912 Dân chủ cộng hòa.</li>
+              <li><strong>Tổ chức:</strong> Duy Tân hội (1904, Cường Để làm hội chủ) → Đông Du (1905–1908, ~200 thanh niên) → Việt Nam Quang phục hội (1912).</li>
+              <li><strong>Bế tắc:</strong> Trông chờ vào đế quốc Nhật (sau bị Nhật – Pháp câu kết trục xuất cuối 1908).</li>
+            </ul>
+          </div>
+
+          <div class="trend-card trend-pct">
+            <div class="trend-head" style="color: var(--accent-emerald);">
+              <span>🌱 Phan Châu Trinh (1872 – 1926)</span>
+              <span class="pill pill-green">Cải cách (Duy tân)</span>
+            </div>
+            <div class="motto-box" style="color:#a7f3d0;">
+              Phương châm: "Ỷ Pháp cầu tiến bộ" • "Bất bạo động, bất vọng ngoại" • "Khai dân trí, chấn dân khí, hậu dân sinh".
+            </div>
+            <ul class="study-list">
+              <li><strong>Thể chế:</strong> Đả kích quân chủ chuyên chế, đề cao <strong>dân chủ &amp; dân quyền</strong>.</li>
+              <li><strong>Hoạt động:</strong> Phong trào Duy Tân Trung Kỳ (1905–1908, cùng Trần Quý Cáp, Huỳnh Thúc Kháng) • Ủng hộ Đông Kinh Nghĩa thục (3/1907, Lương Văn Can).</li>
+              <li><strong>Bế tắc:</strong> Ảo tưởng dựa vào chính quyền thực dân Pháp để canh tân (bị Pháp đàn áp, đày Côn Đảo năm 1908).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🪐 Trục Mốc Năm Song Hành (1898 – 1926)</h2>
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card">
+        <div class="fc-container">
+          <div class="fc-meta">
+            <span id="fc-counter">Thẻ 1 / 16</span>
+            <span id="fc-mastered" style="color: var(--accent-emerald); font-weight: 700;">Đã thuộc: 0 / 16</span>
+          </div>
+          <div class="fc-scene" id="fc-scene">
+            <div class="fc-card" id="fc-card">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fc-cat"></div>
+                <div class="fc-question" id="fc-question"></div>
+                <div class="fc-hint">👆 Bấm vào thẻ (hoặc Space) để lật xem đáp án</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat">Đáp án chuẩn ôn thi</div>
+                <div class="fc-answer" id="fc-answer"></div>
+                <div class="fc-hint">👆 Bấm để quay lại mặt trước</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+            <button class="btn btn-primary" id="fc-flip">🔄 Lật thẻ</button>
+            <button class="btn" id="fc-mark" style="border-color: var(--accent-emerald); color: #6ee7b7;">✅ Đánh dấu đã thuộc</button>
+            <button class="btn" id="fc-next">Thẻ tiếp ➡️</button>
+            <button class="btn btn-gold" id="fc-shuffle">🔀 Xáo trộn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">📝 Trắc Nghiệm Kiểm Tra Nhanh (15 Câu)</h2>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Kiểm tra chắc bối cảnh, tổ chức, khẩu hiệu, nhân vật và bài học lịch sử đầu thế kỷ XX.</p>
+          </div>
+          <div class="toolbar-group">
+            <span class="score-pill" id="quiz-score">Điểm: 0 / 15</span>
+            <button class="btn btn-gold" id="quiz-reset">🔄 Làm lại &amp; Xáo trộn</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DÀN Ý TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">🎯 Luyện Dàn Ý Tự Luận — Câu 5</h2>
+            <p style="font-size:0.9rem; color: var(--text-muted);">Ôn toàn bộ Câu 5 hoặc bốc thăm từng nhánh câu hỏi (PBC, PCT, So sánh 2 xu hướng, Đánh giá &amp; Bài học).</p>
+          </div>
+          <button class="btn btn-primary" id="random-stage-btn">🎲 Bốc thăm ngẫu nhiên 1 đề</button>
+        </div>
+        <div class="stage-pills" id="stage-pills"></div>
+        <div class="essay-box" id="essay-output"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">✦ Chúc bạn ôn tập Câu 5 thật vững và đạt điểm cao nhất trong kỳ thi! ✦</p>
+  </div>
+
+  <script>
+    /* 1. COSMOS CANVAS */
+    (function () {
+      const c = document.getElementById("cosmos-canvas"), ctx = c.getContext("2d");
+      let w, h, stars = [], shoots = [];
+      function resize() {
+        w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(200, Math.floor((w * h) / 7500)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.3,
+          a: Math.random() * 0.8 + 0.2, d: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#fff")
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.a += s.d; if (s.a <= 0.15 || s.a >= 1) s.d *= -1;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue; ctx.globalAlpha = s.a; ctx.fill();
+        }
+        if (Math.random() < 0.007 && shoots.length < 2) {
+          shoots.push({ x: Math.random() * w * 0.85, y: Math.random() * h * 0.35, vx: 7, vy: 3.5, life: 1 });
+        }
+        for (let i = shoots.length - 1; i >= 0; i--) {
+          const st = shoots[i], g = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          g.addColorStop(0, `rgba(255,255,255,${st.life})`); g.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8); ctx.stroke();
+          st.x += st.vx; st.y += st.vy; st.life -= 0.02;
+          if (st.life <= 0) shoots.splice(i, 1);
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", resize); resize(); draw();
+    })();
+
+    /* 2. TABS & MASKING */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const keywords = document.querySelectorAll(".kw");
+    toggleMaskBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("mask-mode");
+      toggleMaskBtn.classList.toggle("active-toggle", on);
+      toggleMaskBtn.textContent = on ? "🙈 Đang bật Che từ khóa (Tắt)" : "👁️ Bật chế độ Che từ khóa";
+      if (!on) keywords.forEach(k => k.classList.remove("revealed"));
+    });
+    keywords.forEach(k => k.addEventListener("click", () => { if (document.body.classList.contains("mask-mode")) k.classList.toggle("revealed"); }));
+    document.getElementById("revealAllBtn").addEventListener("click", () => keywords.forEach(k => k.classList.add("revealed")));
+    document.getElementById("hideAllBtn").addEventListener("click", () => {
+      document.body.classList.add("mask-mode");
+      toggleMaskBtn.classList.add("active-toggle");
+      toggleMaskBtn.textContent = "🙈 Đang bật Che từ khóa (Tắt)";
+      keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    /* 3. TIMELINE */
+    const timelineData = [
+      { year: "Cuối TK XIX – 1898", type: "ctx", badge: "Bối cảnh", title: "Ngọn cờ phong kiến chấm dứt & Luồng gió Tân thư", desc: "Cần Vương và Yên Thế thất bại; khai thác thuộc địa tạo ra công nhân, tư sản, tiểu tư sản; cải cách Mậu Tuất (1898) ở TQ, Duy Tân Nhật Bản và Tân thư, Tân văn du nhập." },
+      { year: "1904", type: "pbc", badge: "Phan Bội Châu", title: "Thành lập Duy Tân hội", desc: "Phan Bội Châu, Nguyễn Hàm cùng đồng chí tìm Cường Để làm hội chủ; 3 mục tiêu: thu phục nhân tâm, góp tiền của, mua sắm vũ khí (hướng tới quân chủ lập hiến)." },
+      { year: "1905 – 1908", type: "pbc", badge: "Phan Bội Châu", title: "Phong trào Đông Du", desc: "1905 sang Nhật cầu viện → nghe lời khuyên Lương Khải Siêu chuyển sang cầu học → đưa ~200 thanh niên 3 miền sang Nhật. Cuối 1908 Pháp – Nhật câu kết phá hoại, trục xuất PBC & Cường Để sang Trung Quốc." },
+      { year: "1905 – 1908", type: "pct", badge: "Phan Châu Trinh", title: "Phong trào Duy Tân ở Trung Kỳ", desc: "Phan Châu Trinh, Trần Quý Cáp, Huỳnh Thúc Kháng vận động từ Quảng Nam đến Bình Thuận: lập hội buôn, mở sản xuất, trường dạy chữ Quốc ngữ, lối sống mới, đưa dân nguyện." },
+      { year: "Tháng 3/1907", type: "pct", badge: "Giáo dục Duy tân", title: "Thành lập Đông Kinh Nghĩa thục", desc: "Do Lương Văn Can và các nhà nho tiến bộ lập nhằm chống cựu học, truyền bá chữ Quốc ngữ, chấn hưng công thương nghiệp; Phan Châu Trinh ủng hộ và nhiều lần diễn thuyết." },
+      { year: "1908", type: "pct", badge: "Đàn áp Trung Kỳ", title: "Phong trào chống thuế ở Trung Kỳ & Đày Côn Đảo", desc: "Pháp đàn áp phong trào chống thuế, bắt đày Phan Châu Trinh, Trần Quý Cáp, Huỳnh Thúc Kháng ra Côn Đảo." },
+      { year: "1911", type: "pct", badge: "Phan Châu Trinh", title: "Giam lỏng ở Mỹ Tho rồi sang Pháp", desc: "Phan Châu Trinh được đưa về giam lỏng ở Mỹ Tho rồi sang Pháp tiếp tục lãnh đạo phong trào yêu nước." },
+      { year: "1912", type: "pbc", badge: "Phan Bội Châu", title: "Thành lập Việt Nam Quang phục hội", desc: "Sau Cách mạng Tân Hợi (TQ), giải tán Duy Tân hội lập VN Quang phục hội theo chính thể Dân chủ cộng hòa. Về sau chịu ảnh hưởng Tôn Trung Sơn và CMT10 Nga nhưng bị bắt đưa về nước." },
+      { year: "1925 – 1926", type: "pct", badge: "Chặng cuối", title: "Phan Châu Trinh về nước (1925) và mất tại Sài Gòn (1926)", desc: "Cả hai con đường dân chủ tư sản để lại bài học quý giá giúp Nguyễn Ái Quốc nhận ra sự bế tắc và tìm thấy con đường cách mạng vô sản." }
+    ];
+
+    document.getElementById("timeline-list").innerHTML = timelineData.map(it => `
+      <div class="tl-item">
+        <div><span class="tl-year">${it.year}</span><span class="tl-badge ${it.type}">${it.badge}</span></div>
+        <h3 style="font-size:1.01rem; margin:4px 0 5px; color:#fff;">${it.title}</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted);">${it.desc}</p>
+      </div>
+    `).join("");
+
+    /* 4. FLASHCARDS (16) */
+    const fcBase = [
+      { cat: "I. Bối cảnh", q: "Ba nguyên nhân tạo nên sự chuyển biến từ tư tưởng phong kiến sang dân chủ tư sản đầu thế kỷ XX?", a: "1. <strong>Khủng hoảng đường lối</strong> sau thất bại Cần Vương &amp; Yên Thế.<br>2. <strong>Khai thác thuộc địa</strong> của Pháp làm nảy sinh công nhân, tư sản, tiểu tư sản.<br>3. <strong>Tác động bên ngoài:</strong> Cải cách Mậu Tuất (1898) ở TQ, Duy Tân Nhật Bản, Tân thư &amp; Tân văn." },
+      { cat: "II.1 Phan Bội Châu", q: "Tư tưởng chủ đạo và lý do Phan Bội Châu chọn cầu viện Nhật Bản?", a: "Chủ trương <strong>bạo động vũ trang toàn quốc</strong>, kết hợp cải cách KT–VH–TT và <strong>xuất dương cầu ngoại viện</strong>. Chọn Nhật Bản vì là nước châu Á <strong>\"đồng chủng, đồng văn\"</strong>, muốn xây dựng Việt Nam theo mô hình <strong>quân chủ lập hiến</strong> của Nhật." },
+      { cat: "II.1 Duy Tân hội (1904)", q: "Ai sáng lập, ai làm hội chủ và 3 mục tiêu cốt lõi của Duy Tân hội (1904)?", a: "<strong>Phan Bội Châu, Nguyễn Hàm</strong> và đồng chí lập năm <strong>1904</strong>, tìm <strong>Cường Để</strong> làm hội chủ.<br><strong>3 mục tiêu:</strong> (1) Thu phục nhân tâm, (2) Góp nhiều tiền của, (3) Mua sắm vũ khí chuẩn bị nổi dậy toàn dân." },
+      { cat: "II.1 Phong trào Đông Du", q: "Nhân vật nào khuyên Phan Bội Châu chuyển từ 'cầu viện' sang 'cầu học' năm 1905?", a: "Nhà tư tưởng Trung Quốc <strong>Lương Khải Siêu</strong> (cùng chính khách Nhật) khuyên tạm gác cầu viện để <strong>cầu học đào tạo nhân tài, bồi đắp thực lực quốc gia</strong> trước → khởi phát phong trào <strong>Đông Du (1905–1908)</strong>." },
+      { cat: "II.1 Phong trào Đông Du", q: "Quy mô và kết cục của phong trào Đông Du (1905 – 1908)?", a: "Mở rộng cả 3 miền Bắc – Trung – Nam, đưa khoảng <strong>200 thanh niên</strong> sang Nhật du học.<br>Cuối năm <strong>1908</strong>, Pháp câu kết chính quyền Nhật phá hoại; Phan Bội Châu và Cường Để bị trục xuất, sang hoạt động tại <strong>Trung Quốc</strong>." },
+      { cat: "II.1 VN Quang phục hội", q: "Bối cảnh ra đời và bước chuyển mục tiêu thể chế của Việt Nam Quang phục hội (1912)?", a: "Sau <strong>Cách mạng Tân Hợi</strong> (Trung Quốc), Phan Bội Châu giải tán Duy Tân hội, lập <strong>Việt Nam Quang phục hội (1912)</strong> → chuyển mục tiêu từ <strong>Quân chủ lập hiến</strong> sang <strong>Dân chủ cộng hòa</strong>." },
+      { cat: "II.1 Chuyển biến sau này", q: "Về sau Phan Bội Châu chịu tác động từ những luồng tư tưởng mới nào?", a: "Chịu tác động của tư tưởng <strong>Tôn Trung Sơn</strong> và <strong>Cách mạng tháng Mười Nga</strong>, có chuyển biến nhận thức và dự định cải tổ tổ chức cách mạng nhưng bị bắt đưa về nước." },
+      { cat: "II.2 Phan Châu Trinh", q: "Khẩu hiệu đối ngoại và quan điểm của Phan Châu Trinh về bạo động & cầu viện?", a: "• Khẩu hiệu: <strong>\"Ỷ Pháp cầu tiến bộ\"</strong> (dựa vào chính quyền Pháp để tiến hành duy tân).<br>• Lên án bạo động &amp; cầu viện: <strong>\"Bất bạo động, bạo động tắc tử, bất vọng ngoại, vọng ngoại giả ngu\"</strong>." },
+      { cat: "II.2 Tư tưởng Dân quyền", q: "Phan Châu Trinh kế thừa ai và đóng góp tư tưởng nổi trội nhất của ông là gì?", a: "Kế thừa tư tưởng canh tân nửa sau TK XIX của <strong>Nguyễn Trường Tộ, Nguyễn Lộ Trạch</strong>. Đóng góp nổi trội: công khai truyền bá <strong>tư tưởng dân chủ</strong> với cốt lõi là <strong>dân quyền</strong>, quyết liệt bài trừ chế độ quân chủ phong kiến." },
+      { cat: "II.2 Phương châm", q: "Ba trụ cột trong phương châm hành động cứu nước của Phan Châu Trinh là gì?", a: "<strong>\"Khai dân trí, chấn dân khí, hậu dân sinh\"</strong> — vì ông xác định việc cứu nước tùy thuộc vào sự giác ngộ của người dân." },
+      { cat: "II.2 Duy Tân Trung Kỳ", q: "Ai cùng Phan Châu Trinh vận động phong trào Duy Tân (1905 – 1908) ở Trung Kỳ và bằng hình thức nào?", a: "Cùng <strong>Trần Quý Cáp, Huỳnh Thúc Kháng</strong> đi từ <strong>Quảng Nam đến Bình Thuận</strong>: lập hội buôn, mở cơ sở sản xuất, mở trường dạy chữ Quốc ngữ, xây dựng lối sống mới, đấu tranh bằng hình thức <strong>đưa dân nguyện</strong>." },
+      { cat: "II.2 Đông Kinh Nghĩa thục", q: "Ai thành lập Đông Kinh Nghĩa thục, vào thời gian nào và với mục đích gì?", a: "Do <strong>Lương Văn Can</strong> và các nhà nho tiến bộ thành lập tháng <strong>3/1907</strong> nhằm <strong>chống cựu học, truyền bá chữ Quốc ngữ và chấn hưng công thương nghiệp</strong>. Phan Châu Trinh nhiệt tình ủng hộ và nhiều lần diễn thuyết tại đây." },
+      { cat: "II.2 Chặng cuối PCT", q: "Các mốc năm cuối đời quan trọng của Phan Châu Trinh (1908 – 1926)?", a: "• <strong>1908:</strong> Phong trào chống thuế Trung Kỳ → Pháp bắt đày PCT, Trần Quý Cáp, Huỳnh Thúc Kháng ra <strong>Côn Đảo</strong>.<br>• <strong>1911:</strong> Giam lỏng ở Mỹ Tho rồi sang <strong>Pháp</strong>.<br>• <strong>1925:</strong> Về nước • <strong>1926:</strong> Mất tại Sài Gòn." },
+      { cat: "III. Đối chiếu", q: "Điểm khác biệt cốt lõi nhất giữa Phan Bội Châu và Phan Châu Trinh?", a: "• <strong>Phương pháp:</strong> Bạo động vũ trang &amp; cầu ngoại viện (PBC) ↔ Cải cách ôn hòa, bất bạo động (PCT).<br>• <strong>Chỗ dựa:</strong> Nhật Bản (PBC) ↔ Chính quyền Pháp \"ỷ Pháp cầu tiến bộ\" (PCT).<br>• <strong>Thể chế:</strong> Quân chủ lập hiến → Dân chủ cộng hòa (PBC) ↔ Đả kích quân chủ, đề cao dân quyền (PCT)." },
+      { cat: "IV. Ý nghĩa & Hạn chế", q: "Những hạn chế cốt lõi khiến cả hai xu hướng đầu thế kỷ XX đều thất bại?", a: "• Chưa nhận thức đúng đắn, toàn diện về <strong>bản chất kẻ thù</strong> thời đế quốc chủ nghĩa.<br>• Chưa xác định đầy đủ nhiệm vụ giải phóng dân tộc; <strong>thiếu cương lĩnh, chương trình hành động chung chặt chẽ</strong>.<br>• Lực lượng cơ bản là <strong>nông dân chưa được huy động triệt để và có tổ chức</strong>." },
+      { cat: "IV. Bài học lịch sử", q: "Hai phong trào để lại bài học gì cho thế hệ cách mạng tiếp nối (Nguyễn Ái Quốc)?", a: "Nguyễn Ái Quốc khâm phục tinh thần yêu nước của các bậc tiền bối nhưng nhận thấy <strong>sự bế tắc của cả hai con đường</strong> (cầu Nhật hay ỷ Pháp), từ đó đi tìm và lựa chọn <strong>con đường cách mạng vô sản</strong>." }
+    ];
+
+    let fcDeck = fcBase.map((c, i) => ({ ...c, id: i })), fcIdx = 0;
+    const mastered = new Set();
+    const fcCard = document.getElementById("fc-card");
+    function renderFC() {
+      const c = fcDeck[fcIdx];
+      fcCard.classList.remove("flipped");
+      document.getElementById("fc-cat").textContent = c.cat;
+      document.getElementById("fc-question").innerHTML = c.q;
+      document.getElementById("fc-answer").innerHTML = c.a;
+      document.getElementById("fc-counter").textContent = `Thẻ ${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-mastered").textContent = `Đã thuộc: ${mastered.size} / ${fcDeck.length}`;
+      document.getElementById("fc-mark").textContent = mastered.has(c.id) ? "💚 Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+    }
+    document.getElementById("fc-scene").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-flip").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-prev").onclick = () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-next").onclick = () => { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-mark").onclick = () => { const id = fcDeck[fcIdx].id; mastered.has(id) ? mastered.delete(id) : mastered.add(id); renderFC(); };
+    document.getElementById("fc-shuffle").onclick = () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFC(); };
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
+      if (e.code === "Space") { e.preventDefault(); fcCard.classList.toggle("flipped"); }
+      if (e.code === "ArrowRight") { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); }
+      if (e.code === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); }
+    });
+    renderFC();
+
+    /* 5. QUIZ (15 QUESTIONS) */
+    const quizData = [
+      { q: "Yếu tố bên ngoài nào góp phần đưa tư tưởng dân chủ tư sản vào giới sĩ phu Việt Nam đầu thế kỷ XX?", opts: ["Cải cách năm Mậu Tuất (1898) ở Trung Quốc, tấm gương Duy Tân Nhật Bản và Tân thư, Tân văn", "Phong trào Cần Vương và khởi nghĩa nông dân Yên Thế", "Chương trình khai thác thuộc địa của Pháp", "Hiệp ước Nhâm Tuất và Giáp Tuất"], ans: 0, exp: "Cải cách Mậu Tuất (1898) ở Trung Quốc, Duy Tân thành công của Nhật Bản cùng Tân thư, Tân văn đã tác động mạnh tới sĩ phu tiến bộ." },
+      { q: "Chương trình khai thác thuộc địa của Pháp đầu thế kỷ XX đã làm nảy sinh những giai tầng xã hội mới nào?", opts: ["Địa chủ và nông dân", "Công nhân, tư sản và tiểu tư sản", "Quý tộc và nô tì", "Nho sĩ và thương nhân"], ans: 1, exp: "Khai thác thuộc địa làm nảy sinh các giai tầng mới: công nhân, tư sản và tiểu tư sản." },
+      { q: "Khi thành lập Duy Tân hội (1904), Phan Bội Châu, Nguyễn Hàm và các đồng chí đã tìm ai làm hội chủ?", opts: ["Vua Hàm Nghi", "Cường Để", "Lương Văn Can", "Huỳnh Thúc Kháng"], ans: 1, exp: "Phan Bội Châu, Nguyễn Hàm cùng đồng chí tìm Cường Để làm hội chủ khi lập Duy Tân hội năm 1904." },
+      { q: "Ba mục tiêu cốt lõi của Duy Tân hội (1904) là gì?", opts: ["Khai dân trí, chấn dân khí, hậu dân sinh", "Thu phục nhân tâm, góp nhiều tiền của và mua sắm vũ khí", "Lập hội buôn, mở trường học và đưa dân nguyện", "Bất bạo động, bất vọng ngoại và ỷ Pháp cầu tiến bộ"], ans: 1, exp: "Duy Tân hội đề ra 3 mục tiêu: thu phục nhân tâm, góp nhiều tiền của và mua sắm vũ khí chuẩn bị nổi dậy toàn dân." },
+      { q: "Khi Phan Bội Châu sang Nhật năm 1905, nhà tư tưởng nào đã khuyên ông tạm gác cầu viện để chuyển sang cầu học?", opts: ["Tôn Trung Sơn", "Lương Khải Siêu", "Nguyễn Trường Tộ", "Lương Văn Can"], ans: 1, exp: "Chính khách Nhật và nhà tư tưởng Lương Khải Siêu khuyên tạm gác cầu viện, chuyển sang cầu học đào tạo nhân tài → phát động phong trào Đông Du." },
+      { q: "Phong trào Đông Du (1905 – 1908) đã đưa khoảng bao nhiêu thanh niên cả 3 miền sang Nhật du học?", opts: ["Khoảng 50 thanh niên", "Khoảng 200 thanh niên", "Khoảng 500 thanh niên", "Khoảng 1.000 thanh niên"], ans: 1, exp: "Từ 1905 đến 1908, phong trào Đông Du đưa khoảng 200 thanh niên 3 miền sang Nhật trước khi bị Pháp – Nhật câu kết phá hoại cuối năm 1908." },
+      { q: "Năm 1912, sau sự kiện nào Phan Bội Châu giải tán Duy Tân hội để lập Việt Nam Quang phục hội theo chính thể Dân chủ cộng hòa?", opts: ["Cuộc cải cách năm Mậu Tuất (1898)", "Cách mạng Tân Hợi ở Trung Quốc", "Cách mạng tháng Mười Nga (1917)", "Phong trào chống thuế ở Trung Kỳ (1908)"], ans: 1, exp: "Sau Cách mạng Tân Hợi ở Trung Quốc, năm 1912 Phan Bội Châu lập Việt Nam Quang phục hội hướng tới chính thể Dân chủ cộng hòa." },
+      { q: "Khẩu hiệu \"ỷ Pháp cầu tiến bộ\" và phương châm \"bất bạo động, bạo động tắc tử, bất vọng ngoại, vọng ngoại giả ngu\" là của ai?", opts: ["Phan Bội Châu", "Phan Châu Trinh", "Lương Văn Can", "Huỳnh Thúc Kháng"], ans: 1, exp: "Đó là tư tưởng chủ đạo của Phan Châu Trinh — đại diện xu hướng cải cách (Duy tân)." },
+      { q: "Trong tư tưởng canh tân, Phan Châu Trinh đã kế thừa những nhà cải cách nào ở nửa sau thế kỷ XIX?", opts: ["Hồ Quý Ly và Hồ Nguyên Trừng", "Nguyễn Trường Tộ và Nguyễn Lộ Trạch", "Trương Định và Nguyễn Trung Trực", "Phan Thanh Giản và Lâm Duy Hiệp"], ans: 1, exp: "Phan Châu Trinh kế thừa tư tưởng canh tân nửa sau thế kỷ XIX của Nguyễn Trường Tộ và Nguyễn Lộ Trạch." },
+      { q: "Phương châm hành động cứu nước nổi tiếng của Phan Châu Trinh là:", opts: ["Đồng chủng, đồng văn", "Khai dân trí, chấn dân khí, hậu dân sinh", "Vườn không nhà trống", "Bạo động vũ trang kết hợp cầu viện"], ans: 1, exp: "Phan Châu Trinh xác định cứu nước tùy thuộc sự giác ngộ của dân nên phải thực hiện 'khai dân trí, chấn dân khí, hậu dân sinh'." },
+      { q: "Hai người đồng hành tiêu biểu cùng Phan Châu Trinh vận động phong trào Duy Tân (1905 – 1908) từ Quảng Nam đến Bình Thuận là:", opts: ["Nguyễn Hàm và Cường Để", "Trần Quý Cáp và Huỳnh Thúc Kháng", "Lương Văn Can và Nguyễn Trường Tộ", "Lương Khải Siêu và Tôn Trung Sơn"], ans: 1, exp: "Phan Châu Trinh cùng Trần Quý Cáp, Huỳnh Thúc Kháng vận động Duy Tân ở Trung Kỳ và sau đó cùng bị Pháp đày ra Côn Đảo năm 1908." },
+      { q: "Trường Đông Kinh Nghĩa thục được thành lập vào thời gian nào và do ai đứng đầu cùng các nhà nho tiến bộ?", opts: ["Tháng 3/1907 — do Lương Văn Can và các nhà nho tiến bộ thành lập", "Năm 1904 — do Cường Để thành lập", "Năm 1908 — do Phan Bội Châu thành lập", "Năm 1912 — do Phan Châu Trinh thành lập tại Sài Gòn"], ans: 0, exp: "Đông Kinh Nghĩa thục thành lập tháng 3/1907 do Lương Văn Can và các nhà nho tiến bộ lập; Phan Châu Trinh ủng hộ và nhiều lần diễn thuyết." },
+      { q: "Đóng góp chung lớn nhất của hai xu hướng Phan Bội Châu và Phan Châu Trinh đối với lịch sử cách mạng Việt Nam là:", opts: ["Lật đổ thành công ách đô hộ của thực dân Pháp", "Chuyển phong trào yêu nước sang phạm trù cách mạng dân chủ tư sản, gắn độc lập dân tộc với thay đổi thể chế xã hội", "Xây dựng thành công khối liên minh công – nông vững chắc", "Thành lập Đảng Cộng sản đầu tiên ở Đông Dương"], ans: 1, exp: "Cả hai phong trào tạo bước chuyển hệ tư tưởng sang phạm trù cách mạng dân chủ tư sản trên phạm vi toàn quốc." },
+      { q: "Một trong những hạn chế chung cốt lõi về lực lượng khiến cả hai xu hướng đầu thế kỷ XX thất bại là:", opts: ["Không có sự tham gia của giới sĩ phu Nho học", "Lực lượng cơ bản là nông dân vẫn chưa được huy động triệt để và có tổ chức", "Chỉ diễn ra duy nhất ở miền Nam", "Không sử dụng bất kỳ hình thức văn hóa – giáo dục nào"], ans: 1, exp: "Bên cạnh việc chưa nhận rõ bản chất kẻ thù và thiếu cương lĩnh chặt chẽ, lực lượng cơ bản là nông dân chưa được huy động triệt để và có tổ chức." },
+      { q: "Thế hệ cách mạng tiếp nối (điển hình là Nguyễn Ái Quốc) đã rút ra bài học gì từ sự thất bại của hai cụ Phan?", opts: ["Tiếp tục cầu viện Nhật Bản mạnh mẽ hơn nữa", "Khôi phục lại ngọn cờ Cần Vương phong kiến", "Khâm phục tinh thần tiền bối nhưng nhận thấy sự bế tắc của cả hai con đường để tìm ra con đường cách mạng vô sản", "Chờ đợi chính quyền thực dân Pháp tự trao trả độc lập"], ans: 2, exp: "Nguyễn Ái Quốc khâm phục tinh thần các bậc tiền bối nhưng thấy rõ sự bế tắc của cả hai xu hướng, từ đó tìm ra con đường cách mạng vô sản." }
+    ];
+
+    let curQuiz = [], score = 0;
+    function renderQuiz(shuffle = false) {
+      curQuiz = shuffle ? [...quizData].sort(() => Math.random() - 0.5) : [...quizData];
+      score = 0;
+      document.getElementById("quiz-score").textContent = `Điểm: 0 / ${curQuiz.length}`;
+      const wrap = document.getElementById("quiz-container");
+      wrap.innerHTML = "";
+      curQuiz.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-text">Câu ${idx + 1}. ${item.q}</div>
+          <div class="q-options">${item.opts.map((o, oi) => `<button class="q-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${o}</button>`).join("")}</div>
+          <div class="q-explain">💡 ${item.exp}</div>
+        `;
+        const btns = card.querySelectorAll(".q-opt"), exp = card.querySelector(".q-explain");
+        btns.forEach(b => b.addEventListener("click", () => {
+          btns.forEach(x => x.disabled = true);
+          if (Number(b.dataset.oi) === item.ans) {
+            b.classList.add("correct"); score++;
+            document.getElementById("quiz-score").textContent = `Điểm: ${score} / ${curQuiz.length}`;
+          } else {
+            b.classList.add("wrong"); btns[item.ans].classList.add("correct");
+          }
+          exp.classList.add("show");
+        }));
+        wrap.appendChild(card);
+      });
+    }
+    document.getElementById("quiz-reset").onclick = () => renderQuiz(true);
+    renderQuiz(false);
+
+    /* 6. ESSAY OUTLINES */
+    const essayTopics = [
+      {
+        short: "Toàn bộ Câu 5",
+        title: "Đề tổng hợp: Trình bày, so sánh và đánh giá phong trào yêu nước của Phan Bội Châu và Phan Châu Trinh đầu thế kỷ XX",
+        open: "Nêu bối cảnh chuyển giao tư tưởng đầu thế kỷ XX: sau thất bại Cần Vương & Yên Thế, ngọn cờ phong kiến chấm dứt → khủng hoảng đường lối. Khai thác thuộc địa tạo giai tầng mới (công nhân, tư sản, tiểu tư sản) + tác động cải cách Mậu Tuất (1898), Duy Tân Nhật Bản, Tân thư, Tân văn → sĩ phu tiếp nhận tư tưởng dân chủ tư sản, hình thành 2 xu hướng tiêu biểu của PBC và PCT.",
+        points: [
+          "1. Phan Bội Châu (1867–1940) — Xu hướng bạo động: Bạo động vũ trang toàn quốc + cải cách KT-VH-TT + xuất dương cầu viện Nhật ('đồng chủng, đồng văn', mô hình quân chủ lập hiến). Duy Tân hội (1904, Nguyễn Hàm, Cường Để làm hội chủ; 3 mục tiêu: nhân tâm, tiền của, vũ khí) → Đông Du (1905–1908, lời khuyên cầu học của Lương Khải Siêu, ~200 thanh niên 3 miền, cuối 1908 Pháp–Nhật phá hoại) → Việt Nam Quang phục hội (1912, sau CM Tân Hợi, chuyển sang Dân chủ cộng hòa; sau chịu ảnh hưởng Tôn Trung Sơn & CMT10 Nga nhưng bị bắt).",
+          "2. Phan Châu Trinh (1872–1926) — Xu hướng cải cách (Duy tân): 'Ỷ Pháp cầu tiến bộ', lên án bạo động & cầu viện ('bất bạo động, bạo động tắc tử...'). Kế thừa Nguyễn Trường Tộ, Nguyễn Lộ Trạch; đề cao dân chủ, dân quyền, bài trừ quân chủ phong kiến. Phương châm: 'khai dân trí, chấn dân khí, hậu dân sinh'. Phong trào Duy Tân Trung Kỳ (1905–1908, cùng Trần Quý Cáp, Huỳnh Thúc Kháng từ Quảng Nam đến Bình Thuận), ủng hộ & diễn thuyết tại Đông Kinh Nghĩa thục (3/1907, Lương Văn Can). 1908 phong trào chống thuế Trung Kỳ → bị đày Côn Đảo → 1911 Mỹ Tho rồi sang Pháp → 1925 về nước, 1926 mất tại Sài Gòn.",
+          "3. Đối chiếu điểm gặp gỡ & khác biệt: Gặp gỡ (yêu nước, tiếp thu Tân thư, mở mang dân trí) ↔ Khác biệt ở 4 tiêu chí: Phương pháp, Chỗ dựa/Đối ngoại, Mục tiêu thể chế, Tổ chức & Phong trào.",
+          "4. Đánh giá chung: (+) Bước chuyển sang cách mạng dân chủ tư sản, phạm vi toàn quốc, hình thức phong phú. (–) Chưa nhận rõ bản chất kẻ thù đế quốc, chưa đủ nhiệm vụ GPDT, thiếu cương lĩnh chung chặt chẽ, chưa huy động triệt để nông dân. (★) Bài học giúp Nguyễn Ái Quốc thấy rõ sự bế tắc để tìm ra con đường cách mạng vô sản."
+        ],
+        close: "Khẳng định dù thất bại, hai cụ Phan là những ngọn cờ tiên phong mở ra bước chuyển tư tưởng lớn đầu thế kỷ XX và đặt tiền đề lịch sử cho bước ngoặt cách mạng vô sản về sau."
+      },
+      {
+        short: "1. Phan Bội Châu",
+        title: "Đề nhánh 1: Phân tích con đường cứu nước theo xu hướng bạo động của Phan Bội Châu (1867 – 1940)",
+        open: "Đặt Phan Bội Châu trong bối cảnh khủng hoảng đường lối đầu thế kỷ XX, là đại diện tiêu biểu nhất cho xu hướng bạo động vũ trang và cầu ngoại viện theo hệ tư tưởng dân chủ tư sản.",
+        points: [
+          "Tư tưởng chủ đạo: Bạo động vũ trang toàn quốc, kết hợp cải cách kinh tế – văn hóa – tư tưởng và xuất dương cầu ngoại viện (Nhật Bản 'đồng chủng, đồng văn', mô hình quân chủ lập hiến).",
+          "Duy Tân hội (1904): Cùng Nguyễn Hàm và đồng chí tìm Cường Để làm hội chủ; 3 mục tiêu cốt lõi: thu phục nhân tâm, góp nhiều tiền của, mua sắm vũ khí chuẩn bị nổi dậy toàn dân.",
+          "Phong trào Đông Du (1905–1908): 1905 sang Nhật cầu viện → nghe Lương Khải Siêu khuyên chuyển sang cầu học bồi đắp thực lực → đưa ~200 thanh niên 3 miền sang Nhật → cuối 1908 Pháp câu kết Nhật phá hoại, trục xuất PBC & Cường Để sang Trung Quốc.",
+          "Việt Nam Quang phục hội (1912): Sau Cách mạng Tân Hợi (TQ), giải tán Duy Tân hội lập VN Quang phục hội theo chính thể Dân chủ cộng hòa; về sau chịu tác động Tôn Trung Sơn & CMT10 Nga nhưng bị bắt đưa về nước."
+        ],
+        close: "Đánh giá: Tinh thần yêu nước mãnh liệt, tư duy liên tục vận động tiến bộ (Quân chủ lập hiến → Dân chủ cộng hòa), nhưng bế tắc vì dựa vào đế quốc Nhật và chưa huy động có tổ chức lực lượng nông dân."
+      },
+      {
+        short: "2. Phan Châu Trinh",
+        title: "Đề nhánh 2: Phân tích con đường cứu nước theo xu hướng cải cách (Duy tân) của Phan Châu Trinh (1872 – 1926)",
+        open: "Giới thiệu Phan Châu Trinh là đại diện xuất sắc cho xu hướng cải cách ôn hòa, đề cao dân chủ, dân quyền và bài trừ chế độ phong kiến đầu thế kỷ XX.",
+        points: [
+          "Tư tưởng chủ đạo: Cải cách duy tân với khẩu hiệu 'ỷ Pháp cầu tiến bộ'; phản đối quyết liệt bạo động & cầu ngoại viện ('bất bạo động, bạo động tắc tử, bất vọng ngoại, vọng ngoại giả ngu').",
+          "Đề cao dân chủ, dân quyền & bài trừ phong kiến: Kế thừa Nguyễn Trường Tộ, Nguyễn Lộ Trạch; coi phong kiến là thủ phạm làm đất nước lụn bại (dẫn câu nói nổi tiếng về nền quân chủ); vạch trần chính phủ bảo hộ dung túng quan lại hà hiếp dân.",
+          "Phương châm: 'Khai dân trí, chấn dân khí, hậu dân sinh'.",
+          "Hoạt động thực tiễn: Phong trào Duy Tân Trung Kỳ (1905–1908, cùng Trần Quý Cáp, Huỳnh Thúc Kháng từ Quảng Nam đến Bình Thuận: lập hội buôn, mở sản xuất, trường dạy chữ Quốc ngữ, lối sống mới, đưa dân nguyện); ủng hộ & diễn thuyết tại Đông Kinh Nghĩa thục (3/1907, Lương Văn Can).",
+          "Diễn biến cuối: 1908 chống thuế Trung Kỳ → bị đày Côn Đảo → 1911 giam lỏng Mỹ Tho rồi sang Pháp → 1925 về nước, 1926 mất ở Sài Gòn."
+        ],
+        close: "Đánh giá: Đóng góp tư tưởng dân quyền hết sức tiến bộ, nhưng bế tắc do ảo tưởng dựa vào chính quyền thực dân Pháp để thực hiện cải cách."
+      },
+      {
+        short: "3. So sánh & Bài học",
+        title: "Đề nhánh 3: So sánh hai xu hướng PBC – PCT và lý giải nguyên nhân thất bại, bài học lịch sử",
+        open: "Khẳng định dù cùng xuất phát từ lòng yêu nước và hệ tư tưởng dân chủ tư sản, hai cụ Phan đi hai con đường đối lập nhưng đều gặp chung kết cục bế tắc.",
+        points: [
+          "Điểm gặp gỡ: Mục tiêu cứu nước, bước chuyển sang dân chủ tư sản, tiếp thu Tân thư/Tân văn, coi trọng mở mang dân trí và chấn hưng kinh tế – văn hóa.",
+          "Điểm khác biệt (4 tiêu chí): (1) Phương pháp (bạo động vũ trang vs cải cách ôn hòa 'bất bạo động'); (2) Chỗ dựa/Đối ngoại (cầu Nhật/TQ vs 'ỷ Pháp cầu tiến bộ'); (3) Thể chế (Quân chủ lập hiến → Dân chủ cộng hòa vs đả kích quân chủ, đề cao dân quyền); (4) Tổ chức & Phong trào (Duy Tân hội, Đông Du, Quang phục hội vs Duy Tân Trung Kỳ, Đông Kinh Nghĩa thục).",
+          "Nguyên nhân thất bại chung: Chưa nhận rõ bản chất kẻ thù thời đế quốc chủ nghĩa (PBC trông cậy Nhật, PCT ỷ Pháp); chưa xác định đủ nhiệm vụ GPDT; thiếu cương lĩnh chung chặt chẽ; chưa huy động triệt để lực lượng nông dân.",
+          "Bài học lịch sử: Gợi mở sâu sắc cho Nguyễn Ái Quốc — khâm phục tiền bối nhưng nhận rõ sự bế tắc của cả hai con đường để tìm ra con đường cách mạng vô sản."
+        ],
+        close: "Kết luận: Sự thất bại của hai xu hướng là bước thử nghiệm lịch sử cần thiết, chứng minh yêu cầu khách quan phải tìm một hệ tư tưởng và đường lối cứu nước mới triệt để hơn."
+      }
+    ];
+
+    const pillsEl = document.getElementById("stage-pills"), outEl = document.getElementById("essay-output");
+    let activeEssay = 0;
+    function renderEssay(idx) {
+      activeEssay = idx;
+      const t = essayTopics[idx];
+      pillsEl.innerHTML = essayTopics.map((s, i) => `<button class="stage-btn ${i === idx ? "active" : ""}" data-i="${i}">${s.short}</button>`).join("");
+      pillsEl.querySelectorAll(".stage-btn").forEach(b => b.onclick = () => renderEssay(Number(b.dataset.i)));
+      outEl.innerHTML = `
+        <h3 style="color:#fff; font-size:1.12rem; margin-bottom:14px;">${t.title}</h3>
+        <div class="essay-step"><h4>1. Mở bài</h4><p>${t.open}</p></div>
+        <div class="essay-step"><h4>2. Triển khai luận điểm &amp; dẫn chứng ăn điểm</h4><ul class="study-list" style="margin-top:6px;">${t.points.map(p => `<li>${p}</li>`).join("")}</ul></div>
+        <div class="essay-step"><h4>3. Kết bài / Tiểu kết</h4><p style="color:#a7f3d0;">✦ ${t.close}</p></div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Làm rõ bước chuyển: Phong kiến → Dân chủ tư sản</label>
+          <label class="check-item"><input type="checkbox" /> Nêu đủ tổ chức &amp; mốc năm (1904, 1905–1908, 1907, 1912)</label>
+          <label class="check-item"><input type="checkbox" /> Chỉ ra rõ điểm gặp gỡ &amp; 4 điểm khác biệt PBC vs PCT</label>
+          <label class="check-item"><input type="checkbox" /> Lý giải nguyên nhân bế tắc &amp; bài học tới Nguyễn Ái Quốc</label>
+        </div>
+      `;
+    }
+    document.getElementById("random-stage-btn").onclick = () => {
+      let n = Math.floor(Math.random() * essayTopics.length);
+      if (n === activeEssay) n = (n + 1) % essayTopics.length;
+      renderEssay(n);
+    };
+    renderEssay(0);
+  </script>
+</body>
+</html>

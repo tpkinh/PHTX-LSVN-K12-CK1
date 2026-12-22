@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Việt Nam — Câu 4.2: Nhà Nguyễn Đầu Hàng Hay Kháng Chiến?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-card: rgba(13, 19, 42, 0.74);
+      --border: rgba(148, 163, 255, 0.22);
+      --border-glow: rgba(99, 179, 255, 0.55);
+      --text-main: #eef2ff;
+      --text-muted: #a5b4cf;
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius: 16px;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 15%, rgba(88, 28, 135, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 25%, rgba(14, 116, 144, 0.28), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 90%, rgba(49, 46, 129, 0.34), transparent 75%),
+        radial-gradient(circle at 75% 75%, rgba(217, 119, 6, 0.12), transparent 55%);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 34px 24px 26px;
+      background: linear-gradient(145deg, rgba(17, 24, 54, 0.82), rgba(30, 20, 62, 0.68));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold), var(--accent-violet), transparent);
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.48rem, 3.2vw, 2.35rem);
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fff 0%, #bae6fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      font-size: 0.83rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #e0f2fe;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(7, 11, 28, 0.84);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(148, 163, 255, 0.2);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font: 600 0.9rem inherit;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.32));
+      color: #fff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-panel { display: none; animation: fadeUp 0.35s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Toolbar */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+    }
+    .pill-gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+    .pill-rose { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.4); color: #fecdd3; }
+    .pill-green { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+
+    .study-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 52, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      font: 600 0.88rem inherit;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.65);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.2); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border-color: rgba(186, 230, 253, 0.45); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(253, 224, 71, 0.45); }
+    .btn.active-toggle { background: linear-gradient(135deg, #059669, #0d9488); border-color: #6ee7b7; }
+
+    /* Keyword Masking */
+    .kw {
+      color: #fde68a;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    body.mask-mode .kw:not(.revealed) {
+      color: transparent !important;
+      background: rgba(99, 102, 241, 0.34);
+      border: 1px dashed rgba(165, 180, 252, 0.68);
+      user-select: none;
+    }
+    body.mask-mode .kw:not(.revealed):hover { background: rgba(56, 189, 248, 0.38); }
+    body.mask-mode .kw.revealed {
+      background: rgba(52, 211, 153, 0.2);
+      color: #6ee7b7;
+      border-bottom: 1px solid #34d399;
+    }
+
+    /* Sub-boxes & Lists */
+    .sub-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 255, 0.16);
+    }
+    .sub-title { font-weight: 700; color: var(--accent-cyan); margin-bottom: 10px; font-size: 1.02rem; }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.09);
+      border-left: 3px solid var(--accent-gold);
+      font-size: 0.94rem;
+    }
+
+    .study-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .study-list > li { position: relative; padding-left: 20px; }
+    .study-list > li::before { content: "✦"; position: absolute; left: 0; top: 1px; color: var(--accent-cyan); font-size: 0.85rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; min-width: 700px; }
+    thead { background: rgba(56, 189, 248, 0.14); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(148, 163, 255, 0.14); vertical-align: top; }
+    th { color: #bae6fd; font-weight: 700; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+
+    .tag-nature {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-fight { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .tag-surrender { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.45); }
+    .tag-step { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+
+    /* Visual Tab Grids */
+    .five-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .mistake-card {
+      padding: 15px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(35, 22, 56, 0.8), rgba(20, 26, 58, 0.82));
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+    .mistake-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .dual-box {
+      padding: 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+    .dual-fight { background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(52, 211, 153, 0.38); }
+    .dual-surrender { background: rgba(244, 63, 94, 0.09); border: 1px solid rgba(251, 113, 133, 0.38); }
+    .dual-sub { background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.38); }
+    .dual-obj { background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.38); }
+
+    .dual-heading {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Flashcards 3D */
+    .fc-container { max-width: 740px; margin: 0 auto; }
+    .fc-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.92rem; color: var(--text-muted); }
+    .fc-scene { perspective: 1200px; height: 340px; cursor: pointer; margin-bottom: 18px; }
+    .fc-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .fc-front { background: linear-gradient(145deg, rgba(20, 30, 70, 0.92), rgba(40, 22, 78, 0.88)); }
+    .fc-back { background: linear-gradient(145deg, rgba(12, 42, 62, 0.94), rgba(22, 32, 68, 0.92)); transform: rotateY(180deg); }
+    .fc-cat { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 12px; }
+    .fc-question { font-size: clamp(1.06rem, 2.4vw, 1.3rem); font-weight: 700; color: #fff; line-height: 1.45; }
+    .fc-answer { font-size: 0.96rem; color: #e2e8f0; line-height: 1.65; }
+    .fc-hint { position: absolute; bottom: 14px; font-size: 0.78rem; color: var(--text-muted); }
+    .fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Quiz */
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .score-pill { padding: 8px 16px; border-radius: 999px; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); color: #6ee7b7; font-weight: 700; }
+    .q-card { background: rgba(13, 19, 42, 0.78); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .q-text { font-weight: 700; font-size: 1.01rem; margin-bottom: 14px; color: #fff; }
+    .q-options { display: grid; gap: 9px; }
+    .q-opt {
+      text-align: left;
+      font: 400 0.94rem inherit;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 255, 0.24);
+      background: rgba(30, 41, 82, 0.45);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.14); }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.24); border-color: var(--accent-emerald); color: #d1fae5; font-weight: 600; }
+    .q-opt.wrong { background: rgba(244, 63, 94, 0.24); border-color: var(--accent-rose); color: #ffe4e6; }
+    .q-explain { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent-cyan); font-size: 0.9rem; color: #e0f2fe; display: none; }
+    .q-explain.show { display: block; }
+
+    /* Essay */
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+    .stage-btn {
+      font: 600 0.86rem inherit;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 82, 0.55);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .stage-btn.active, .stage-btn:hover { color: #fff; border-color: var(--accent-gold); background: rgba(251, 191, 36, 0.18); }
+    .essay-box { background: rgba(10, 16, 38, 0.86); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 22px; }
+    .essay-step { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed rgba(148, 163, 255, 0.2); }
+    .essay-step:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .essay-step h4 { color: var(--accent-gold); margin-bottom: 6px; font-size: 0.98rem; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+    .check-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 255, 0.18); font-size: 0.88rem; cursor: pointer; }
+    .check-item input { accent-color: var(--accent-emerald); width: 16px; height: 16px; }
+
+    .footer-note { text-align: center; color: var(--text-muted); font-size: 0.84rem; margin-top: 32px; opacity: 0.85; }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 15px 20px; }
+      .card { padding: 18px 14px; }
+      .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+      .fc-scene { height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="nebula-layer"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">✦ Ôn Thi Đại Học • Lịch Sử Việt Nam ✦</div>
+      <h1>CÂU 4.2. NHÀ NGUYỄN ĐÃ ĐẦU HÀNG GIẶC HAY KHÁNG CHIẾN CHỐNG GIẶC?</h1>
+      <p style="color: var(--text-muted); max-width: 820px; margin: 0 auto;">
+        Đánh giá toàn diện và công bằng trên hai phương diện: <strong style="color:#fda4af;">5 sai lầm chủ quan</strong> của triều đình, <strong style="color:#bae6fd;">bối cảnh khách quan thời đại</strong> và sự đan xen phức tạp giữa <strong style="color:#6ee7b7;">tổ chức kháng chiến</strong> với <strong style="color:#fde68a;">từng bước đầu hàng</strong>.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-chip">⚠️ 5 sai lầm cốt lõi</span>
+        <span class="meta-chip">🌏 Đối chiếu: Nhật Bản &amp; Xiêm</span>
+        <span class="meta-chip">⚖️ 6 sự kiện đánh giá thái độ</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Chế độ học">
+      <button class="tab-btn active" data-tab="study">📖 Học bài &amp; Che từ khóa</button>
+      <button class="tab-btn" data-tab="visual">⚖️ Sơ đồ Biện luận &amp; Cán cân</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Flashcards 3D</button>
+      <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (15 câu)</button>
+      <button class="tab-btn" data-tab="essay">🎯 Dàn ý Tự luận</button>
+    </nav>
+
+    <!-- ==================== TAB 1: HỌC BÀI ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="study-toolbar">
+        <div class="toolbar-group">
+          <button id="toggleMaskBtn" class="btn btn-primary">👁️ Bật chế độ Che từ khóa</button>
+          <button id="revealAllBtn" class="btn">✨ Hiện lại tất cả</button>
+          <button id="hideAllBtn" class="btn">🔒 Che lại tất cả</button>
+        </div>
+        <span style="font-size:0.84rem; color: var(--text-muted);">
+          Mẹo: Bật chế độ che để ôn thuộc lòng 5 sai lầm chủ quan và bảng 6 sự kiện đánh giá thái độ.
+        </span>
+      </div>
+
+      <!-- Khái quát mở đầu -->
+      <div class="card">
+        <h2 class="card-title">🌌 Mở Đầu Vấn Đề</h2>
+        <p>
+          Khi đối diện với cuộc xâm lược của thực dân phương Tây, triều đình nhà Nguyễn đã <span class="kw">thất bại hoàn toàn trong nhiệm vụ bảo vệ độc lập dân tộc</span>. Việc đánh giá nguyên nhân và mức độ trách nhiệm của triều đình cần được xem xét toàn diện trên cả <span class="kw">hai phương diện</span>: những <span class="kw">sai lầm chủ quan</span> trong đường lối cai trị cũng như ứng phó của nhà Nguyễn và <span class="kw">bối cảnh lịch sử khách quan</span> của thời đại.
+        </p>
+      </div>
+
+      <!-- Mục 1 -->
+      <div class="card">
+        <h2 class="card-title">
+          1. Triều Đình Nhà Nguyễn Chịu Trách Nhiệm Đầu Tiên Về Việc Mất Nước
+          <span class="pill pill-rose">5 sai lầm cốt lõi</span>
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 10px;">
+          Xét về trách nhiệm lịch sử, triều đình nhà Nguyễn là lực lượng cầm quyền trực tiếp để mất nước vào tay thực dân Pháp. Các nhà sử học tập trung phê bình ở <strong style="color:#fff;">5 sai lầm cốt lõi</strong>:
+        </p>
+        <div class="sub-box">
+          <div class="sub-title">Năm sai lầm cốt lõi về đường lối chủ quan</div>
+          <ul class="study-list">
+            <li>
+              <strong>1. Chính sách kinh tế bảo thủ:</strong> Ở trong nước, nhà Nguyễn thực hiện chính sách <span class="kw">"trọng nông ức thương"</span>, kìm hãm khiến <span class="kw">nền kinh tế hàng hóa không thể phát triển</span>.
+            </li>
+            <li>
+              <strong>2. Chính sách đối ngoại và tôn giáo sai lầm:</strong> Áp dụng <span class="kw">"bế quan tỏa cảng"</span> và <span class="kw">cấm đạo</span>. Do lo ngại <span class="kw">giáo lý mang tính dân chủ của đạo Thiên Chúa</span> làm đảo lộn <span class="kw">trật tự xã hội Nho giáo</span> và đe dọa sự tồn vong chế độ phong kiến, triều đình cấm đạo; đồng thời vì giáo sĩ thường đi theo thuyền buôn nên kiểm soát gắt gao giao thương phương Tây. Đến thời <span class="kw">Minh Mạng</span>, chính sách cấm đạo và đóng cửa càng trở nên <span class="kw">ngặt nghèo, khắt khe hơn</span>.
+            </li>
+            <li>
+              <strong>3. Làm suy yếu nội lực quốc gia:</strong> Những chính sách bảo thủ trên khiến đất nước suy yếu, biến nguy cơ mất nước từ chỗ <span class="kw">không phải là tất yếu trở thành tất yếu</span>.
+            </li>
+            <li>
+              <strong>4. Thất bại trong cải cách khi đất nước lâm nguy:</strong> Khi bị phương Tây xâm lược, nhà Nguyễn <span class="kw">không thực hiện thành công các đề nghị cải cách</span> đất nước, làm triều đình và xã hội càng lún sâu vào khủng hoảng.
+            </li>
+            <li>
+              <strong>5. Không tập hợp toàn dân, từng bước đầu hàng và thỏa hiệp:</strong> Nhân dân sẵn sàng đứng lên chống giặc đến cùng, nhưng vì <span class="kw">quyền lợi riêng</span> và nhiều lý do khác, nhà Nguyễn không tập hợp sức mạnh nhân dân ở mức cao nhất mà <span class="kw">từng bước đầu hàng</span>. Cuối cùng, triều đình thỏa hiệp, ký kết hiệp ước để giữ một phần quyền lợi cho mình, biến Việt Nam thành nước <span class="kw">thuộc địa nửa phong kiến</span> và tự biến mình thành <span class="kw">chính quyền tay sai</span> cho thực dân Pháp.
+            </li>
+          </ul>
+        </div>
+
+        <div class="note-box">
+          🌏 <strong>Góc nhìn so sánh trong khu vực phương Đông:</strong> Có ý kiến phản biện rằng các nước phong kiến phương Đông — kể cả nước lớn như <span class="kw">Trung Quốc</span> — đều bị phương Tây xâm lược và trở thành thuộc địa hoặc nửa thuộc địa nửa phong kiến. Tuy nhiên, thực tế lịch sử cho thấy không phải tất cả đều mất độc lập: <span class="kw">Nhật Bản và Xiêm (Siam)</span> vẫn giữ được chủ quyền dân tộc. Điều này khẳng định <span class="kw">đường lối ứng phó chủ quan</span> của triều đình nhà Nguyễn giữ <span class="kw">vai trò quyết định</span> đối với kết cục mất nước.
+        </div>
+      </div>
+
+      <!-- Mục 2 -->
+      <div class="card">
+        <h2 class="card-title">
+          2. Bối Cảnh Lịch Sử và Những Nguyên Nhân Khách Quan Thời Đại
+          <span class="pill">3 yếu tố khách quan</span>
+        </h2>
+
+        <div class="sub-box">
+          <div class="sub-title">🔹 Làn sóng bành trướng của chủ nghĩa tư bản phương Tây</div>
+          <p>
+            Khi <span class="kw">chủ nghĩa tư bản ở châu Âu</span> phát triển, các nước phương Tây có nhu cầu cấp thiết mở rộng <span class="kw">thị trường tiêu thụ hàng hóa, tìm kiếm thuộc địa và ảnh hưởng truyền giáo</span> sang phương Đông. Hoạt động buôn bán chuyển từ <span class="kw">tự phát sang có tổ chức, bài bản và gắn liền với nhà nước</span>. Chính quyền phong kiến phương Đông càng lo sợ và đóng cửa chặt thì phương Tây với thực lực vượt trội càng kiên quyết <span class="kw">dùng vũ lực cưỡng bức mở cửa</span>.
+          </p>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title">🔹 Sự khủng hoảng chung của chế độ phong kiến phương Đông</div>
+          <p>
+            Chế độ phong kiến ở các quốc gia phương Đông đã trở nên <span class="kw">lỗi thời, lạc hậu trên diện rộng</span>, không còn đáp ứng yêu cầu thời đại. Đối diện với phương Tây có <span class="kw">trình độ văn minh cao và sức mạnh quân sự hơn hẳn</span>, nguy cơ bị xâm lược và đô hộ trở thành thách thức chung của hầu hết các nước trong khu vực.
+          </p>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-title">🔹 Cái cớ xâm lược từ bản hiệp ước tương trợ cũ</div>
+          <p>
+            Trong cuộc chiến chống Tây Sơn, <span class="kw">Nguyễn Ánh</span> từng ủy quyền cho <span class="kw">Giám mục Bá Đa Lộc</span> đưa con trai cả sang Pháp ký <span class="kw">hiệp ước tương trợ</span> (Pháp giúp quân đánh Tây Sơn, đổi lại được tạo điều kiện buôn bán, truyền giáo). Do <span class="kw">cách mạng nổ ra tại Pháp</span>, chính quyền Pháp không thực hiện hiệp ước mà chỉ có Bá Đa Lộc <span class="kw">vận động cá nhân</span> một số tư bản và sĩ quan Pháp sang giúp <span class="kw">Gia Long</span>. Sau này, dù Gia Long tìm cách cân bằng quan hệ với người Pháp, đến thời <span class="kw">Minh Mạng</span> chính sách cấm đạo và đóng cửa trở nên khắt khe hơn. Pháp đã <span class="kw">lật lại bản hiệp ước cũ</span> ép nhà Nguyễn mở cửa buôn bán, truyền giáo; khi bị khước từ, <span class="kw">Pháp cùng Tây Ban Nha nổ súng xâm lược ngày 01/9/1858</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mục 3 -->
+      <div class="card">
+        <h2 class="card-title">
+          3. Đánh Giá Công Bằng Thái Độ Kháng Chiến Của Nhà Nguyễn
+          <span class="pill pill-green">Đan xen Kháng chiến &amp; Đầu hàng</span>
+        </h2>
+        <p style="margin-bottom: 10px;">
+          Không thể quy kết một chiều rằng triều đình đầu hàng từ đầu đến cuối. Thực tế lịch sử cho thấy nhà Nguyễn <span class="kw">vừa có tổ chức kháng chiến, vừa từng bước đầu hàng và phân hóa sâu sắc trong nội bộ</span>:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Giai đoạn / Sự kiện</th>
+                <th>Hành động của triều đình</th>
+                <th>Kết quả / Hệ quả</th>
+                <th>Tính chất</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng</strong></td>
+                <td>Triều đình tổ chức lực lượng kháng Pháp.</td>
+                <td>Kháng chiến <span class="kw">thành công</span>, bước đầu chặn đứng quân xâm lược.</td>
+                <td><span class="tag-nature tag-fight">Tổ chức kháng chiến</span></td>
+              </tr>
+              <tr>
+                <td><strong>Pháp tấn công Gia Định</strong></td>
+                <td>Triều đình tổ chức kháng Pháp trước khi ký hiệp ước.</td>
+                <td>Cuộc kháng chiến <span class="kw">thất bại</span>.</td>
+                <td><span class="tag-nature tag-fight">Tổ chức kháng chiến</span></td>
+              </tr>
+              <tr>
+                <td><strong>Pháp tấn công ra Bắc (lần 1 và lần 2)</strong></td>
+                <td>Triều đình đều tổ chức đánh giặc trước khi bước vào ký kết hiệp ước.</td>
+                <td>Không giữ được Bắc Kỳ, thất bại về quân sự.</td>
+                <td><span class="tag-nature tag-fight">Tổ chức kháng chiến</span></td>
+              </tr>
+              <tr>
+                <td><strong>Pháp đánh chiếm 3 tỉnh miền Tây Nam Kỳ</strong></td>
+                <td><span class="kw">Phan Thanh Giản</span> nộp thành Vĩnh Long và khuyên Tổng đốc An Giang, Hà Tiên làm theo.</td>
+                <td>Ba tỉnh miền Tây Nam Kỳ rơi vào tay Pháp.</td>
+                <td><span class="tag-nature tag-surrender">Đầu hàng</span></td>
+              </tr>
+              <tr>
+                <td><strong>Ký 4 bản hiệp ước (Nhâm Tuất, Giáp Tuất, 1883, 1884)</strong></td>
+                <td>Triều đình từng bước thỏa hiệp, nhượng bộ qua bốn bản hiệp ước với Pháp.</td>
+                <td>Ấn định Việt Nam thành <span class="kw">thuộc địa nửa phong kiến</span>; nhà Nguyễn thành chính quyền tay sai.</td>
+                <td><span class="tag-nature tag-step">Từng bước đầu hàng</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sau bản hiệp ước cuối cùng (1884)</strong></td>
+                <td>Một bộ phận không chấp nhận đầu hàng đứng lên phát động <span class="kw">phong trào Cần Vương</span>.</td>
+                <td>Nỗ lực cuối cùng đánh giặc đến cùng trước khi thất bại hoàn toàn.</td>
+                <td><span class="tag-nature tag-fight">Kháng chiến đến cùng</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box" style="border-left-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.09);">
+          📚 <strong>Quan điểm giới sử học hiện nay:</strong> Ghi nhận đầy đủ cả hai phương diện — vừa khẳng định triều đình nhà Nguyễn phải chịu <span class="kw">trách nhiệm lịch sử</span> vì từng bước thỏa hiệp qua bốn bản hiệp ước để giữ quyền lợi riêng, vừa ghi nhận <span class="kw">nỗ lực kháng Pháp ở nhiều mặt trận</span> và tinh thần đánh giặc đến cùng của <span class="kw">bộ phận chủ chiến trong phong trào Cần Vương</span>.
+        </div>
+      </div>
+
+      <!-- Mục 4 -->
+      <div class="card">
+        <h2 class="card-title">4. Kết Luận Chung — Tổng Kết Nhận Định Lịch Sử</h2>
+        <p>
+          Thất bại của nhà Nguyễn là kết quả <span class="kw">cộng hưởng</span> giữa <span class="kw">bối cảnh khách quan</span> (sức mạnh vượt trội của chủ nghĩa tư bản phương Tây và sự khủng hoảng chung của chế độ phong kiến phương Đông) với những <span class="kw">sai lầm chủ quan nghiêm trọng</span> của triều đình (<span class="kw">trọng nông ức thương, bế quan tỏa cảng, cấm đạo, cải cách bất thành và không tập hợp toàn dân</span>). Dù có tổ chức kháng chiến ở nhiều thời điểm và phát động phong trào Cần Vương ở chặng cuối, triều đình nhà Nguyễn vẫn phải <span class="kw">chịu trách nhiệm đầu tiên</span> khi từng bước ký kết bốn bản hiệp ước đầu hàng, đưa Việt Nam vào thân phận nước <span class="kw">thuộc địa nửa phong kiến</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SƠ ĐỒ BIỆN LUẬN & CÁN CÂN ==================== -->
+    <section id="tab-visual" class="tab-panel">
+      <!-- 5 sai lầm cốt lõi -->
+      <div class="card">
+        <h2 class="card-title">⚠️ Sơ Đồ 5 Sai Lầm Cốt Lõi Của Triều Đình Nhà Nguyễn</h2>
+        <div class="five-grid">
+          <div class="mistake-card">
+            <span class="mistake-num">Sai lầm 1</span>
+            <h3 style="color:#fff; font-size:0.98rem; margin-bottom:5px;">Kinh tế bảo thủ</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">"Trọng nông ức thương" → kìm hãm kinh tế hàng hóa phát triển.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="mistake-num">Sai lầm 2</span>
+            <h3 style="color:#fff; font-size:0.98rem; margin-bottom:5px;">Đóng cửa &amp; Cấm đạo</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">"Bế quan tỏa cảng", cấm đạo Thiên Chúa (gắt gao hơn thời Minh Mạng) vì sợ đảo lộn Nho giáo.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="mistake-num">Sai lầm 3</span>
+            <h3 style="color:#fff; font-size:0.98rem; margin-bottom:5px;">Suy yếu nội lực</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Biến nguy cơ mất nước từ <strong>không tất yếu → tất yếu</strong>.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="mistake-num">Sai lầm 4</span>
+            <h3 style="color:#fff; font-size:0.98rem; margin-bottom:5px;">Cải cách bất thành</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Không thực hiện thành công các đề nghị cải cách khi đất nước lâm nguy.</p>
+          </div>
+          <div class="mistake-card">
+            <span class="mistake-num">Sai lầm 5</span>
+            <h3 style="color:#fff; font-size:0.98rem; margin-bottom:5px;">Xa dân &amp; Thỏa hiệp</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Không tập hợp toàn dân, từng bước ký 4 hiệp ước giữ quyền lợi riêng → thành tay sai.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cán cân 1: Kháng chiến vs Đầu hàng -->
+      <div class="card">
+        <h2 class="card-title">⚖️ Cán Cân Trả Lời Trực Diện: "Đầu Hàng Hay Kháng Chiến?"</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem;">Không kết luận một chiều — trình bày song song hai mặt để đạt điểm tối đa tư duy biện chứng:</p>
+        <div class="dual-grid">
+          <div class="dual-box dual-fight">
+            <div class="dual-heading" style="color:var(--accent-emerald);">🛡️ Phương diện 1: Có Tổ Chức Kháng Chiến</div>
+            <ul class="study-list">
+              <li><strong>Đà Nẵng (1858):</strong> Tổ chức kháng Pháp <strong>thành công</strong>, bước đầu chặn đứng quân xâm lược.</li>
+              <li><strong>Gia Định:</strong> Có tổ chức kháng Pháp trước khi ký hiệp ước (dù thất bại).</li>
+              <li><strong>Bắc Kỳ lần 1 &amp; lần 2:</strong> Đều tổ chức đánh giặc trước khi bước vào ký hiệp ước.</li>
+              <li><strong>Sau 1884 (Cần Vương):</strong> Bộ phận chủ chiến trong triều không chấp nhận đầu hàng, phát động phong trào Cần Vương đánh giặc đến cùng.</li>
+            </ul>
+          </div>
+
+          <div class="dual-box dual-surrender">
+            <div class="dual-heading" style="color:var(--accent-rose);">🏳️ Phương diện 2: Từng Bước Đầu Hàng</div>
+            <ul class="study-list">
+              <li><strong>3 tỉnh miền Tây Nam Kỳ (1867):</strong> Phan Thanh Giản nộp thành Vĩnh Long và khuyên An Giang, Hà Tiên làm theo → <strong>đầu hàng</strong>.</li>
+              <li><strong>Ký 4 bản hiệp ước (1862, 1874, 1883, 1884):</strong> Từng bước thỏa hiệp, nhượng bộ để giữ một phần quyền lợi riêng.</li>
+              <li><strong>Hệ quả chung cuộc:</strong> Ấn định Việt Nam thành thuộc địa nửa phong kiến; triều đình nhà Nguyễn tự biến thành chính quyền tay sai.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cán cân 2: Chủ quan vs Khách quan & Phản biện phương Đông -->
+      <div class="card">
+        <h2 class="card-title">🌏 Trục So Sánh: Nguyên Nhân Chủ Quan vs. Khách Quan</h2>
+        <div class="dual-grid">
+          <div class="dual-box dual-sub">
+            <div class="dual-heading" style="color:var(--accent-cyan);">🔴 Chủ quan (Quyết định — Trách nhiệm đầu tiên)</div>
+            <p style="margin-bottom:8px;">5 sai lầm cốt lõi làm suy yếu từ bên trong và bỏ lỡ cơ hội tự cường.</p>
+            <p style="color:#fde68a;"><strong>Bằng chứng phản biện sắc bén:</strong> Dù nhiều nước phương Đông (kể cả Trung Quốc) bị xâm lược, <strong>Nhật Bản</strong> và <strong>Xiêm (Siam)</strong> vẫn giữ được độc lập → chứng tỏ đường lối ứng phó chủ quan mới là yếu tố quyết định.</p>
+          </div>
+          <div class="dual-box dual-obj">
+            <div class="dual-heading" style="color:var(--accent-violet);">🟣 Khách quan (Bối cảnh cộng hưởng)</div>
+            <ul class="study-list">
+              <li>Làn sóng bành trướng CNTB phương Tây (buôn bán có tổ chức gắn nhà nước, dùng vũ lực cưỡng bức mở cửa).</li>
+              <li>Khủng hoảng hệ thống chung của chế độ phong kiến phương Đông lỗi thời.</li>
+              <li>Cái cớ từ hiệp ước cũ thời <strong>Nguyễn Ánh – Bá Đa Lộc</strong> bị Pháp lật lại để ép mở cửa, dẫn tới tiếng súng <strong>01/9/1858</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card">
+        <div class="fc-container">
+          <div class="fc-meta">
+            <span id="fc-counter">Thẻ 1 / 15</span>
+            <span id="fc-mastered" style="color: var(--accent-emerald); font-weight: 700;">Đã thuộc: 0 / 15</span>
+          </div>
+          <div class="fc-scene" id="fc-scene">
+            <div class="fc-card" id="fc-card">
+              <div class="fc-face fc-front">
+                <div class="fc-cat" id="fc-cat"></div>
+                <div class="fc-question" id="fc-question"></div>
+                <div class="fc-hint">👆 Bấm vào thẻ (hoặc Space) để lật xem đáp án</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-cat">Đáp án chuẩn ôn thi</div>
+                <div class="fc-answer" id="fc-answer"></div>
+                <div class="fc-hint">👆 Bấm để quay lại mặt trước</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+            <button class="btn btn-primary" id="fc-flip">🔄 Lật thẻ</button>
+            <button class="btn" id="fc-mark" style="border-color: var(--accent-emerald); color: #6ee7b7;">✅ Đánh dấu đã thuộc</button>
+            <button class="btn" id="fc-next">Thẻ tiếp ➡️</button>
+            <button class="btn btn-gold" id="fc-shuffle">🔀 Xáo trộn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <div class="quiz-header">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">📝 Trắc Nghiệm Kiểm Tra Nhanh (15 Câu)</h2>
+            <p style="font-size:0.88rem; color: var(--text-muted);">Luyện chắc 5 sai lầm chủ quan, dẫn chứng Nhật Bản – Xiêm, bối cảnh khách quan và thái độ nhà Nguyễn.</p>
+          </div>
+          <div class="toolbar-group">
+            <span class="score-pill" id="quiz-score">Điểm: 0 / 15</span>
+            <button class="btn btn-gold" id="quiz-reset">🔄 Làm lại &amp; Xáo trộn</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DÀN Ý TỰ LUẬN ==================== -->
+    <section id="tab-essay" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:4px;">🎯 Luyện Dàn Ý Tự Luận — Câu 4.2</h2>
+            <p style="font-size:0.9rem; color: var(--text-muted);">Ôn dàn ý đầy đủ hoặc bốc thăm từng luận điểm phản biện để trình bày mạch lạc khi đi thi.</p>
+          </div>
+          <button class="btn btn-primary" id="random-stage-btn">🎲 Bốc thăm ngẫu nhiên 1 đề</button>
+        </div>
+        <div class="stage-pills" id="stage-pills"></div>
+        <div class="essay-box" id="essay-output"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">✦ Chúc bạn ôn tập Câu 4.2 thật vững và đạt điểm tối đa! ✦</p>
+  </div>
+
+  <script>
+    /* 1. COSMOS CANVAS */
+    (function () {
+      const c = document.getElementById("cosmos-canvas"), ctx = c.getContext("2d");
+      let w, h, stars = [], shoots = [];
+      function resize() {
+        w = c.width = window.innerWidth; h = c.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(200, Math.floor((w * h) / 7500)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.3,
+          a: Math.random() * 0.8 + 0.2, d: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          hue: Math.random() < 0.2 ? "#fde68a" : (Math.random() < 0.5 ? "#bae6fd" : "#fff")
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.a += s.d; if (s.a <= 0.15 || s.a >= 1) s.d *= -1;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.hue; ctx.globalAlpha = s.a; ctx.fill();
+        }
+        if (Math.random() < 0.007 && shoots.length < 2) {
+          shoots.push({ x: Math.random() * w * 0.85, y: Math.random() * h * 0.35, vx: 7, vy: 3.5, life: 1 });
+        }
+        for (let i = shoots.length - 1; i >= 0; i--) {
+          const st = shoots[i], g = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          g.addColorStop(0, `rgba(255,255,255,${st.life})`); g.addColorStop(1, "rgba(56,189,248,0)");
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8); ctx.stroke();
+          st.x += st.vx; st.y += st.vy; st.life -= 0.02;
+          if (st.life <= 0) shoots.splice(i, 1);
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", resize); resize(); draw();
+    })();
+
+    /* 2. TABS & MASKING */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const keywords = document.querySelectorAll(".kw");
+    toggleMaskBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("mask-mode");
+      toggleMaskBtn.classList.toggle("active-toggle", on);
+      toggleMaskBtn.textContent = on ? "🙈 Đang bật Che từ khóa (Tắt)" : "👁️ Bật chế độ Che từ khóa";
+      if (!on) keywords.forEach(k => k.classList.remove("revealed"));
+    });
+    keywords.forEach(k => k.addEventListener("click", () => { if (document.body.classList.contains("mask-mode")) k.classList.toggle("revealed"); }));
+    document.getElementById("revealAllBtn").addEventListener("click", () => keywords.forEach(k => k.classList.add("revealed")));
+    document.getElementById("hideAllBtn").addEventListener("click", () => {
+      document.body.classList.add("mask-mode");
+      toggleMaskBtn.classList.add("active-toggle");
+      toggleMaskBtn.textContent = "🙈 Đang bật Che từ khóa (Tắt)";
+      keywords.forEach(k => k.classList.remove("revealed"));
+    });
+
+    /* 3. FLASHCARDS (15) */
+    const fcBase = [
+      { cat: "Mở đầu", q: "Cần xem xét nguyên nhân và trách nhiệm của nhà Nguyễn trên hai phương diện nào?", a: "1. Những <strong>sai lầm chủ quan</strong> trong đường lối cai trị và ứng phó của nhà Nguyễn.<br>2. <strong>Bối cảnh lịch sử khách quan</strong> của thời đại." },
+      { cat: "1. Sai lầm 1", q: "Sai lầm cốt lõi về kinh tế của triều đình nhà Nguyễn là gì?", a: "Thực hiện chính sách bảo thủ <strong>\"trọng nông ức thương\"</strong>, kìm hãm khiến <strong>nền kinh tế hàng hóa không thể phát triển</strong>." },
+      { cat: "1. Sai lầm 2", q: "Vì sao nhà Nguyễn thực hiện chính sách cấm đạo và kiểm soát gắt gao giao thương với phương Tây?", a: "Lo ngại <strong>giáo lý mang tính dân chủ của đạo Thiên Chúa</strong> làm đảo lộn <strong>trật tự xã hội Nho giáo</strong> và đe dọa chế độ phong kiến; đồng thời vì <strong>giáo sĩ thường đi theo thuyền buôn</strong>. Đến thời <strong>Minh Mạng</strong> càng ngặt nghèo, khắt khe hơn." },
+      { cat: "1. Sai lầm 3 & 4", q: "Nêu sai lầm thứ 3 và thứ 4 của triều đình nhà Nguyễn?", a: "• <strong>Sai lầm 3:</strong> Làm suy yếu nội lực quốc gia, biến nguy cơ mất nước từ chỗ <strong>không phải tất yếu trở thành tất yếu</strong>.<br>• <strong>Sai lầm 4:</strong> <strong>Thất bại trong cải cách</strong> khi đất nước lâm nguy, khiến triều đình và xã hội càng khủng hoảng." },
+      { cat: "1. Sai lầm 5", q: "Sai lầm thứ 5 trong quá trình trực tiếp đối phó với thực dân Pháp của nhà Nguyễn là gì?", a: "Vì <strong>quyền lợi riêng</strong> và nhiều lý do khác, nhà Nguyễn <strong>không tập hợp sức mạnh toàn dân</strong> ở mức cao nhất mà <strong>từng bước đầu hàng, thỏa hiệp</strong> ký hiệp ước để giữ một phần quyền lợi → biến VN thành thuộc địa nửa phong kiến và tự biến mình thành <strong>chính quyền tay sai</strong>." },
+      { cat: "1. So sánh khu vực", q: "Hai quốc gia phương Đông nào là dẫn chứng phản biện khẳng định vai trò quyết định của đường lối chủ quan?", a: "<strong>Nhật Bản</strong> và <strong>Xiêm (Siam)</strong> vẫn giữ được chủ quyền dân tộc dù cùng đứng trước làn sóng phương Tây (khác với Trung Quốc và nhiều nước phong kiến khác)." },
+      { cat: "2. Khách quan (CNTB)", q: "Đặc điểm làn sóng bành trướng của chủ nghĩa tư bản phương Tây ở châu Á thế kỷ XIX?", a: "Cần mở rộng thị trường, thuộc địa, truyền giáo; hoạt động buôn bán chuyển từ <strong>tự phát sang có tổ chức, bài bản và gắn liền với nhà nước</strong>; phương Đông càng đóng cửa càng bị <strong>dùng vũ lực cưỡng bức mở cửa</strong>." },
+      { cat: "2. Khách quan (Phong kiến)", q: "Tình trạng chung của chế độ phong kiến phương Đông thế kỷ XIX ra sao?", a: "Đã trở nên <strong>lỗi thời, lạc hậu trên diện rộng</strong>, không đáp ứng yêu cầu thời đại khi đối diện với phương Tây có văn minh cao và sức mạnh quân sự vượt trội." },
+      { cat: "2. Cái cớ xâm lược", q: "Nguồn gốc bản hiệp ước tương trợ cũ thời Nguyễn Ánh – Bá Đa Lộc và vì sao chính quyền Pháp không thực hiện lúc đó?", a: "Nguyễn Ánh ủy quyền <strong>Giám mục Bá Đa Lộc</strong> đưa con trai cả sang Pháp ký hiệp ước tương trợ chống Tây Sơn (đổi lại quyền buôn bán, truyền giáo). Do <strong>cách mạng nổ ra tại Pháp</strong>, chính quyền Pháp không thực hiện, chỉ có Bá Đa Lộc <strong>vận động cá nhân</strong> tư bản và sĩ quan sang giúp Gia Long." },
+      { cat: "2. Cái cớ xâm lược", q: "Sự khác biệt trong thái độ đối với người Pháp giữa thời Gia Long và thời Minh Mạng dẫn tới biến cố 01/9/1858?", a: "Gia Long tìm cách <strong>cân bằng quan hệ</strong> với người Pháp; đến thời <strong>Minh Mạng</strong> chính sách cấm đạo và đóng cửa trở nên khắt khe hơn → Pháp <strong>lật lại bản hiệp ước cũ</strong> ép mở cửa; bị khước từ nên cùng Tây Ban Nha nổ súng xâm lược ngày <strong>01/9/1858</strong>." },
+      { cat: "3. Đánh giá thái độ", q: "Trong 6 sự kiện đánh giá thái độ nhà Nguyễn, những sự kiện nào mang tính chất 'Tổ chức kháng chiến'?", a: "1. <strong>Đà Nẵng:</strong> kháng Pháp thành công bước đầu.<br>2. <strong>Gia Định:</strong> tổ chức kháng Pháp trước khi ký hiệp ước (thất bại).<br>3. <strong>Bắc Kỳ lần 1 &amp; lần 2:</strong> đều tổ chức đánh giặc trước khi ký hiệp ước." },
+      { cat: "3. Đánh giá thái độ", q: "Sự kiện nào thể hiện rõ tính chất 'Đầu hàng' và 'Từng bước đầu hàng' của triều đình?", a: "• <strong>Đầu hàng:</strong> Pháp chiếm 3 tỉnh miền Tây Nam Kỳ (Phan Thanh Giản nộp thành Vĩnh Long, khuyên An Giang, Hà Tiên làm theo).<br>• <strong>Từng bước đầu hàng:</strong> Ký <strong>4 bản hiệp ước</strong> (Nhâm Tuất, Giáp Tuất, 1883, 1884)." },
+      { cat: "3. Đánh giá thái độ", q: "Sự kiện nào sau năm 1884 chứng minh sự phân hóa sâu sắc và tinh thần 'Kháng chiến đến cùng' trong triều đình?", a: "Một bộ phận chủ chiến trong triều đình không chấp nhận đầu hàng đã đứng lên phát động <strong>phong trào Cần Vương</strong> — nỗ lực cuối cùng đánh giặc đến cùng trước khi thất bại hoàn toàn." },
+      { cat: "3. Quan điểm sử học", q: "Giới sử học hiện nay ghi nhận hai phương diện nào khi đánh giá nhà Nguyễn?", a: "Vừa khẳng định nhà Nguyễn chịu <strong>trách nhiệm lịch sử</strong> vì từng bước thỏa hiệp qua 4 hiệp ước để giữ quyền lợi riêng, vừa ghi nhận <strong>nỗ lực kháng Pháp ở nhiều mặt trận</strong> và tinh thần đánh giặc đến cùng của <strong>bộ phận chủ chiến trong phong trào Cần Vương</strong>." },
+      { cat: "4. Kết luận chung", q: "Tóm tắt nhận định kết luận chung về nguyên nhân thất bại và trách nhiệm của nhà Nguyễn?", a: "Thất bại là kết quả <strong>cộng hưởng giữa khách quan và chủ quan</strong> (5 sai lầm). Dù có kháng chiến ở nhiều thời điểm và phát động Cần Vương, nhà Nguyễn vẫn <strong>chịu trách nhiệm đầu tiên</strong> khi từng bước ký 4 hiệp ước đầu hàng, biến VN thành thuộc địa nửa phong kiến." }
+    ];
+
+    let fcDeck = fcBase.map((c, i) => ({ ...c, id: i })), fcIdx = 0;
+    const mastered = new Set();
+    const fcCard = document.getElementById("fc-card");
+    function renderFC() {
+      const c = fcDeck[fcIdx];
+      fcCard.classList.remove("flipped");
+      document.getElementById("fc-cat").textContent = c.cat;
+      document.getElementById("fc-question").innerHTML = c.q;
+      document.getElementById("fc-answer").innerHTML = c.a;
+      document.getElementById("fc-counter").textContent = `Thẻ ${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-mastered").textContent = `Đã thuộc: ${mastered.size} / ${fcDeck.length}`;
+      document.getElementById("fc-mark").textContent = mastered.has(c.id) ? "💚 Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+    }
+    document.getElementById("fc-scene").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-flip").onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fc-prev").onclick = () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-next").onclick = () => { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); };
+    document.getElementById("fc-mark").onclick = () => { const id = fcDeck[fcIdx].id; mastered.has(id) ? mastered.delete(id) : mastered.add(id); renderFC(); };
+    document.getElementById("fc-shuffle").onclick = () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFC(); };
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
+      if (e.code === "Space") { e.preventDefault(); fcCard.classList.toggle("flipped"); }
+      if (e.code === "ArrowRight") { fcIdx = (fcIdx + 1) % fcDeck.length; renderFC(); }
+      if (e.code === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFC(); }
+    });
+    renderFC();
+
+    /* 4. QUIZ (15 QUESTIONS) */
+    const quizData = [
+      { q: "Chính sách kinh tế bảo thủ nào của nhà Nguyễn đã kìm hãm khiến nền kinh tế hàng hóa không thể phát triển?", opts: ["Mở cửa giao thương tự do", "Trọng nông ức thương", "Kinh tế kế hoạch hóa tập trung", "Khuyến khích thương mại hàng hải"], ans: 1, exp: "Nhà Nguyễn thực hiện chính sách 'trọng nông ức thương', kìm hãm sự phát triển của kinh tế hàng hóa." },
+      { q: "Vì sao triều đình nhà Nguyễn lo ngại và thi hành chính sách cấm đạo Thiên Chúa?", opts: ["Vì giáo lý mang tính dân chủ của đạo Thiên Chúa có thể làm đảo lộn trật tự xã hội Nho giáo và đe dọa chế độ phong kiến", "Vì không có người dịch kinh sách sang chữ Hán", "Vì nhà Nguyễn muốn truyền bá đạo Phật làm quốc giáo", "Vì đạo Thiên Chúa cấm người dân đóng thuế nông nghiệp"], ans: 0, exp: "Triều đình lo ngại giáo lý mang tính dân chủ của đạo Thiên Chúa làm đảo lộn trật tự Nho giáo và đe dọa sự tồn vong chế độ phong kiến." },
+      { q: "Dưới thời vị vua nào chính sách cấm đạo và 'bế quan tỏa cảng' trở nên ngặt nghèo, khắt khe hơn?", opts: ["Vua Gia Long", "Vua Minh Mạng", "Vua Hàm Nghi", "Vua Hiệp Hòa"], ans: 1, exp: "Gia Long tìm cách cân bằng quan hệ với người Pháp; đến thời Minh Mạng chính sách cấm đạo và đóng cửa càng ngặt nghèo, khắt khe hơn." },
+      { q: "Hệ quả trực tiếp của những chính sách bảo thủ kéo dài đối với nội lực quốc gia là gì?", opts: ["Giúp giữ nguyên sự ổn định bền vững của xã hội phong kiến", "Biến nguy cơ mất nước từ chỗ không phải là tất yếu trở thành tất yếu", "Tạo điều kiện mở rộng ngoại thương với phương Tây", "Giúp triều đình thực hiện cải cách thành công"], ans: 1, exp: "Các chính sách bảo thủ làm suy yếu nội lực, biến nguy cơ mất nước từ chỗ không phải tất yếu trở thành tất yếu." },
+      { q: "Hai quốc gia phương Đông nào vẫn giữ được chủ quyền dân tộc trước làn sóng phương Tây thế kỷ XIX?", opts: ["Trung Quốc và Ấn Độ", "Nhật Bản và Xiêm (Siam)", "Trung Quốc và Triều Tiên", "Miến Điện và Xiêm (Siam)"], ans: 1, exp: "Thực tế Nhật Bản và Xiêm (Siam) giữ được chủ quyền khẳng định đường lối ứng phó chủ quan giữ vai trò quyết định." },
+      { q: "Hoạt động buôn bán của chủ nghĩa tư bản phương Tây sang phương Đông thế kỷ XIX có bước chuyển quan trọng nào?", opts: ["Chuyển từ tự phát sang có tổ chức, bài bản và gắn liền với nhà nước", "Hoàn toàn tách rời khỏi hoạt động truyền giáo", "Thu hẹp dần do thiếu nguồn hàng", "Chỉ do các thương nhân tư nhân nhỏ lẻ thực hiện"], ans: 0, exp: "Buôn bán chuyển từ tự phát sang có tổ chức, bài bản và gắn liền với nhà nước; càng đóng cửa càng bị dùng vũ lực cưỡng bức mở cửa." },
+      { q: "Trong cuộc chiến chống Tây Sơn, Nguyễn Ánh đã ủy quyền cho ai đưa con trai cả sang Pháp ký hiệp ước tương trợ?", opts: ["Francis Garnier", "Giám mục Bá Đa Lộc", "Henri Rivière", "Dupuis"], ans: 1, exp: "Nguyễn Ánh ủy quyền cho Giám mục Bá Đa Lộc đưa con trai cả sang Pháp ký hiệp ước tương trợ." },
+      { q: "Vì sao chính quyền Pháp thời điểm đó đã KHÔNG thực hiện bản hiệp ước tương trợ ký với đại diện Nguyễn Ánh?", opts: ["Vì Tây Sơn đã ký hiệp ước trước với Pháp", "Vì cách mạng nổ ra tại Pháp", "Vì Pháp không quan tâm đến thị trường Viễn Đông", "Vì Nguyễn Ánh hủy bỏ hiệp ước"], ans: 1, exp: "Do cách mạng nổ ra tại Pháp nên chính quyền Pháp không thực hiện, chỉ có Bá Đa Lộc vận động cá nhân một số tư bản và sĩ quan Pháp sang giúp." },
+      { q: "Sau khi bị nhà Nguyễn khước từ yêu cầu mở cửa dựa trên việc lật lại bản hiệp ước cũ, Pháp và Tây Ban Nha nổ súng xâm lược vào ngày nào?", opts: ["05/6/1862", "01/9/1858", "15/3/1874", "06/6/1884"], ans: 1, exp: "Pháp cùng Tây Ban Nha nổ súng tấn công xâm lược Việt Nam vào ngày 01/9/1858." },
+      { q: "Trong bảng đánh giá thái độ nhà Nguyễn, mặt trận nào triều đình tổ chức kháng Pháp thành công bước đầu?", opts: ["Mặt trận Đà Nẵng", "Mặt trận Gia Định", "Ba tỉnh miền Tây Nam Kỳ", "Bắc Kỳ lần thứ nhất"], ans: 0, exp: "Tại Đà Nẵng, triều đình tổ chức lực lượng kháng Pháp thành công, bước đầu chặn đứng quân xâm lược." },
+      { q: "Tại Gia Định và hai lần Pháp đánh ra Bắc Kỳ, tính chất hành động của triều đình trước khi ký hiệp ước được xác định là:", opts: ["Đầu hàng ngay lập tức không nổ súng", "Tổ chức kháng chiến (dù sau đó thất bại về quân sự)", "Chủ động mời Pháp vào đóng quân", "Hoàn toàn giao phó cho nước ngoài"], ans: 1, exp: "Ở Gia Định và hai lần Bắc Kỳ, triều đình đều có tổ chức đánh giặc trước khi bước vào ký kết hiệp ước." },
+      { q: "Sự kiện nào trong bảng tổng hợp được xếp đúng vào tính chất 'Đầu hàng'?", opts: ["Liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng", "Pháp tấn công ra Bắc lần thứ nhất", "Pháp đánh chiếm 3 tỉnh miền Tây Nam Kỳ (Phan Thanh Giản nộp thành Vĩnh Long, khuyên An Giang, Hà Tiên làm theo)", "Phát động phong trào Cần Vương sau 1884"], ans: 2, exp: "Sự kiện mất 3 tỉnh miền Tây Nam Kỳ là trường hợp đầu hàng không đánh." },
+      { q: "Sự kiện nào sau bản hiệp ước cuối cùng (1884) thể hiện tính chất 'Kháng chiến đến cùng' của một bộ phận trong triều đình?", opts: ["Ký Hiệp ước Giáp Tuất", "Phát động phong trào Cần Vương", "Nộp thành Vĩnh Long", "Thi hành chính sách trọng nông ức thương"], ans: 1, exp: "Một bộ phận không chấp nhận đầu hàng đã đứng lên phát động phong trào Cần Vương — nỗ lực cuối cùng đánh giặc đến cùng." },
+      { q: "Giới sử học hiện nay đánh giá thái độ của triều đình nhà Nguyễn như thế nào?", opts: ["Quy kết một chiều là đầu hàng từ đầu đến cuối", "Miễn toàn bộ trách nhiệm vì nguyên nhân khách quan là duy nhất", "Ghi nhận cả hai mặt: chịu trách nhiệm lịch sử vì từng bước thỏa hiệp qua 4 hiệp ước, đồng thời ghi nhận nỗ lực kháng Pháp ở nhiều mặt trận và phong trào Cần Vương", "Khẳng định nhà Nguyễn đã đánh bại hoàn toàn thực dân Pháp"], ans: 2, exp: "Giới sử học hiện nay nhìn nhận toàn diện, công bằng trên cả hai phương diện trách nhiệm thỏa hiệp và nỗ lực kháng chiến." },
+      { q: "Theo Kết luận chung, thất bại của nhà Nguyễn là kết quả của yếu tố nào?", opts: ["Chỉ do sức mạnh quân sự của thực dân Pháp", "Chỉ do bản hiệp ước thời Nguyễn Ánh – Bá Đa Lộc", "Sự cộng hưởng giữa bối cảnh khách quan thời đại và những sai lầm chủ quan nghiêm trọng của triều đình (trong đó triều đình chịu trách nhiệm đầu tiên)", "Chỉ do mâu thuẫn nội bộ giữa các địa phương"], ans: 2, exp: "Thất bại là kết quả cộng hưởng giữa khách quan và chủ quan, trong đó triều đình nhà Nguyễn chịu trách nhiệm đầu tiên." }
+    ];
+
+    let curQuiz = [], score = 0;
+    function renderQuiz(shuffle = false) {
+      curQuiz = shuffle ? [...quizData].sort(() => Math.random() - 0.5) : [...quizData];
+      score = 0;
+      document.getElementById("quiz-score").textContent = `Điểm: 0 / ${curQuiz.length}`;
+      const wrap = document.getElementById("quiz-container");
+      wrap.innerHTML = "";
+      curQuiz.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-text">Câu ${idx + 1}. ${item.q}</div>
+          <div class="q-options">${item.opts.map((o, oi) => `<button class="q-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${o}</button>`).join("")}</div>
+          <div class="q-explain">💡 ${item.exp}</div>
+        `;
+        const btns = card.querySelectorAll(".q-opt"), exp = card.querySelector(".q-explain");
+        btns.forEach(b => b.addEventListener("click", () => {
+          btns.forEach(x => x.disabled = true);
+          if (Number(b.dataset.oi) === item.ans) {
+            b.classList.add("correct"); score++;
+            document.getElementById("quiz-score").textContent = `Điểm: ${score} / ${curQuiz.length}`;
+          } else {
+            b.classList.add("wrong"); btns[item.ans].classList.add("correct");
+          }
+          exp.classList.add("show");
+        }));
+        wrap.appendChild(card);
+      });
+    }
+    document.getElementById("quiz-reset").onclick = () => renderQuiz(true);
+    renderQuiz(false);
+
+    /* 5. ESSAY OUTLINES */
+    const essayTopics = [
+      {
+        short: "Toàn bộ Câu 4.2",
+        title: "Đề đầy đủ: Nhà Nguyễn đã đầu hàng giặc hay kháng chiến chống giặc? Đánh giá nguyên nhân và trách nhiệm lịch sử",
+        open: "Khẳng định nhà Nguyễn đã thất bại hoàn toàn trong nhiệm vụ bảo vệ độc lập dân tộc; cần đánh giá công bằng, toàn diện trên cả hai phương diện: sai lầm chủ quan của triều đình và bối cảnh khách quan thời đại, đồng thời phân tích rõ sự đan xen giữa kháng chiến và đầu hàng.",
+        points: [
+          "1. Trách nhiệm đầu tiên & 5 sai lầm cốt lõi chủ quan: (1) Trọng nông ức thương; (2) Bế quan tỏa cảng & cấm đạo (khắt khe hơn thời Minh Mạng vì sợ giáo lý dân chủ đảo lộn Nho giáo); (3) Suy yếu nội lực biến nguy cơ không tất yếu thành tất yếu; (4) Thất bại trong cải cách khi lâm nguy; (5) Không tập hợp toàn dân, vì quyền lợi riêng từng bước đầu hàng, thỏa hiệp thành chính quyền tay sai. Đối chiếu khu vực: Nhật Bản và Xiêm vẫn giữ được độc lập → đường lối chủ quan giữ vai trò quyết định.",
+          "2. Bối cảnh & nguyên nhân khách quan: Làn sóng bành trướng CNTB phương Tây (buôn bán có tổ chức gắn nhà nước, dùng vũ lực cưỡng bức mở cửa); khủng hoảng hệ thống chung của chế độ phong kiến phương Đông; cái cớ từ hiệp ước cũ thời Nguyễn Ánh – Bá Đa Lộc bị Pháp lật lại (dù trước đó Pháp không thực hiện do Cách mạng Pháp) dẫn tới tiếng súng 01/9/1858.",
+          "3. Đánh giá công bằng thái độ (Không quy kết một chiều): Có tổ chức kháng chiến (thành công ở Đà Nẵng; có đánh ở Gia Định & 2 lần Bắc Kỳ trước khi ký hiệp ước; bộ phận chủ chiến phát động Cần Vương sau 1884) đan xen với đầu hàng (mất 3 tỉnh miền Tây Nam Kỳ 1867) và từng bước đầu hàng qua 4 bản hiệp ước (1862, 1874, 1883, 1884)."
+        ],
+        close: "Kết luận: Thất bại là sự cộng hưởng giữa bối cảnh khách quan và 5 sai lầm chủ quan nghiêm trọng. Dù ghi nhận nỗ lực kháng chiến ở nhiều mặt trận và phong trào Cần Vương, nhà Nguyễn vẫn chịu trách nhiệm đầu tiên khi từng bước ký 4 hiệp ước đưa Việt Nam vào thân phận thuộc địa nửa phong kiến."
+      },
+      {
+        short: "1. 5 sai lầm & Phản biện",
+        title: "Đề nhánh 1: Phân tích 5 sai lầm chủ quan của nhà Nguyễn và phản biện quan điểm 'mất nước là tất yếu ở phương Đông'",
+        open: "Khẳng định với tư cách lực lượng cầm quyền, nhà Nguyễn phải chịu trách nhiệm đầu tiên về việc để mất nước bắt nguồn từ 5 sai lầm cốt lõi trong đường lối.",
+        points: [
+          "Sai lầm 1 (Kinh tế): 'Trọng nông ức thương', kìm hãm kinh tế hàng hóa.",
+          "Sai lầm 2 (Đối ngoại & tôn giáo): 'Bế quan tỏa cảng', cấm đạo (gắt gao hơn thời Minh Mạng) vì lo giáo lý dân chủ Thiên Chúa giáo làm đảo lộn trật tự Nho giáo và giáo sĩ đi theo thuyền buôn.",
+          "Sai lầm 3 (Nội lực): Chính sách bảo thủ làm suy yếu đất nước, biến nguy cơ mất nước từ không tất yếu thành tất yếu.",
+          "Sai lầm 4 (Cải cách): Không thực hiện thành công các đề nghị cải cách khi đất nước lâm nguy.",
+          "Sai lầm 5 (Lòng dân & thỏa hiệp): Không tập hợp sức mạnh toàn dân ở mức cao nhất mà vì quyền lợi riêng từng bước đầu hàng, ký hiệp ước, tự biến thành chính quyền tay sai.",
+          "Phản biện góc nhìn phương Đông: Dù nhiều nước phong kiến phương Đông (kể cả Trung Quốc) bị xâm lược, Nhật Bản và Xiêm (Siam) vẫn giữ được chủ quyền → chứng minh đường lối chủ quan có vai trò quyết định."
+        ],
+        close: "Tiểu kết: Sai lầm tự trói mình về kinh tế, đối ngoại, cải cách và xa rời nhân dân là căn nguyên sâu xa quyết định kết cục mất nước."
+      },
+      {
+        short: "2. Khách quan & Cái cớ 1858",
+        title: "Đề nhánh 2: Phân tích bối cảnh khách quan thời đại và cái cớ xâm lược từ hiệp ước thời Nguyễn Ánh – Bá Đa Lộc",
+        open: "Đặt thất bại của triều Nguyễn trong bức tranh chung của thế giới thế kỷ XIX để đánh giá khách quan, không tách rời hoàn cảnh lịch sử.",
+        points: [
+          "Làn sóng bành trướng CNTB phương Tây: Nhu cầu mở rộng thị trường, thuộc địa, truyền giáo; buôn bán chuyển từ tự phát sang có tổ chức, gắn liền nhà nước; phương Đông càng đóng cửa càng bị dùng vũ lực cưỡng bức mở cửa.",
+          "Khủng hoảng chung chế độ phong kiến phương Đông: Lỗi thời, lạc hậu trên diện rộng trước văn minh cao và sức mạnh quân sự vượt trội của phương Tây.",
+          "Cái cớ từ bản hiệp ước tương trợ cũ: Nguyễn Ánh ủy quyền Giám mục Bá Đa Lộc đưa con trai cả sang Pháp ký hiệp ước chống Tây Sơn; do Cách mạng Pháp nổ ra, chính quyền Pháp không thực hiện (chỉ Bá Đa Lộc vận động cá nhân giúp Gia Long).",
+          "Diễn biến dẫn tới 01/9/1858: Gia Long tìm cách cân bằng quan hệ; đến thời Minh Mạng cấm đạo và đóng cửa khắt khe hơn → Pháp lật lại hiệp ước cũ ép mở cửa; triều đình khước từ → Pháp và Tây Ban Nha nổ súng ngày 01/9/1858."
+        ],
+        close: "Tiểu kết: Bối cảnh khách quan tạo áp lực cực lớn mang tính thời đại, cộng hưởng cùng sai lầm chủ quan dẫn đến mất độc lập."
+      },
+      {
+        short: "3. Biện luận Thái độ",
+        title: "Đề nhánh 3: Chứng minh nhận định 'Không thể quy kết một chiều nhà Nguyễn đầu hàng từ đầu đến cuối'",
+        open: "Khẳng định thái độ ứng phó của triều đình nhà Nguyễn có sự đan xen phức tạp giữa kháng chiến và đầu hàng cùng sự phân hóa sâu sắc trong nội bộ.",
+        points: [
+          "Tổ chức kháng chiến thành công bước đầu: Liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng → triều đình tổ chức kháng Pháp thành công, chặn đứng bước tiến ban đầu.",
+          "Tổ chức kháng chiến (dù thất bại): Mặt trận Gia Định và cả 2 lần Pháp đánh ra Bắc Kỳ đều có tổ chức đánh giặc trước khi ký hiệp ước.",
+          "Đầu hàng trực tiếp: Pháp đánh 3 tỉnh miền Tây Nam Kỳ (Phan Thanh Giản nộp thành Vĩnh Long và khuyên An Giang, Hà Tiên làm theo).",
+          "Từng bước đầu hàng: Ký 4 bản hiệp ước (Nhâm Tuất 1862, Giáp Tuất 1874, Hác-măng 1883, Patơnốt 1884) biến Việt Nam thành thuộc địa nửa phong kiến và nhà Nguyễn thành tay sai.",
+          "Kháng chiến đến cùng: Sau Hiệp ước 1884, một bộ phận chủ chiến không chấp nhận đầu hàng đã đứng lên phát động phong trào Cần Vương."
+        ],
+        close: "Kết luận theo quan điểm sử học hiện nay: Ghi nhận đầy đủ cả hai mặt — vừa truy trách nhiệm lịch sử đầu tiên vì 4 hiệp ước thỏa hiệp, vừa trân trọng nỗ lực kháng Pháp ở nhiều mặt trận và tinh thần Cần Vương."
+      }
+    ];
+
+    const pillsEl = document.getElementById("stage-pills"), outEl = document.getElementById("essay-output");
+    let activeEssay = 0;
+    function renderEssay(idx) {
+      activeEssay = idx;
+      const t = essayTopics[idx];
+      pillsEl.innerHTML = essayTopics.map((s, i) => `<button class="stage-btn ${i === idx ? "active" : ""}" data-i="${i}">${s.short}</button>`).join("");
+      pillsEl.querySelectorAll(".stage-btn").forEach(b => b.onclick = () => renderEssay(Number(b.dataset.i)));
+      outEl.innerHTML = `
+        <h3 style="color:#fff; font-size:1.12rem; margin-bottom:14px;">${t.title}</h3>
+        <div class="essay-step"><h4>1. Mở bài</h4><p>${t.open}</p></div>
+        <div class="essay-step"><h4>2. Triển khai luận điểm &amp; dẫn chứng ăn điểm</h4><ul class="study-list" style="margin-top:6px;">${t.points.map(p => `<li>${p}</li>`).join("")}</ul></div>
+        <div class="essay-step"><h4>3. Kết bài / Tiểu kết</h4><p style="color:#a7f3d0;">✦ ${t.close}</p></div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Nêu đủ 5 sai lầm cốt lõi của triều đình</label>
+          <label class="check-item"><input type="checkbox" /> Có dẫn chứng phản biện Nhật Bản &amp; Xiêm (Siam)</label>
+          <label class="check-item"><input type="checkbox" /> Trình bày đủ 3 yếu tố khách quan &amp; hiệp ước Bá Đa Lộc</label>
+          <label class="check-item"><input type="checkbox" /> Biện luận công bằng đủ 2 mặt Kháng chiến &amp; Đầu hàng</label>
+        </div>
+      `;
+    }
+    document.getElementById("random-stage-btn").onclick = () => {
+      let n = Math.floor(Math.random() * essayTopics.length);
+      if (n === activeEssay) n = (n + 1) % essayTopics.length;
+      renderEssay(n);
+    };
+    renderEssay(0);
+  </script>
+</body>
+</html>
